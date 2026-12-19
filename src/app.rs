@@ -2357,7 +2357,12 @@ impl App {
             WM_TIMER if wparam.0 == TIMER_POLL => {
                 self.on_poll();
                 if let Some(w) = &self.wheel {
-                    w.tick(self.cfg.current.wheel.enabled, self.paused || self.presence == Presence::Hidden);
+                    let accent = if self.cfg.current.wheel.follow_theme {
+                        self.cfg.current.active_theme().accent
+                    } else {
+                        crate::config::Rgba(0xEA, 0xB3, 0x08, 0xFF)
+                    };
+                    w.tick(&self.cfg.current.wheel, accent, self.paused || self.presence == Presence::Hidden);
                 }
                 Some(LRESULT(0))
             }

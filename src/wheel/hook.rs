@@ -18,8 +18,8 @@ impl WheelMonitor {
     }
 
     /// Polled while Kortex is active and not in fullscreen.
-    pub fn tick(&self, enabled: bool, fullscreen: bool) {
-        if !enabled || fullscreen {
+    pub fn tick(&self, cfg: &crate::config::WheelCfg, accent: crate::config::Rgba, fullscreen: bool) {
+        if !cfg.enabled || fullscreen {
             self.win.hide();
             return;
         }
@@ -48,7 +48,7 @@ impl WheelMonitor {
                 if !self.win.is_visible() {
                     let mut pt = POINT::default();
                     let _ = GetCursorPos(&mut pt);
-                    self.win.show(m, pt);
+                    self.win.show(m, pt, accent, cfg.scale_factor());
                 }
             } else {
                 self.win.hide();

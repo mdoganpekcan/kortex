@@ -318,7 +318,6 @@ Opacity	不透明度
 Open	打开
 Open Google Calendar's settings with the button below.	使用下面的按钮打开 Google 日历的设置。
 Open Outlook's shared calendar settings with the button below.	使用下面的按钮打开 Outlook 的共享日历设置。
-Open PixelPerch when you sign in	登录时打开 PixelPerch
 Open Todoist's integration settings with the button below.	使用下面的按钮打开 Todoist 的集成设置。
 Open after hovering	悬停后打开
 Open config file	打开配置文件
@@ -348,8 +347,6 @@ PixelPerch is still in use: {}	PixelPerch 仍在使用中：{}
 PixelPerch is still running and couldn't be closed: {}	PixelPerch 仍在运行，无法关闭：{}
 PixelPerch isn't in that folder any more	PixelPerch 已不在该文件夹中
 PixelPerch needs Windows 11.	PixelPerch 需要 Windows 11。
-PixelPerch's controls on the island, or Windows' quick settings	灵动岛上的 PixelPerch 控件，或 Windows 快速设置
-PixelPerch's own dock	PixelPerch 自己的程序坞
 Popup time	弹窗时长
 Popups	弹窗
 Power and battery	电源和电池
@@ -513,7 +510,6 @@ Update ready	更新已就绪
 Updated	已更新
 Updates	更新
 Updates come from the Microsoft Store	更新来自 Microsoft Store
-Use PixelPerch's taskbar	使用 PixelPerch 的任务栏
 VPN	VPN
 Version {}	版本 {}
 Violet	紫罗兰
@@ -752,3 +748,32 @@ Trim & Save	剪辑并保存
 Trim Audio	剪辑音频
 Undo	撤销
 Up	上移
+Catppuccin	Catppuccin
+Coral	珊瑚橙
+Cream Light	奶油浅色
+Cyan	青色
+Dock accent colour	程序坞强调色
+Dock opacity	程序坞不透明度
+Dock theme	程序坞主题
+Dracula	Dracula
+Emerald	翡翠绿
+Fine-tune the drag wheel size on top of monitor DPI	在显示器 DPI 基础上微调拖拽轮盘大小
+Gold	金色
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	灵动岛上的 Kortex 控制中心或 Windows 快速设置
+Kortex's own dock	Kortex 专属程序坞
+Nashi Gold	Nashi 金
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	关：经典 Nashi 金；开：跟随灵动岛强调色
+Open Kortex when you sign in	登录时自动启动 Kortex
+Override the selected theme's highlight colour	覆盖当前主题的高亮强调色
+Same as island	与灵动岛相同
+Separate colour theme for the bottom dock	为底部程序坞单独设置颜色主题
+Separate highlight colour for the dock	为程序坞单独设置强调色
+Separate transparency for the dock	为程序坞单独设置透明度
+Silver	银色
+Theme default	主题默认
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	使用 Kortex 任务栏
+Wheel follows island accent	轮盘跟随灵动岛强调色
+Wheel size	轮盘大小

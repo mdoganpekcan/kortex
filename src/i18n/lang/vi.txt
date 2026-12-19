@@ -320,7 +320,6 @@ Opacity	Độ mờ đục
 Open	Mở
 Open Google Calendar's settings with the button below.	Mở cài đặt Google Calendar bằng nút bên dưới.
 Open Outlook's shared calendar settings with the button below.	Mở cài đặt lịch chia sẻ của Outlook bằng nút bên dưới.
-Open PixelPerch when you sign in	Mở PixelPerch khi bạn đăng nhập
 Open Todoist's integration settings with the button below.	Mở cài đặt tích hợp của Todoist bằng nút bên dưới.
 Open after hovering	Mở sau khi di chuột
 Open config file	Mở tệp cấu hình
@@ -350,8 +349,6 @@ PixelPerch is still in use: {}	PixelPerch vẫn đang được sử dụng: {}
 PixelPerch is still running and couldn't be closed: {}	PixelPerch vẫn đang chạy và không thể đóng: {}
 PixelPerch isn't in that folder any more	PixelPerch không còn ở trong thư mục đó nữa
 PixelPerch needs Windows 11.	PixelPerch cần Windows 11.
-PixelPerch's controls on the island, or Windows' quick settings	Các điều khiển của PixelPerch trên island, hoặc cài đặt nhanh của Windows
-PixelPerch's own dock	Dock riêng của PixelPerch
 Popup time	Thời gian hiện popup
 Popups	Popup
 Power and battery	Nguồn & pin
@@ -519,7 +516,6 @@ Update ready	Bản cập nhật đã sẵn sàng
 Updated	Đã cập nhật
 Updates	Cập nhật
 Updates come from the Microsoft Store	Bản cập nhật đến từ Microsoft Store
-Use PixelPerch's taskbar	Dùng thanh tác vụ của PixelPerch
 VPN	VPN
 Version {}	Phiên bản {}
 Violet	Tím
@@ -752,3 +748,32 @@ Trim & Save	Cắt & Lưu
 Trim Audio	Cắt âm thanh
 Undo	Hoàn tác
 Up	Lên
+Catppuccin	Catppuccin
+Coral	San hô
+Cream Light	Kem sáng
+Cyan	Lục lam
+Dock accent colour	Màu nhấn thanh dock
+Dock opacity	Độ mờ thanh dock
+Dock theme	Chủ đề thanh dock
+Dracula	Dracula
+Emerald	Ngọc lục bảo
+Fine-tune the drag wheel size on top of monitor DPI	Tinh chỉnh kích thước vòng xoay theo DPI màn hình
+Gold	Vàng
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	Điều khiển Kortex trên đảo hoặc cài đặt nhanh Windows
+Kortex's own dock	Thanh dock riêng của Kortex
+Nashi Gold	Vàng Nashi
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	Tắt: Vàng Nashi cổ điển; Bật: dùng màu nhấn của đảo
+Open Kortex when you sign in	Mở Kortex khi đăng nhập
+Override the selected theme's highlight colour	Ghi đè màu nổi bật của chủ đề đã chọn
+Same as island	Giống đảo
+Separate colour theme for the bottom dock	Chủ đề màu riêng cho thanh dock dưới
+Separate highlight colour for the dock	Màu nhấn riêng cho thanh dock
+Separate transparency for the dock	Độ trong suốt riêng cho thanh dock
+Silver	Bạc
+Theme default	Mặc định chủ đề
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	Dùng thanh tác vụ Kortex
+Wheel follows island accent	Vòng xoay theo màu nhấn của đảo
+Wheel size	Kích thước vòng xoay

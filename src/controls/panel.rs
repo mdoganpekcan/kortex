@@ -615,7 +615,12 @@ impl ControlsPanel {
         // the one the slider changes; a click goes on to the next (#36).
         match st.screen.filter(|_| st.screens > 1) {
             Some(screen) => {
-                heading(p, r, ico, tr("Brightness"), None);
+                let title = if has {
+                    format!("{} {}", tr("Brightness"), percent(level))
+                } else {
+                    tr("Brightness").to_string()
+                };
+                heading(p, r, ico, &title, None);
                 let chip = screen_chip(r, ico);
                 p.round_rect(chip, SCREEN_CHIP_H / 2.0, fade(theme.text, 0x10));
                 let t = TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() };
@@ -1516,7 +1521,7 @@ mod tests {
         let cfg = crate::config::Config::default();
         for (name, theme) in &cfg.themes {
             assert_eq!(battery_color(false, theme), theme.text, "{name}");
-            let want = if name == "light" { CHARGING_ON_LIGHT } else { CHARGING };
+            let want = if name == "light" || name == "cream" { CHARGING_ON_LIGHT } else { CHARGING };
             assert_eq!(battery_color(true, theme), want, "{name}");
         }
     }

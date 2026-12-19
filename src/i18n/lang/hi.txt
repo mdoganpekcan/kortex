@@ -318,7 +318,6 @@ Opacity	अपारदर्शिता
 Open	खोलें
 Open Google Calendar's settings with the button below.	नीचे दिए बटन से Google Calendar की सेटिंग्स खोलें।
 Open Outlook's shared calendar settings with the button below.	नीचे दिए बटन से Outlook की साझा कैलेंडर सेटिंग्स खोलें।
-Open PixelPerch when you sign in	साइन इन करने पर PixelPerch खोलें
 Open Todoist's integration settings with the button below.	नीचे दिए बटन से Todoist की इंटीग्रेशन सेटिंग्स खोलें।
 Open after hovering	होवर करने के बाद खोलें
 Open config file	कॉन्फ़िग फ़ाइल खोलें
@@ -348,8 +347,6 @@ PixelPerch is still in use: {}	PixelPerch अभी भी उपयोग म�
 PixelPerch is still running and couldn't be closed: {}	PixelPerch अभी भी चल रहा है और बंद नहीं हो सका: {}
 PixelPerch isn't in that folder any more	PixelPerch अब उस फ़ोल्डर में नहीं है
 PixelPerch needs Windows 11.	PixelPerch के लिए Windows 11 चाहिए।
-PixelPerch's controls on the island, or Windows' quick settings	आइलैंड पर PixelPerch के नियंत्रण या Windows की त्वरित सेटिंग्स
-PixelPerch's own dock	PixelPerch का अपना डॉक
 Popup time	पॉपअप समय
 Popups	पॉपअप
 Power and battery	पावर और बैटरी
@@ -513,7 +510,6 @@ Update ready	अपडेट तैयार है
 Updated	अपडेट हो गया
 Updates	अपडेट
 Updates come from the Microsoft Store	अपडेट Microsoft Store से आते हैं
-Use PixelPerch's taskbar	PixelPerch का टास्कबार उपयोग करें
 VPN	VPN
 Version {}	संस्करण {}
 Violet	बैंगनी
@@ -752,3 +748,32 @@ Trim & Save	ट्रिम और सहेजें
 Trim Audio	ऑडियो ट्रिम
 Undo	पूर्ववत
 Up	ऊपर
+Catppuccin	Catppuccin
+Coral	मूंगा
+Cream Light	क्रीम लाइट
+Cyan	सियान
+Dock accent colour	डॉक एक्सेंट रंग
+Dock opacity	डॉक अपारदर्शिता
+Dock theme	डॉक थीम
+Dracula	Dracula
+Emerald	पन्ना
+Fine-tune the drag wheel size on top of monitor DPI	मॉनिटर DPI के ऊपर व्हील का आकार समायोजित करें
+Gold	सुनहरा
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	आइलैंड पर Kortex नियंत्रण या Windows त्वरित सेटिंग्स
+Kortex's own dock	Kortex का अपना डॉक
+Nashi Gold	Nashi गोल्ड
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	बंद: क्लासिक Nashi गोल्ड; चालू: आइलैंड का एक्सेंट रंग उपयोग करता है
+Open Kortex when you sign in	साइन इन करने पर Kortex खोलें
+Override the selected theme's highlight colour	चयनित थीम का हाइलाइट रंग बदलें
+Same as island	आइलैंड जैसा
+Separate colour theme for the bottom dock	निचले डॉक के लिए अलग रंग थीम
+Separate highlight colour for the dock	डॉक के लिए अलग हाइलाइट रंग
+Separate transparency for the dock	डॉक के लिए अलग पारदर्शिता
+Silver	चांदी
+Theme default	थीम डिफ़ॉल्ट
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	Kortex की टास्कबार उपयोग करें
+Wheel follows island accent	व्हील आइलैंड एक्सेंट का अनुसरण करे
+Wheel size	व्हील का आकार

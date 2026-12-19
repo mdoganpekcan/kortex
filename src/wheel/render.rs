@@ -117,6 +117,7 @@ struct WheelState {
     center: POINT,
     scale: f32,
     px_size: i32,
+    accent: crate::config::Rgba,
     tx: EventSender,
     visible: bool,
     surface: Option<LayeredSurface>,
@@ -160,6 +161,7 @@ impl WheelWindow {
                     center: POINT::default(),
                     scale: 1.0,
                     px_size: init_px,
+                    accent: crate::config::Rgba(0xEA, 0xB3, 0x08, 0xFF),
                     tx,
                     visible: false,
                     surface: None,
@@ -169,8 +171,8 @@ impl WheelWindow {
         }
     }
 
-    pub fn show(&self, mode: WheelMode, cursor: POINT) {
-        let scale = monitors::cursor_monitor().map_or(1.0, |m| m.scale).clamp(1.0, 3.0);
+    pub fn show(&self, mode: WheelMode, cursor: POINT, accent: crate::config::Rgba, scale_mult: f32) {
+        let scale = (monitors::cursor_monitor().map_or(1.0, |m| m.scale) * scale_mult).clamp(0.8, 3.6);
         let px_size = (WIN_DIP * scale).round() as i32;
         STATE.with_borrow_mut(|s| {
             let Some(st) = s.as_mut() else { return };
@@ -178,6 +180,7 @@ impl WheelWindow {
             st.center = cursor;
             st.scale = scale;
             st.px_size = px_size;
+            st.accent = accent;
             st.hovered = None;
             st.slices = slices_for(mode, &st.files);
             st.visible = true;
@@ -358,10 +361,23 @@ fn render_layered(st: &mut WheelState) {
         let bg_circle = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.09, g: 0.095, b: 0.11, a: 0.92 }, None);
         let ring_brush = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 1.0, g: 1.0, b: 1.0, a: 0.12 }, None);
         let wedge_bg = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.15, g: 0.16, b: 0.19, a: 0.96 }, None);
-        let wedge_hi = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.92, g: 0.70, b: 0.03, a: 0.96 }, None);
+        let ac = st.accent;
+        let wedge_hi = rt.CreateSolidColorBrush(
+            &D2D1_COLOR_F { r: f32::from(ac.0) / 255.0, g: f32::from(ac.1) / 255.0, b: f32::from(ac.2) / 255.0, a: 0.96 },
+            None,
+        );
         let txt_light = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.96, g: 0.96, b: 0.97, a: 1.0 }, None);
-        let txt_dark = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.08, g: 0.08, b: 0.09, a: 1.0 }, None);
-        let txt_gold = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.96, g: 0.78, b: 0.18, a: 1.0 }, None);
+        let lum = 0.2126 * f32::from(ac.0) + 0.7152 * f32::from(ac.1) + 0.0722 * f32::from(ac.2);
+        let txt_hi_fg = if lum > 140.0 {
+            D2D1_COLOR_F { r: 0.08, g: 0.08, b: 0.09, a: 1.0 }
+        } else {
+            D2D1_COLOR_F { r: 0.98, g: 0.98, b: 0.99, a: 1.0 }
+        };
+        let txt_dark = rt.CreateSolidColorBrush(&txt_hi_fg, None);
+        let txt_gold = rt.CreateSolidColorBrush(
+            &D2D1_COLOR_F { r: f32::from(ac.0) / 255.0, g: f32::from(ac.1) / 255.0, b: f32::from(ac.2) / 255.0, a: 1.0 },
+            None,
+        );
 
         let icon_fmt = surf.dev.dwrite.CreateTextFormat(
             w!("Segoe Fluent Icons"),

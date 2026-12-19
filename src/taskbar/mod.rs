@@ -399,7 +399,7 @@ fn sync_slot(slot: &mut Option<Host>, cfg: &Config, dev: &RenderDevice, tx: &Eve
         if pins_changed {
             h.load_pins();
         }
-        h.set_theme(cfg.active_theme());
+        h.set_theme(&cfg.bar_theme());
         h.lang = shown_lang(h.cfg.language);
         h.refresh_tray();
         if h.flyout.as_ref().is_some_and(|f| f.flyout.kind == flyout::FlyoutKind::TrayOverflow && !h.bar_has_tray(f.bar)) {
@@ -529,7 +529,7 @@ impl Host {
             mode,
             side: geometry::resolve_side(cfg.taskbar.edge, explorer::windows_side()),
             cfg: cfg.taskbar.clone(),
-            theme: cfg.active_theme().clone(),
+            theme: cfg.bar_theme(),
             dev: dev.clone(),
             tx: tx.clone(),
             text: TextCache::default(),

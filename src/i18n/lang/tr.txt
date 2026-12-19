@@ -336,7 +336,6 @@ Opacity	Opaklık
 Open	Aç
 Open Google Calendar's settings with the button below.	Aşağıdaki düğmeyle Google Takvim ayarlarını açın.
 Open Outlook's shared calendar settings with the button below.	Aşağıdaki düğmeyle Outlook paylaşılan takvim ayarlarını açın.
-Open PixelPerch when you sign in	Oturum açınca PixelPerch açılsın
 Open Todoist's integration settings with the button below.	Aşağıdaki düğmeyle Todoist tümleştirme ayarlarını açın.
 Open after hovering	Üzerine gelince açılma süresi
 Open config file	Yapılandırma dosyasını aç
@@ -366,8 +365,6 @@ PixelPerch is still in use: {}	PixelPerch hâlâ kullanımda: {}
 PixelPerch is still running and couldn't be closed: {}	PixelPerch hâlâ çalışıyor ve kapatılamadı: {}
 PixelPerch isn't in that folder any more	PixelPerch artık o klasörde değil
 PixelPerch needs Windows 11.	PixelPerch için Windows 11 gerekir.
-PixelPerch's controls on the island, or Windows' quick settings	Adadaki PixelPerch denetimleri veya Windows hızlı ayarları
-PixelPerch's own dock	PixelPerch'ün kendi dock'u
 Popup time	Açılır pencere süresi
 Popups	Açılır pencereler
 Power and battery	Güç ve pil
@@ -540,7 +537,6 @@ Update ready	Güncelleme hazır
 Updated	Güncellendi
 Updates	Güncellemeler
 Updates come from the Microsoft Store	Güncellemeler Microsoft Store'dan gelir
-Use PixelPerch's taskbar	PixelPerch görev çubuğunu kullan
 VPN	VPN
 Version {}	Sürüm {}
 Violet	Mor
@@ -752,3 +748,32 @@ Trim & Save	Kes ve Kaydet
 Trim Audio	Sesi Kes
 Undo	Geri Al
 Up	Yukarı
+Catppuccin	Catppuccin
+Coral	Mercan
+Cream Light	Krem Açık
+Cyan	Camgöbeği
+Dock accent colour	Alt bar aksan rengi
+Dock opacity	Alt bar opaklığı
+Dock theme	Alt bar teması
+Dracula	Dracula
+Emerald	Zümrüt
+Fine-tune the drag wheel size on top of monitor DPI	Monitör DPI'ının üzerine çark boyutunu ince ayarlayın
+Gold	Altın
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	Adadaki Kortex denetimlerini veya Windows hızlı ayarlarını açar
+Kortex's own dock	Kortex'in kendi alt barı
+Nashi Gold	Nashi Altın
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	Kapalı: klasik Nashi Altın; Açık: adanın aksan rengini kullanır
+Open Kortex when you sign in	Oturum açtığında Kortex'i başlat
+Override the selected theme's highlight colour	Seçili temanın vurgu rengini değiştirir
+Same as island	Adayla aynı
+Separate colour theme for the bottom dock	Alt bar için ayrı renk teması
+Separate highlight colour for the dock	Alt bar için ayrı vurgu rengi
+Separate transparency for the dock	Alt bar için ayrı şeffaflık
+Silver	Gümüş
+Theme default	Tema varsayılanı
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	Kortex görev çubuğunu kullan
+Wheel follows island accent	Çark ada aksanını takip etsin
+Wheel size	Çark boyutu

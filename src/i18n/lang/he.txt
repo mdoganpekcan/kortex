@@ -352,7 +352,6 @@ Opacity	אטימות
 Open	פתח
 Open Google Calendar's settings with the button below.	פתח את ההגדרות של Google Calendar באמצעות הלחצן שלמטה.
 Open Outlook's shared calendar settings with the button below.	פתח את הגדרות לוחות השנה המשותפים של Outlook באמצעות הלחצן שלמטה.
-Open PixelPerch when you sign in	פתח את PixelPerch בעת הכניסה
 Open Todoist's integration settings with the button below.	פתח את הגדרות השילוב של Todoist באמצעות הלחצן שלמטה.
 Open after hovering	פתיחה אחרי ריחוף
 Open config file	פתח את קובץ התצורה
@@ -384,8 +383,6 @@ PixelPerch is still in use: {}	PixelPerch עדיין בשימוש: {}
 PixelPerch is still running and couldn't be closed: {}	PixelPerch עדיין פועל ולא ניתן היה לסגור אותו: {}
 PixelPerch isn't in that folder any more	PixelPerch כבר לא נמצא בתיקייה זו
 PixelPerch needs Windows 11.	PixelPerch דורש Windows 11.
-PixelPerch's controls on the island, or Windows' quick settings	הפקדים של PixelPerch באי, או ההגדרות המהירות של Windows
-PixelPerch's own dock	תחנת העגינה של PixelPerch
 Player to follow	נגן למעקב
 Pop up when Windows' banners are off	הצג גם כשהבאנרים של Windows כבויים
 Popup time	משך החלון הקופץ
@@ -569,7 +566,6 @@ Update ready	העדכון מוכן
 Updated	עודכן
 Updates	עדכונים
 Updates come from the Microsoft Store	העדכונים מגיעים מ-Microsoft Store
-Use PixelPerch's taskbar	השתמש בשורת המשימות של PixelPerch
 VPN	VPN
 Version {}	גרסה {}
 Violet	סגול
@@ -753,3 +749,32 @@ Trim & Save	חתוך ושמור
 Trim Audio	חתוך שמע
 Undo	בטל
 Up	למעלה
+Catppuccin	Catppuccin
+Coral	אלמוג
+Cream Light	קרם בהיר
+Cyan	ציאן
+Dock accent colour	צבע הדגשה של המעגן
+Dock opacity	אטימות המעגן
+Dock theme	ערכת נושא למעגן
+Dracula	Dracula
+Emerald	אזמרגד
+Fine-tune the drag wheel size on top of monitor DPI	כוונון עדין של גודל הגלגל מעבר ל-DPI של הצג
+Gold	זהב
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	הפקדים של Kortex באי או ההגדרות המהירות של Windows
+Kortex's own dock	המעגן של Kortex
+Nashi Gold	זהב Nashi
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	כבוי: זהב Nashi קלאסי; מופעל: משתמש בצבע ההדגשה של האי
+Open Kortex when you sign in	פתח את Kortex בעת הכניסה
+Override the selected theme's highlight colour	מחליף את צבע ההדגשה של ערכת הנושא הנבחרת
+Same as island	זהה לאי
+Separate colour theme for the bottom dock	ערכת צבעים נפרדת למעגן התחתון
+Separate highlight colour for the dock	צבע הדגשה נפרד למעגן
+Separate transparency for the dock	שקיפות נפרדת למעגן
+Silver	כסף
+Theme default	ברירת מחדל של הערכה
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	השתמש בשורת המשימות של Kortex
+Wheel follows island accent	הגלגל עוקב אחר הדגשת האי
+Wheel size	גודל הגלגל

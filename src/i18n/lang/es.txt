@@ -318,7 +318,6 @@ Opacity	Opacidad
 Open	Abrir
 Open Google Calendar's settings with the button below.	Abre la configuración de Google Calendar con el botón de abajo.
 Open Outlook's shared calendar settings with the button below.	Abre la configuración de calendarios compartidos de Outlook con el botón de abajo.
-Open PixelPerch when you sign in	Abrir PixelPerch al iniciar sesión
 Open Todoist's integration settings with the button below.	Abre la configuración de integraciones de Todoist con el botón de abajo.
 Open after hovering	Abrir al pasar el puntero
 Open config file	Abrir archivo de configuración
@@ -348,8 +347,6 @@ PixelPerch is still in use: {}	PixelPerch aún está en uso: {}
 PixelPerch is still running and couldn't be closed: {}	PixelPerch sigue en ejecución y no se pudo cerrar: {}
 PixelPerch isn't in that folder any more	PixelPerch ya no está en esa carpeta
 PixelPerch needs Windows 11.	PixelPerch requiere Windows 11.
-PixelPerch's controls on the island, or Windows' quick settings	Los controles de PixelPerch en la isla o la configuración rápida de Windows
-PixelPerch's own dock	El propio dock de PixelPerch
 Popup time	Duración de los avisos
 Popups	Avisos emergentes
 Power and battery	Energía y batería
@@ -513,7 +510,6 @@ Update ready	Actualización lista
 Updated	Actualizado
 Updates	Actualizaciones
 Updates come from the Microsoft Store	Las actualizaciones llegan desde Microsoft Store
-Use PixelPerch's taskbar	Usar la barra de tareas de PixelPerch
 VPN	VPN
 Version {}	Versión {}
 Violet	Violeta
@@ -752,3 +748,32 @@ Trim & Save	Recortar y guardar
 Trim Audio	Recortar audio
 Undo	Deshacer
 Up	Subir
+Catppuccin	Catppuccin
+Coral	Coral
+Cream Light	Crema claro
+Cyan	Cian
+Dock accent colour	Color de acento del dock
+Dock opacity	Opacidad del dock
+Dock theme	Tema del dock
+Dracula	Dracula
+Emerald	Esmeralda
+Fine-tune the drag wheel size on top of monitor DPI	Ajusta el tamaño de la rueda además del DPI del monitor
+Gold	Oro
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	Controles de Kortex en la isla o configuración rápida de Windows
+Kortex's own dock	El propio dock de Kortex
+Nashi Gold	Nashi Oro
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	Desactivado: Nashi Oro clásico; Activado: usa el acento de la isla
+Open Kortex when you sign in	Abrir Kortex al iniciar sesión
+Override the selected theme's highlight colour	Anula el color de resaltado del tema seleccionado
+Same as island	Igual que la isla
+Separate colour theme for the bottom dock	Tema de color independiente para el dock inferior
+Separate highlight colour for the dock	Color de acento independiente para el dock
+Separate transparency for the dock	Transparencia independiente para el dock
+Silver	Plata
+Theme default	Predeterminado del tema
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	Usar la barra de tareas de Kortex
+Wheel follows island accent	La rueda sigue el acento de la isla
+Wheel size	Tamaño de la rueda

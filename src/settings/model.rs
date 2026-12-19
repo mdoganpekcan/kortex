@@ -135,7 +135,7 @@ pub fn pages() -> Vec<Page> {
             subtitle: k!("Startup, updates and where the island shows"),
             colour: Rgba(0x8A, 0x8F, 0x98, 0xFF),
             rows: vec![
-                row(k!("Start with Windows"), k!("Open PixelPerch when you sign in"), toggle("general", "start_with_windows", |c| c.general.start_with_windows)),
+                row(k!("Start with Windows"), k!("Open Kortex when you sign in"), toggle("general", "start_with_windows", |c| c.general.start_with_windows)),
                 row(k!("Look for updates"), k!("On GitHub, every 10 minutes; they are installed when you say so"), toggle("general", "updates", |c| c.general.updates)),
                 row(
                     k!("Show tray icon"),
@@ -204,6 +204,34 @@ pub fn pages() -> Vec<Page> {
             rows: vec![
                 row(k!("Theme"), k!("Colours of the island"), Control::Themes),
                 row(
+                    k!("Accent colour"),
+                    k!("Override the selected theme's highlight colour"),
+                    Control::Choice {
+                        table: "island",
+                        key: "accent",
+                        options: &[
+                            ("default", k!("Theme default")),
+                            ("gold", k!("Gold")),
+                            ("cyan", k!("Cyan")),
+                            ("violet", k!("Violet")),
+                            ("emerald", k!("Emerald")),
+                            ("coral", k!("Coral")),
+                            ("rose", k!("Rose")),
+                            ("silver", k!("Silver")),
+                        ],
+                        get: |c| match c.island.accent.as_str() {
+                            "gold" => "gold",
+                            "cyan" => "cyan",
+                            "violet" => "violet",
+                            "emerald" => "emerald",
+                            "coral" => "coral",
+                            "rose" => "rose",
+                            "silver" => "silver",
+                            _ => "default",
+                        },
+                    },
+                ),
+                row(
                     k!("Windows accent colour"),
                     k!("Themes without an accent of their own use it, and follow when it changes"),
                     toggle("general", "windows_accent", |c| c.general.windows_accent),
@@ -232,6 +260,12 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Closed corners"), "", slider("island", "radius_collapsed", 4.0, 22.0, 1.0, "", |c| c.island.radius_collapsed)).apart(),
                 row(k!("Open corners"), "", slider("island", "radius_expanded", 12.0, 40.0, 1.0, "", |c| c.island.radius_expanded)),
                 row(k!("Gap from top"), k!("Floating shape only"), slider("island", "top_offset", 0.0, 24.0, 1.0, "", |c| c.island.top_offset)),
+                row(
+                    k!("Wheel follows island accent"),
+                    k!("Off: classic Nashi Gold; On: uses your island's accent colour"),
+                    toggle("wheel", "follow_theme", |c| c.wheel.follow_theme),
+                ).apart(),
+                row(k!("Wheel size"), k!("Fine-tune the drag wheel size on top of monitor DPI"), slider("wheel", "scale_pct", 80.0, 140.0, 5.0, "%", |c| c.wheel.scale_pct.clamp(80.0, 140.0))),
             ],
         },
         Page {
@@ -264,11 +298,11 @@ pub fn pages() -> Vec<Page> {
         Page {
             title: k!("Taskbar"),
             glyph: '\u{E75B}',
-            subtitle: k!("PixelPerch's own dock"),
+            subtitle: k!("Kortex's own dock"),
             colour: Rgba(0x2F, 0x7F, 0xEA, 0xFF),
             rows: vec![
                 row(
-                    k!("Use PixelPerch's taskbar"),
+                    k!("Use Kortex's taskbar"),
                     k!("Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar."),
                     toggle("taskbar", "enabled", |c| c.taskbar.enabled),
                 ),
@@ -406,7 +440,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Keyboard language"), k!("Shown when you have more than one; a click switches"), toggle("taskbar", "language", |c| c.taskbar.language)),
                 row(
                     k!("Battery opens"),
-                    k!("PixelPerch's controls on the island, or Windows' quick settings"),
+                    k!("Kortex's controls on the island, or Windows' quick settings"),
                     Control::Choice {
                         table: "taskbar",
                         key: "battery",
@@ -447,9 +481,88 @@ pub fn pages() -> Vec<Page> {
                         },
                     },
                 ),
-                row(k!("Size"), k!("How thick the dock is"), slider("taskbar", "height", 32.0, 72.0, 2.0, "", |c| c.taskbar.height_dip())),
-                row(k!("Icon size"), k!("How large the app icons are"), slider("taskbar", "icons", 100.0, 150.0, 10.0, "%", |c| c.taskbar.icons.clamp(100.0, 150.0))),
+                row(k!("Size"), k!("How thick the dock is"), slider("taskbar", "height", 32.0, 96.0, 2.0, "", |c| c.taskbar.height_dip())),
+                row(k!("Icon size"), k!("How large the app icons are"), slider("taskbar", "icons", 100.0, 180.0, 10.0, "%", |c| c.taskbar.icons.clamp(100.0, 180.0))),
                 row(k!("Gap from edge"), k!("Space between an island dock and the screen edge"), slider("taskbar", "gap", 0.0, 24.0, 1.0, "", |c| c.taskbar.gap.clamp(0.0, 24.0))),
+                row(
+                    k!("Dock theme"),
+                    k!("Separate colour theme for the bottom dock"),
+                    Control::Choice {
+                        table: "taskbar",
+                        key: "theme",
+                        options: &[
+                            ("same", k!("Same as island")),
+                            ("glass", k!("Glass")),
+                            ("black", k!("Black")),
+                            ("graphite", k!("Graphite")),
+                            ("nashi", k!("Nashi Gold")),
+                            ("catppuccin", k!("Catppuccin")),
+                            ("tokyo", k!("Tokyo Night")),
+                            ("nord", k!("Nord")),
+                            ("dracula", k!("Dracula")),
+                            ("gruvbox", k!("Gruvbox")),
+                            ("light", k!("Light")),
+                            ("cream", k!("Cream Light")),
+                            ("ocean", k!("Ocean")),
+                            ("forest", k!("Forest")),
+                            ("sunset", k!("Sunset")),
+                            ("rose", k!("Rose")),
+                            ("violet", k!("Violet")),
+                        ],
+                        get: |c| match c.taskbar.theme.as_str() {
+                            "glass" => "glass",
+                            "black" => "black",
+                            "graphite" => "graphite",
+                            "nashi" => "nashi",
+                            "catppuccin" => "catppuccin",
+                            "tokyo" => "tokyo",
+                            "nord" => "nord",
+                            "dracula" => "dracula",
+                            "gruvbox" => "gruvbox",
+                            "light" => "light",
+                            "cream" => "cream",
+                            "ocean" => "ocean",
+                            "forest" => "forest",
+                            "sunset" => "sunset",
+                            "rose" => "rose",
+                            "violet" => "violet",
+                            _ => "same",
+                        },
+                    },
+                ).apart(),
+                row(
+                    k!("Dock accent colour"),
+                    k!("Separate highlight colour for the dock"),
+                    Control::Choice {
+                        table: "taskbar",
+                        key: "accent",
+                        options: &[
+                            ("default", k!("Theme default")),
+                            ("gold", k!("Gold")),
+                            ("cyan", k!("Cyan")),
+                            ("violet", k!("Violet")),
+                            ("emerald", k!("Emerald")),
+                            ("coral", k!("Coral")),
+                            ("rose", k!("Rose")),
+                            ("silver", k!("Silver")),
+                        ],
+                        get: |c| match c.taskbar.accent.as_str() {
+                            "gold" => "gold",
+                            "cyan" => "cyan",
+                            "violet" => "violet",
+                            "emerald" => "emerald",
+                            "coral" => "coral",
+                            "rose" => "rose",
+                            "silver" => "silver",
+                            _ => "default",
+                        },
+                    },
+                ),
+                row(
+                    k!("Dock opacity"),
+                    k!("Separate transparency for the dock"),
+                    slider("taskbar", "opacity", crate::config::OPACITY_MIN, 100.0, 5.0, "%", |c| c.bar_theme().opacity()),
+                ),
             ],
         },
         Page {
@@ -645,7 +758,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
+            ["enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap", "theme", "accent", "opacity"]
         );
     }
 
@@ -678,7 +791,7 @@ mod tests {
     fn rows_are_grouped_into_cards() {
         assert_eq!(cards_of("General"), [0..3, 3..8, 8..11, 11..12]);
         // The theme cards stand alone; sizes and corners each have their own card.
-        assert_eq!(cards_of("Appearance"), [0..1, 1..5, 5..10, 10..13]);
+        assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..11, 11..14, 14..16]);
         let behaviour = cards_of("Behaviour");
         assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..3));
         assert_eq!(cards_of("Data & about"), [0..1, 1..2]);

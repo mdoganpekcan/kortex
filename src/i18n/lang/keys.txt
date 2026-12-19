@@ -64,6 +64,7 @@ Cancel
 Caps Lock
 Capture
 Cast
+Catppuccin
 Centred
 Change
 Channels
@@ -115,8 +116,10 @@ Copy text, links, pictures or files and they show up here
 Copy the ICS link, then press Paste link.
 Copy the link, then press Paste link.
 Copy “Secret address in iCal format”, then press Paste link.
+Coral
 Couldn't be opened
 Counts an app's new notifications on its icon
+Cream Light
 Create PDF
 Create new task in Beyin (Enter)
 Crop
@@ -124,6 +127,7 @@ Crop Video
 Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Space
+Cyan
 DISK
 Data & about
 Data folder
@@ -136,6 +140,9 @@ Desktop PCs only
 Disconnect
 Disconnected
 Display
+Dock accent colour
+Dock opacity
+Dock theme
 Done
 Down
 Down and up beside the icon, every second
@@ -143,6 +150,7 @@ Download failed
 Downloaded
 Downloading
 Downloading FFmpeg, yt-dlp, ExifTool in background
+Dracula
 Drag all
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
 Drive {}
@@ -154,6 +162,7 @@ Duplicate
 Dynamic Island and dock
 Edit Image
 Edit Photo
+Emerald
 Empty pill
 End
 End task
@@ -168,6 +177,7 @@ File shelf
 Files
 Find an app
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Fine-tune the drag wheel size on top of monitor DPI
 Fit
 Fitted to its apps, or along the whole edge like Windows' taskbar
 Floating
@@ -198,8 +208,10 @@ Get LibreOffice
 GitHub couldn't be asked
 Glass
 Global drag wheel
+Gold
 Google Calendar, Outlook or Todoist, by their secret link
 Graphite
+Gruvbox
 Hang from the edge like the notch, or float above it
 Hanging
 Hanging joins the top edge like a laptop notch
@@ -257,6 +269,8 @@ Keep what you copy
 Kept in the Tools tab
 Keyboard language
 Kortex Settings
+Kortex's controls on the island, or Windows' quick settings
+Kortex's own dock
 Language
 Language and region
 Last: {}
@@ -315,6 +329,7 @@ Muted
 Muted apps
 NET
 Narrator
+Nashi Gold
 Nearby sharing
 Needs Office or LibreOffice (free)
 Needs a password: opening Windows' Wi-Fi list
@@ -342,6 +357,7 @@ No sound device
 No wireless displays found
 None. Use the bell-off button on a notification to mute its app.
 None. Use the button on a clipboard item to skip its app.
+Nord
 Normal
 Normalize
 Not adjustable on this screen
@@ -373,6 +389,7 @@ Notifications: set up
 Ocean
 Of the words in the island, the dock and Settings
 Off
+Off: classic Nashi Gold; On: uses your island's accent colour
 Off: nothing is counted. It never leaves your PC.
 Off: the Windows key still opens Start
 Office couldn't be started
@@ -390,8 +407,8 @@ Only that screen's
 Opacity
 Open
 Open Google Calendar's settings with the button below.
+Open Kortex when you sign in
 Open Outlook's shared calendar settings with the button below.
-Open PixelPerch when you sign in
 Open Todoist's integration settings with the button below.
 Open after hovering
 Open config file
@@ -405,6 +422,7 @@ Opens Windows' search
 Opens the Search tab from any app
 Organize
 Over maximised windows
+Override the selected theme's highlight colour
 Overview
 PC screen only
 Paired
@@ -425,8 +443,6 @@ PixelPerch is still in use: {}
 PixelPerch is still running and couldn't be closed: {}
 PixelPerch isn't in that folder any more
 PixelPerch needs Windows 11.
-PixelPerch's controls on the island, or Windows' quick settings
-PixelPerch's own dock
 Player doesn't report progress
 Player to follow
 Pop up when Windows' banners are off
@@ -467,6 +483,7 @@ Right
 Rose
 Rotate 90°
 Same as Windows
+Same as island
 Save Copy
 Saved as {}
 Say Yes when Windows asks
@@ -485,6 +502,9 @@ Search on the dock
 Search the web for “{}”
 Second screen only
 Secured
+Separate colour theme for the bottom dock
+Separate highlight colour for the dock
+Separate transparency for the dock
 Set In (I)
 Set Out (O)
 Set up
@@ -508,6 +528,7 @@ Shows when it's muted or in use; a click opens its settings
 Shrink to a thin line so it never covers tabs
 Side
 Sign-in options
+Silver
 Size
 Snapshots
 Snow
@@ -578,6 +599,7 @@ The weather service didn't answer
 The window couldn't be opened.
 Their copies stay out of the history
 Theme
+Theme default
 Theme, shape and size of the island
 Themes
 Themes without an accent of their own use it, and follow when it changes
@@ -604,6 +626,7 @@ To drag out again anywhere
 To {}  ·  {}%
 Today
 Today {} to {}
+Tokyo Night
 Tomorrow
 Tool install failed
 Tools
@@ -640,7 +663,7 @@ Update ready
 Updated
 Updates
 Updates come from the Microsoft Store
-Use PixelPerch's taskbar
+Use Kortex's taskbar
 VPN
 Version {}
 Violet
@@ -658,6 +681,8 @@ What drops down from the island
 What the closed island shows
 What you copy, kept for later
 Whatever you start shows up here
+Wheel follows island accent
+Wheel size
 When a network connects or disconnects
 When nothing is playing
 When several apps have music, the island shows this one

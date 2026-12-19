@@ -168,6 +168,8 @@ pub struct IslandCfg {
     pub reserve: bool,
     /// Size of the closed idle clock, in percent (`100..=150`) (#62).
     pub clock_size: f32,
+    /// Optional accent colour preset overriding the active theme (`default`, `gold`, `cyan`, ...).
+    pub accent: String,
 }
 
 /// Bounds for `[island] clock_size` (percent).
@@ -205,6 +207,7 @@ impl Default for IslandCfg {
             music_title: false,
             reserve: false,
             clock_size: CLOCK_SIZE_MIN,
+            accent: "default".to_string(),
         }
     }
 }
@@ -299,8 +302,23 @@ fn wallpaper_theme() -> Theme {
     FROM_WALLPAPER.lock().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_default()
 }
 
+/// Named accent colour presets selectable from Settings.
+pub fn accent_preset(name: &str) -> Option<Rgba> {
+    match name {
+        "gold" => Some(Rgba(0xEA, 0xB3, 0x08, 0xFF)),
+        "cyan" => Some(ACCENT),
+        "violet" => Some(Rgba(0xA7, 0x8B, 0xFA, 0xFF)),
+        "emerald" => Some(Rgba(0x34, 0xD3, 0x99, 0xFF)),
+        "coral" => Some(Rgba(0xFB, 0x92, 0x3C, 0xFF)),
+        "rose" => Some(Rgba(0xFB, 0x71, 0x85, 0xFF)),
+        "silver" => Some(Rgba(0xE5, 0xE5, 0xEA, 0xFF)),
+        "blue" => Some(Rgba(0x3B, 0x82, 0xF6, 0xFF)),
+        _ => None,
+    }
+}
+
 /// In the order Settings shows them.
-fn builtin_themes() -> [(&'static str, Theme); 11] {
+fn builtin_themes() -> [(&'static str, Theme); 18] {
     let solid = |tint| Theme { backdrop: Backdrop::Solid, tint, ..Theme::default() };
     let glass = |(r, g, b), accent| Theme { tint: Rgba(r, g, b, 0xB8), accent, ..Theme::default() };
     [
@@ -310,6 +328,12 @@ fn builtin_themes() -> [(&'static str, Theme); 11] {
         ("mono", Theme { tint: Rgba(0x1C, 0x1C, 0x1E, 0xB8), accent: Rgba(0xE5, 0xE5, 0xEA, 0xFF), ..Theme::default() }),
         ("black", solid(Rgba(0x00, 0x00, 0x00, 0xFF))),
         ("graphite", solid(Rgba(0x2B, 0x2B, 0x2E, 0xFF))),
+        ("nashi", Theme { tint: Rgba(0x16, 0x17, 0x1B, 0xCC), accent: Rgba(0xEA, 0xB3, 0x08, 0xFF), ..Theme::default() }),
+        ("catppuccin", Theme { tint: Rgba(0x1E, 0x1E, 0x2E, 0xC8), accent: Rgba(0xCB, 0xA6, 0xF7, 0xFF), ..Theme::default() }),
+        ("tokyo", Theme { tint: Rgba(0x1A, 0x1B, 0x26, 0xCC), accent: Rgba(0x7A, 0xA2, 0xF7, 0xFF), ..Theme::default() }),
+        ("nord", Theme { tint: Rgba(0x2E, 0x34, 0x40, 0xC8), accent: Rgba(0x88, 0xC0, 0xD0, 0xFF), ..Theme::default() }),
+        ("dracula", Theme { tint: Rgba(0x28, 0x2A, 0x36, 0xC8), accent: Rgba(0xBD, 0x93, 0xF9, 0xFF), ..Theme::default() }),
+        ("gruvbox", Theme { tint: Rgba(0x28, 0x28, 0x28, 0xCC), accent: Rgba(0xFA, 0xBD, 0x2F, 0xFF), ..Theme::default() }),
         (
             "light",
             Theme {
@@ -318,6 +342,17 @@ fn builtin_themes() -> [(&'static str, Theme); 11] {
                 text: INK,
                 subtext: INK_DIM,
                 accent: ACCENT,
+                chosen: false,
+            },
+        ),
+        (
+            "cream",
+            Theme {
+                backdrop: Backdrop::Glass,
+                tint: Rgba(0xFA, 0xF5, 0xEB, 0xC8),
+                text: INK,
+                subtext: INK_DIM,
+                accent: Rgba(0xD9, 0x77, 0x06, 0xFF),
                 chosen: false,
             },
         ),
@@ -638,6 +673,12 @@ pub struct TaskbarCfg {
     pub windows_pins: Option<Vec<String>>,
     /// The tray icons on the dock in the order they were dragged into (#34).
     pub tray_order: Vec<String>,
+    /// Independent dock theme (`"same"` follows the island's theme).
+    pub theme: String,
+    /// Independent dock accent preset (`"default"` uses the dock theme's accent).
+    pub accent: String,
+    /// Independent dock opacity in percent (`20..=100`); `None` follows the island.
+    pub opacity: Option<f32>,
 }
 
 impl Default for TaskbarCfg {
@@ -678,6 +719,9 @@ impl Default for TaskbarCfg {
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),
+            theme: "same".to_string(),
+            accent: "default".to_string(),
+            opacity: None,
         }
     }
 }
@@ -694,12 +738,12 @@ impl TaskbarCfg {
     }
 
     pub fn height_dip(&self) -> f32 {
-        self.height.clamp(32.0, 72.0)
+        self.height.clamp(32.0, 96.0)
     }
 
-    /// How much larger than usual the app icons are drawn (1..=1.5).
+    /// How much larger than usual the app icons are drawn (1..=1.8).
     pub fn icon_scale(&self) -> f32 {
-        self.icons.clamp(100.0, 150.0) / 100.0
+        self.icons.clamp(100.0, 180.0) / 100.0
     }
 
     /// The space between the dock and its edge: none for a notch.
@@ -811,11 +855,21 @@ impl Default for WebDlCfg {
 pub struct WheelCfg {
     /// Shows the radial wheel while dragging files with Shift / Ctrl / Alt.
     pub enabled: bool,
+    /// When true, the wheel highlight uses the island's active accent colour instead of Nashi Gold.
+    pub follow_theme: bool,
+    /// Wheel scale multiplier in percent (`80..=140`).
+    pub scale_pct: f32,
 }
 
 impl Default for WheelCfg {
     fn default() -> Self {
-        Self { enabled: true }
+        Self { enabled: true, follow_theme: false, scale_pct: 100.0 }
+    }
+}
+
+impl WheelCfg {
+    pub fn scale_factor(&self) -> f32 {
+        self.scale_pct.clamp(80.0, 140.0) / 100.0
     }
 }
 
@@ -923,6 +977,23 @@ impl Config {
             // `add_builtin_themes` always inserts "glass", so this cannot fail.
             .expect("built-in glass theme is always present")
     }
+
+    /// Theme used by the dock (can override the island's theme, accent, and opacity).
+    pub fn bar_theme(&self) -> Theme {
+        let mut t = if self.taskbar.theme != "same" {
+            self.themes.get(&self.taskbar.theme).unwrap_or_else(|| self.active_theme()).clone()
+        } else {
+            self.active_theme().clone()
+        };
+        if let Some(c) = accent_preset(&self.taskbar.accent) {
+            t.accent = c;
+            t.chosen = true;
+        }
+        if let Some(pct) = self.taskbar.opacity {
+            t = t.with_opacity(pct);
+        }
+        t
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -948,6 +1019,11 @@ pub fn parse(text: &str) -> Result<Config, ConfigError> {
     })?;
     cfg.add_builtin_themes();
     accent::apply(&mut cfg, text);
+    if let Some(c) = accent_preset(&cfg.island.accent) {
+        cfg.themes = cfg.themes.iter().map(|(name, t)| {
+            (name.clone(), Theme { accent: c, chosen: true, ..t.clone() })
+        }).collect();
+    }
     if let Some(percent) = cfg.island.opacity {
         cfg.themes = cfg.themes.iter().map(|(name, t)| (name.clone(), t.with_opacity(percent))).collect();
     }
@@ -1111,7 +1187,7 @@ speed = \"quick\"
         let c = parse("[taskbar]\nenabled = true\nmonitors = \"primary\"\ngap = 4\nheight = 100\npinned = ['C:\\x.exe']\n").unwrap();
         assert!(c.taskbar.enabled);
         assert_eq!((c.taskbar.monitors, c.taskbar.gap), (BarMonitors::Primary, 4.0));
-        assert_eq!(c.taskbar.height_dip(), 72.0);
+        assert_eq!(c.taskbar.height_dip(), 96.0);
         assert_eq!(c.taskbar.pinned, Some(vec!["C:\\x.exe".to_string()]));
     }
 
@@ -1252,5 +1328,19 @@ dodge = \"off\"").unwrap().island.dodge, Dodge::Off);
         assert_eq!(parse("[island]\nclock_size = 135").unwrap().island.clock_scale(), 1.35);
         assert_eq!(parse("[island]\nclock_size = 50").unwrap().island.clock_scale(), 1.0);
         assert_eq!(parse("[island]\nclock_size = 250").unwrap().island.clock_scale(), 1.5);
+    }
+
+    #[test]
+    fn new_themes_accent_override_and_bar_theme_work() {
+        let cfg = parse("theme = \"nashi\"\n[island]\naccent = \"violet\"\n[taskbar]\ntheme = \"tokyo\"\naccent = \"coral\"\nopacity = 90\nheight = 88\nicons = 170").unwrap();
+        assert_eq!(cfg.active_theme().accent, Rgba(0xA7, 0x8B, 0xFA, 0xFF));
+        let bar = cfg.bar_theme();
+        assert_eq!(bar.accent, Rgba(0xFB, 0x92, 0x3C, 0xFF));
+        assert_eq!(bar.opacity(), 90.0);
+        assert_eq!(cfg.taskbar.height_dip(), 88.0);
+        assert_eq!(cfg.taskbar.icon_scale(), 1.7);
+        assert!(cfg.themes.contains_key("catppuccin"));
+        assert!(cfg.themes.contains_key("gruvbox"));
+        assert!(cfg.themes.contains_key("cream"));
     }
 }

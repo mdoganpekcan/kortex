@@ -318,7 +318,6 @@ Opacity	Непрозрачность
 Open	Открыть
 Open Google Calendar's settings with the button below.	Откройте настройки Google Календаря кнопкой ниже.
 Open Outlook's shared calendar settings with the button below.	Откройте параметры общих календарей Outlook кнопкой ниже.
-Open PixelPerch when you sign in	Открывать PixelPerch при входе в систему
 Open Todoist's integration settings with the button below.	Откройте настройки интеграций Todoist кнопкой ниже.
 Open after hovering	Открывать после наведения
 Open config file	Открыть файл конфигурации
@@ -348,8 +347,6 @@ PixelPerch is still in use: {}	PixelPerch все еще используется
 PixelPerch is still running and couldn't be closed: {}	PixelPerch все еще работает, и его не удалось закрыть: {}
 PixelPerch isn't in that folder any more	PixelPerch больше нет в этой папке
 PixelPerch needs Windows 11.	Для PixelPerch нужна Windows 11.
-PixelPerch's controls on the island, or Windows' quick settings	Элементы управления PixelPerch на острове или быстрые параметры Windows
-PixelPerch's own dock	Собственный док PixelPerch
 Popup time	Время показа окон
 Popups	Всплывающие окна
 Power and battery	Питание и батарея
@@ -513,7 +510,6 @@ Update ready	Обновление готово
 Updated	Обновлено
 Updates	Обновления
 Updates come from the Microsoft Store	Обновления приходят из Microsoft Store
-Use PixelPerch's taskbar	Использовать панель задач PixelPerch
 VPN	VPN
 Version {}	Версия {}
 Violet	Фиалка
@@ -752,3 +748,32 @@ Trim & Save	Обрезать и сохр.
 Trim Audio	Обрезать аудио
 Undo	Отменить
 Up	Вверх
+Catppuccin	Catppuccin
+Coral	Коралл
+Cream Light	Светлый крем
+Cyan	Голубой
+Dock accent colour	Акцентный цвет дока
+Dock opacity	Непрозрачность дока
+Dock theme	Тема дока
+Dracula	Dracula
+Emerald	Изумруд
+Fine-tune the drag wheel size on top of monitor DPI	Тонкая настройка размера колеса поверх DPI монитора
+Gold	Золотой
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	Элементы Kortex на островке или быстрые настройки Windows
+Kortex's own dock	Собственный док Kortex
+Nashi Gold	Nashi Золото
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	Выкл: классический Nashi Gold; Вкл: цвет акцента островка
+Open Kortex when you sign in	Запускать Kortex при входе в систему
+Override the selected theme's highlight colour	Переопределяет цвет акцента выбранной темы
+Same as island	Как у островка
+Separate colour theme for the bottom dock	Отдельная цветовая тема для нижнего дока
+Separate highlight colour for the dock	Отдельный акцентный цвет для дока
+Separate transparency for the dock	Отдельная прозрачность для дока
+Silver	Серебро
+Theme default	По умолчанию темы
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	Использовать панель задач Kortex
+Wheel follows island accent	Колесо повторяет акцент островка
+Wheel size	Размер колеса

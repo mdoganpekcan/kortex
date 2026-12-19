@@ -318,7 +318,6 @@ Opacity	不透明度
 Open	開く
 Open Google Calendar's settings with the button below.	下のボタンで Google カレンダーの設定を開きます。
 Open Outlook's shared calendar settings with the button below.	下のボタンで Outlook の共有カレンダーの設定を開きます。
-Open PixelPerch when you sign in	サインイン時に PixelPerch を開く
 Open Todoist's integration settings with the button below.	下のボタンで Todoist の連携設定を開きます。
 Open after hovering	ホバーしてから開くまで
 Open config file	構成ファイルを開く
@@ -348,8 +347,6 @@ PixelPerch is still in use: {}	PixelPerch はまだ使用中です：{}
 PixelPerch is still running and couldn't be closed: {}	PixelPerch はまだ実行中で、閉じられませんでした：{}
 PixelPerch isn't in that folder any more	PixelPerch はそのフォルダーにありません
 PixelPerch needs Windows 11.	PixelPerch には Windows 11 が必要です。
-PixelPerch's controls on the island, or Windows' quick settings	アイランドの PixelPerch コントロール、または Windows のクイック設定
-PixelPerch's own dock	PixelPerch 独自のドック
 Popup time	ポップアップの表示時間
 Popups	ポップアップ
 Power and battery	電源とバッテリー
@@ -513,7 +510,6 @@ Update ready	更新の準備ができました
 Updated	更新しました
 Updates	更新
 Updates come from the Microsoft Store	更新は Microsoft Store から配信されます
-Use PixelPerch's taskbar	PixelPerch のタスクバーを使う
 VPN	VPN
 Version {}	バージョン {}
 Violet	バイオレット
@@ -752,3 +748,32 @@ Trim & Save	トリムして保存
 Trim Audio	音声トリム
 Undo	元に戻す
 Up	上へ
+Catppuccin	Catppuccin
+Coral	コーラル
+Cream Light	クリームライト
+Cyan	シアン
+Dock accent colour	ドックのアクセント色
+Dock opacity	ドックの不透明度
+Dock theme	ドックのテーマ
+Dracula	Dracula
+Emerald	エメラルド
+Fine-tune the drag wheel size on top of monitor DPI	モニターDPIに加えてホイールサイズを微調整します
+Gold	ゴールド
+Gruvbox	Gruvbox
+Kortex's controls on the island, or Windows' quick settings	アイランド上のKortexコントロールまたはWindowsのクイック設定
+Kortex's own dock	Kortex独自のドック
+Nashi Gold	Nashiゴールド
+Nord	Nord
+Off: classic Nashi Gold; On: uses your island's accent colour	オフ: 定番のNashiゴールド / オン: アイランドのアクセント色を使用
+Open Kortex when you sign in	サインイン時にKortexを開く
+Override the selected theme's highlight colour	選択したテーマのハイライト色を上書きします
+Same as island	アイランドと同じ
+Separate colour theme for the bottom dock	下部ドック用の独立したカラーテーマ
+Separate highlight colour for the dock	ドック用の独立したハイライト色
+Separate transparency for the dock	ドック用の独立した透明度
+Silver	シルバー
+Theme default	テーマのデフォルト
+Tokyo Night	Tokyo Night
+Use Kortex's taskbar	Kortexのタスクバーを使用
+Wheel follows island accent	ホイールがアイランドの色に追従
+Wheel size	ホイールサイズ
