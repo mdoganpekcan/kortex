@@ -10,8 +10,9 @@ use std::path::Path;
 use crate::tools::archive;
 use crate::tools::convert::{self, Kind, To};
 
-pub const INNER_R: f32 = 54.0;
-pub const OUTER_R: f32 = 166.0;
+pub const WIN_DIP: f32 = 320.0;
+pub const INNER_R: f32 = 48.0;
+pub const OUTER_R: f32 = 148.0;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum WheelMode {

@@ -153,91 +153,123 @@ pub fn install_missing(tx: EventSender) {
     });
 }
 
+fn install_ytdlp(net: &Net, dir: &Path) -> Result<(), String> {
+    const LIMIT: u32 = 80 * 1024 * 1024;
+    let sums = net
+        .bytes_up_to("https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS", LIMIT)
+        .map_err(|e| format!("yt-dlp sums: {e}"))?
+        .ok_or("yt-dlp SHA2-256SUMS unavailable")?;
+    let sums_str = String::from_utf8_lossy(&sums);
+    let expected = parse_sha256_sums(&sums_str, "yt-dlp.exe").ok_or("yt-dlp hash missing")?;
+    let exe = net
+        .bytes_up_to("https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe", LIMIT)
+        .map_err(|e| format!("yt-dlp download: {e}"))?
+        .ok_or("yt-dlp.exe download failed")?;
+    if !verify_sha256(&exe, &expected) {
+        return Err("yt-dlp.exe SHA-256 verification failed".into());
+    }
+    std::fs::write(dir.join("yt-dlp.exe"), exe).map_err(|e| e.to_string())
+}
+
+fn install_ffmpeg(net: &Net, dir: &Path) -> Result<(), String> {
+    const LIMIT: u32 = 200 * 1024 * 1024;
+    let expected = net
+        .bytes_up_to("https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip.sha256", 1024 * 1024)
+        .map_err(|e| format!("ffmpeg sha256: {e}"))?
+        .ok_or("ffmpeg sha256 unavailable")?;
+    let expected_hex = String::from_utf8_lossy(&expected).split_whitespace().next().unwrap_or("").to_string();
+    let zip_bytes = net
+        .bytes_up_to("https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip", LIMIT)
+        .map_err(|e| format!("ffmpeg zip: {e}"))?
+        .ok_or("ffmpeg zip download failed")?;
+    if !verify_sha256(&zip_bytes, &expected_hex) {
+        return Err("ffmpeg SHA-256 verification failed".into());
+    }
+    let stage = dir.join("_stage_ffmpeg");
+    let _ = std::fs::remove_dir_all(&stage);
+    std::fs::create_dir_all(&stage).map_err(|e| e.to_string())?;
+    let zip_path = stage.join("ffmpeg.zip");
+    std::fs::write(&zip_path, zip_bytes).map_err(|e| e.to_string())?;
+    tar_extract(&zip_path, &stage)?;
+    if let Some(ff) = find_file_recursive(&stage, "ffmpeg.exe") {
+        std::fs::copy(ff, dir.join("ffmpeg.exe")).map_err(|e| e.to_string())?;
+    }
+    if let Some(fp) = find_file_recursive(&stage, "ffprobe.exe") {
+        std::fs::copy(fp, dir.join("ffprobe.exe")).map_err(|e| e.to_string())?;
+    }
+    let _ = std::fs::remove_dir_all(&stage);
+    Ok(())
+}
+
+fn install_exiftool(net: &Net, dir: &Path) -> Result<(), String> {
+    const LIMIT: u32 = 80 * 1024 * 1024;
+    let ver_bytes = net
+        .bytes_up_to("https://exiftool.org/ver.txt", 1024 * 1024)
+        .map_err(|e| format!("exiftool ver: {e}"))?
+        .ok_or("exiftool version unavailable")?;
+    let ver = String::from_utf8_lossy(&ver_bytes).trim().to_string();
+    let url = format!("https://exiftool.org/exiftool-{ver}_64.zip");
+    let zip_bytes = net
+        .bytes_up_to(&url, LIMIT)
+        .map_err(|e| format!("exiftool zip: {e}"))?
+        .ok_or("exiftool zip download failed")?;
+    let stage = dir.join("_stage_exiftool");
+    let _ = std::fs::remove_dir_all(&stage);
+    std::fs::create_dir_all(&stage).map_err(|e| e.to_string())?;
+    let zip_path = stage.join("exiftool.zip");
+    std::fs::write(&zip_path, zip_bytes).map_err(|e| e.to_string())?;
+    tar_extract(&zip_path, &stage)?;
+    if let Some(exe) = find_file_recursive(&stage, "exiftool(-k).exe").or_else(|| find_file_recursive(&stage, "exiftool.exe")) {
+        std::fs::copy(exe, dir.join("exiftool.exe")).map_err(|e| e.to_string())?;
+        if let Some(files_dir) = find_file_recursive(&stage, "exiftool_files").or_else(|| {
+            std::fs::read_dir(&stage).ok()?.flatten().map(|e| e.path()).find(|p| p.is_dir())
+        }) {
+            let sub = files_dir.join("exiftool_files");
+            if sub.is_dir() {
+                let target_sub = dir.join("exiftool_files");
+                let _ = std::fs::remove_dir_all(&target_sub);
+                let _ = copy_dir_all(&sub, &target_sub);
+            }
+        }
+    }
+    let _ = std::fs::remove_dir_all(&stage);
+    Ok(())
+}
+
 fn install_missing_sync() -> Result<String, String> {
     let dir = tools_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let net = Net::new().map_err(|e| e.to_string())?;
     let mut installed = Vec::new();
+    let mut errors = Vec::new();
 
     if find(ToolKind::YtDlp).is_none() {
-        let sums = net
-            .bytes("https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS")
-            .map_err(|e| e.to_string())?
-            .ok_or("yt-dlp SHA2-256SUMS unavailable")?;
-        let sums_str = String::from_utf8_lossy(&sums);
-        let expected = parse_sha256_sums(&sums_str, "yt-dlp.exe").ok_or("yt-dlp hash missing")?;
-        let exe = net
-            .bytes("https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe")
-            .map_err(|e| e.to_string())?
-            .ok_or("yt-dlp.exe download failed")?;
-        if !verify_sha256(&exe, &expected) {
-            return Err("yt-dlp.exe SHA-256 verification failed".into());
+        match install_ytdlp(&net, &dir) {
+            Ok(()) => installed.push("yt-dlp"),
+            Err(e) => errors.push(e),
         }
-        std::fs::write(dir.join("yt-dlp.exe"), exe).map_err(|e| e.to_string())?;
-        installed.push("yt-dlp");
     }
-
     if find(ToolKind::Ffmpeg).is_none() || find(ToolKind::Ffprobe).is_none() {
-        let expected = net
-            .bytes("https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip.sha256")
-            .map_err(|e| e.to_string())?
-            .ok_or("ffmpeg sha256 unavailable")?;
-        let expected_hex = String::from_utf8_lossy(&expected).split_whitespace().next().unwrap_or("").to_string();
-        let zip_bytes = net
-            .bytes("https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip")
-            .map_err(|e| e.to_string())?
-            .ok_or("ffmpeg zip download failed")?;
-        if !verify_sha256(&zip_bytes, &expected_hex) {
-            return Err("ffmpeg SHA-256 verification failed".into());
+        match install_ffmpeg(&net, &dir) {
+            Ok(()) => installed.push("FFmpeg"),
+            Err(e) => errors.push(e),
         }
-        let stage = dir.join("_stage_ffmpeg");
-        let _ = std::fs::remove_dir_all(&stage);
-        std::fs::create_dir_all(&stage).map_err(|e| e.to_string())?;
-        let zip_path = stage.join("ffmpeg.zip");
-        std::fs::write(&zip_path, zip_bytes).map_err(|e| e.to_string())?;
-        tar_extract(&zip_path, &stage)?;
-        if let Some(ff) = find_file_recursive(&stage, "ffmpeg.exe") {
-            std::fs::copy(ff, dir.join("ffmpeg.exe")).map_err(|e| e.to_string())?;
-        }
-        if let Some(fp) = find_file_recursive(&stage, "ffprobe.exe") {
-            std::fs::copy(fp, dir.join("ffprobe.exe")).map_err(|e| e.to_string())?;
-        }
-        let _ = std::fs::remove_dir_all(&stage);
-        installed.push("FFmpeg");
     }
-
     if find(ToolKind::ExifTool).is_none() {
-        // ExifTool official Windows 64-bit zip (Oliver Betz mirror or exiftool.org).
-        let ver_bytes = net
-            .bytes("https://exiftool.org/ver.txt")
-            .map_err(|e| e.to_string())?
-            .ok_or("exiftool version unavailable")?;
-        let ver = String::from_utf8_lossy(&ver_bytes).trim().to_string();
-        let url = format!("https://exiftool.org/exiftool-{ver}_64.zip");
-        let zip_bytes = net.bytes(&url).map_err(|e| e.to_string())?.ok_or("exiftool zip download failed")?;
-        let stage = dir.join("_stage_exiftool");
-        let _ = std::fs::remove_dir_all(&stage);
-        std::fs::create_dir_all(&stage).map_err(|e| e.to_string())?;
-        let zip_path = stage.join("exiftool.zip");
-        std::fs::write(&zip_path, zip_bytes).map_err(|e| e.to_string())?;
-        tar_extract(&zip_path, &stage)?;
-        if let Some(exe) = find_file_recursive(&stage, "exiftool(-k).exe").or_else(|| find_file_recursive(&stage, "exiftool.exe")) {
-            std::fs::copy(exe, dir.join("exiftool.exe")).map_err(|e| e.to_string())?;
-            if let Some(files_dir) = find_file_recursive(&stage, "exiftool_files").or_else(|| {
-                std::fs::read_dir(&stage).ok()?.flatten().map(|e| e.path()).find(|p| p.is_dir())
-            }) {
-                let sub = files_dir.join("exiftool_files");
-                if sub.is_dir() {
-                    let target_sub = dir.join("exiftool_files");
-                    let _ = std::fs::remove_dir_all(&target_sub);
-                    let _ = copy_dir_all(&sub, &target_sub);
-                }
-            }
+        match install_exiftool(&net, &dir) {
+            Ok(()) => installed.push("ExifTool"),
+            Err(e) => errors.push(e),
         }
-        let _ = std::fs::remove_dir_all(&stage);
-        installed.push("ExifTool");
     }
 
+    if !errors.is_empty() {
+        let msg = errors.join(" | ");
+        log::debug(&format!("toolchain errors: {msg}"));
+        if installed.is_empty() {
+            return Err(msg);
+        }
+        return Err(format!("Installed {} — errors: {msg}", installed.join(", ")));
+    }
     if installed.is_empty() {
         Ok("All tools are already installed".into())
     } else {

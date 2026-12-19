@@ -37,17 +37,18 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, Ref, Result, implement, w};
 
-use super::{INNER_R, OUTER_R, Slice, WheelMode, actions, slice_at, slices_for, start_angle};
+use super::{INNER_R, OUTER_R, Slice, WIN_DIP, WheelMode, actions, slice_at, slices_for, start_angle};
 use crate::events::EventSender;
 use crate::log;
+use crate::monitors;
 use crate::render::device::RenderDevice;
 use crate::taskbar::drop::dropped_files;
 
 const CLASS: PCWSTR = w!("KortexWheel");
-const WIN_SIZE: i32 = 360;
-const HALF: f32 = WIN_SIZE as f32 / 2.0;
+const HALF_DIP: f32 = WIN_DIP / 2.0;
 
 struct LayeredSurface {
+    px_size: i32,
     hdc: HDC,
     hbmp: HBITMAP,
     old_obj: windows::Win32::Graphics::Gdi::HGDIOBJ,
@@ -56,7 +57,7 @@ struct LayeredSurface {
 }
 
 impl LayeredSurface {
-    fn new() -> Option<Self> {
+    fn new(px_size: i32, scale: f32) -> Option<Self> {
         let dev = RenderDevice::new().ok()?;
         unsafe {
             let hdc = CreateCompatibleDC(None);
@@ -66,8 +67,8 @@ impl LayeredSurface {
             let bmi = BITMAPINFO {
                 bmiHeader: BITMAPINFOHEADER {
                     biSize: size_of::<BITMAPINFOHEADER>() as u32,
-                    biWidth: WIN_SIZE,
-                    biHeight: -WIN_SIZE,
+                    biWidth: px_size,
+                    biHeight: -px_size,
                     biPlanes: 1,
                     biBitCount: 32,
                     biCompression: BI_RGB.0,
@@ -79,19 +80,20 @@ impl LayeredSurface {
             let hbmp = CreateDIBSection(Some(hdc), &bmi, DIB_RGB_COLORS, &mut bits, None, 0).ok()?;
             let old_obj = SelectObject(hdc, hbmp.into());
 
+            let dpi = 96.0 * scale;
             let props = D2D1_RENDER_TARGET_PROPERTIES {
                 r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
                 pixelFormat: D2D1_PIXEL_FORMAT {
                     format: DXGI_FORMAT_B8G8R8A8_UNORM,
                     alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED,
                 },
-                dpiX: 96.0,
-                dpiY: 96.0,
+                dpiX: dpi,
+                dpiY: dpi,
                 usage: D2D1_RENDER_TARGET_USAGE_NONE,
                 minLevel: D2D1_FEATURE_LEVEL_DEFAULT,
             };
             let rt: ID2D1DCRenderTarget = dev.d2d_factory.CreateDCRenderTarget(&props).ok()?;
-            Some(Self { hdc, hbmp, old_obj, dev, rt })
+            Some(Self { px_size, hdc, hbmp, old_obj, dev, rt })
         }
     }
 }
@@ -113,6 +115,8 @@ struct WheelState {
     slices: Vec<Slice>,
     hovered: Option<usize>,
     center: POINT,
+    scale: f32,
+    px_size: i32,
     tx: EventSender,
     visible: bool,
     surface: Option<LayeredSurface>,
@@ -138,7 +142,8 @@ impl WheelWindow {
             };
             RegisterClassW(&wc);
             let ex = WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
-            let hwnd = CreateWindowExW(ex, CLASS, w!("Kortex wheel"), WS_POPUP, 0, 0, WIN_SIZE, WIN_SIZE, None, None, Some(inst.into()), None)?;
+            let init_px = WIN_DIP as i32;
+            let hwnd = CreateWindowExW(ex, CLASS, w!("Kortex wheel"), WS_POPUP, 0, 0, init_px, init_px, None, None, Some(inst.into()), None)?;
 
             let target: IDropTarget = DropHandler.into();
             if let Err(e) = RegisterDragDrop(hwnd, &target) {
@@ -153,6 +158,8 @@ impl WheelWindow {
                     slices: slices_for(WheelMode::Convert, &[]),
                     hovered: None,
                     center: POINT::default(),
+                    scale: 1.0,
+                    px_size: init_px,
                     tx,
                     visible: false,
                     surface: None,
@@ -163,17 +170,21 @@ impl WheelWindow {
     }
 
     pub fn show(&self, mode: WheelMode, cursor: POINT) {
+        let scale = monitors::cursor_monitor().map_or(1.0, |m| m.scale).clamp(1.0, 3.0);
+        let px_size = (WIN_DIP * scale).round() as i32;
         STATE.with_borrow_mut(|s| {
             let Some(st) = s.as_mut() else { return };
             st.mode = mode;
             st.center = cursor;
+            st.scale = scale;
+            st.px_size = px_size;
             st.hovered = None;
             st.slices = slices_for(mode, &st.files);
             st.visible = true;
             unsafe {
-                let x = cursor.x - WIN_SIZE / 2;
-                let y = cursor.y - WIN_SIZE / 2;
-                let _ = SetWindowPos(self.hwnd, Some(HWND_TOPMOST), x, y, WIN_SIZE, WIN_SIZE, SWP_NOACTIVATE);
+                let x = cursor.x - px_size / 2;
+                let y = cursor.y - px_size / 2;
+                let _ = SetWindowPos(self.hwnd, Some(HWND_TOPMOST), x, y, px_size, px_size, SWP_NOACTIVATE);
                 render_layered(st);
                 let _ = ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
             }
@@ -210,8 +221,8 @@ impl IDropTarget_Impl for DropHandler_Impl {
             if let Some(st) = s.as_mut() {
                 st.files = files;
                 st.slices = slices_for(st.mode, &st.files);
-                let dx = (pt.x - st.center.x) as f32;
-                let dy = (pt.y - st.center.y) as f32;
+                let dx = (pt.x - st.center.x) as f32 / st.scale;
+                let dy = (pt.y - st.center.y) as f32 / st.scale;
                 st.hovered = slice_at(dx, dy, st.slices.len(), INNER_R, OUTER_R);
                 render_layered(st);
             }
@@ -225,8 +236,8 @@ impl IDropTarget_Impl for DropHandler_Impl {
     fn DragOver(&self, _keys: MODIFIERKEYS_FLAGS, pt: &POINTL, effect: *mut DROPEFFECT) -> Result<()> {
         STATE.with_borrow_mut(|s| {
             if let Some(st) = s.as_mut() {
-                let dx = (pt.x - st.center.x) as f32;
-                let dy = (pt.y - st.center.y) as f32;
+                let dx = (pt.x - st.center.x) as f32 / st.scale;
+                let dy = (pt.y - st.center.y) as f32 / st.scale;
                 let next = slice_at(dx, dy, st.slices.len(), INNER_R, OUTER_R);
                 if next != st.hovered {
                     st.hovered = next;
@@ -256,8 +267,8 @@ impl IDropTarget_Impl for DropHandler_Impl {
             let st = s.as_mut()?;
             let use_files = if files.is_empty() { st.files.clone() } else { files };
             let slices = slices_for(st.mode, &use_files);
-            let dx = (pt.x - st.center.x) as f32;
-            let dy = (pt.y - st.center.y) as f32;
+            let dx = (pt.x - st.center.x) as f32 / st.scale;
+            let dy = (pt.y - st.center.y) as f32 / st.scale;
             let idx = slice_at(dx, dy, slices.len(), INNER_R, OUTER_R);
             let act = idx.and_then(|i| slices.get(i).map(|sl| sl.action.clone()));
             let tx = st.tx.clone();
@@ -329,11 +340,11 @@ fn build_wedge_geometry(
 }
 
 fn render_layered(st: &mut WheelState) {
-    if st.surface.is_none() {
-        st.surface = LayeredSurface::new();
+    if st.surface.as_ref().is_none_or(|s| s.px_size != st.px_size) {
+        st.surface = LayeredSurface::new(st.px_size, st.scale);
     }
     let Some(surf) = st.surface.as_ref() else { return };
-    let rc_dc = RECT { left: 0, top: 0, right: WIN_SIZE, bottom: WIN_SIZE };
+    let rc_dc = RECT { left: 0, top: 0, right: st.px_size, bottom: st.px_size };
 
     let end_res = unsafe {
         if surf.rt.BindDC(surf.hdc, &rc_dc).is_err() {
@@ -400,7 +411,7 @@ fn render_layered(st: &mut WheelState) {
             let _ = hub_fmt.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             let _ = hub_fmt.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
 
-            let outer_shell = D2D1_ELLIPSE { point: Vector2 { x: HALF, y: HALF }, radiusX: OUTER_R + 6.0, radiusY: OUTER_R + 6.0 };
+            let outer_shell = D2D1_ELLIPSE { point: Vector2 { x: HALF_DIP, y: HALF_DIP }, radiusX: OUTER_R + 6.0, radiusY: OUTER_R + 6.0 };
             rt.FillEllipse(&outer_shell, &bg_circle);
             rt.DrawEllipse(&outer_shell, &ring_brush, 1.2, None);
 
@@ -419,24 +430,24 @@ fn render_layered(st: &mut WheelState) {
                 let fill = if hot { &wedge_hi } else { &wedge_bg };
                 let fg = if hot { &txt_dark } else { &txt_light };
 
-                if let Some(geom) = build_wedge_geometry(&surf.dev.d2d_factory, HALF, HALF, r_in, r_out, a0, a1) {
+                if let Some(geom) = build_wedge_geometry(&surf.dev.d2d_factory, HALF_DIP, HALF_DIP, r_in, r_out, a0, a1) {
                     rt.FillGeometry(&geom, fill, None);
                     rt.DrawGeometry(&geom, &ring_brush, 1.0, None);
                 }
 
-                let sx = HALF + r_mid * center_a.cos();
-                let sy = HALF + r_mid * center_a.sin();
+                let sx = HALF_DIP + r_mid * center_a.cos();
+                let sy = HALF_DIP + r_mid * center_a.sin();
                 let glyph_w: Vec<u16> = [sl.glyph].iter().collect::<String>().encode_utf16().collect();
                 let glyph_r = D2D_RECT_F { left: sx - 24.0, top: sy - 22.0, right: sx + 24.0, bottom: sy + 2.0 };
                 rt.DrawText(&glyph_w, &icon_fmt, &glyph_r, fg, Default::default(), Default::default());
 
                 let lbl = sl.label.to_ascii_uppercase();
                 let label_w: Vec<u16> = lbl.encode_utf16().collect();
-                let lr = D2D_RECT_F { left: sx - 42.0, top: sy + 2.0, right: sx + 42.0, bottom: sy + 26.0 };
+                let lr = D2D_RECT_F { left: sx - 40.0, top: sy + 2.0, right: sx + 40.0, bottom: sy + 26.0 };
                 rt.DrawText(&label_w, &label_fmt, &lr, fg, Default::default(), Default::default());
             }
 
-            let hub = D2D1_ELLIPSE { point: Vector2 { x: HALF, y: HALF }, radiusX: INNER_R - 4.0, radiusY: INNER_R - 4.0 };
+            let hub = D2D1_ELLIPSE { point: Vector2 { x: HALF_DIP, y: HALF_DIP }, radiusX: INNER_R - 4.0, radiusY: INNER_R - 4.0 };
             rt.FillEllipse(&hub, &bg_circle);
             rt.DrawEllipse(&hub, &ring_brush, 1.2, None);
 
@@ -446,10 +457,10 @@ fn render_layered(st: &mut WheelState) {
             };
             let hub_w: Vec<u16> = hub_text.encode_utf16().collect();
             let hub_r = D2D_RECT_F {
-                left: HALF - (INNER_R - 8.0),
-                top: HALF - 18.0,
-                right: HALF + (INNER_R - 8.0),
-                bottom: HALF + 18.0,
+                left: HALF_DIP - (INNER_R - 8.0),
+                top: HALF_DIP - 18.0,
+                right: HALF_DIP + (INNER_R - 8.0),
+                bottom: HALF_DIP + 18.0,
             };
             rt.DrawText(&hub_w, &hub_fmt, &hub_r, hub_brush, Default::default(), Default::default());
         }
@@ -462,8 +473,8 @@ fn render_layered(st: &mut WheelState) {
     }
 
     unsafe {
-        let dst = POINT { x: st.center.x - WIN_SIZE / 2, y: st.center.y - WIN_SIZE / 2 };
-        let sz = SIZE { cx: WIN_SIZE, cy: WIN_SIZE };
+        let dst = POINT { x: st.center.x - st.px_size / 2, y: st.center.y - st.px_size / 2 };
+        let sz = SIZE { cx: st.px_size, cy: st.px_size };
         let src = POINT { x: 0, y: 0 };
         let blend = BLENDFUNCTION {
             BlendOp: AC_SRC_OVER as u8,
