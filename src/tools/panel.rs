@@ -9,7 +9,7 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use super::capture::{self, SHOWN};
 use super::convert::{self, Kind, Outcome, To};
 use super::documents::{self, Engine};
-use super::{News, archive, choose, libre, metadata, pdf, qr, toolchain};
+use super::{News, archive, choose, image_editor, libre, metadata, pdf, qr, toolchain, video_trim};
 use crate::config::Rgba;
 use crate::controls::system;
 use crate::events::AppEvent;
@@ -65,6 +65,8 @@ pub enum ToolAction {
     SplitPdf,
     ReadQr,
     StripMeta,
+    EditImage,
+    TrimVideo,
     Zip,
     InstallTools,
 }
@@ -281,6 +283,10 @@ impl ToolsPanel {
                 }
                 if *kind == Kind::Picture && files.len() == 1 {
                     extras.push((tr("Read QR"), ToolAction::ReadQr));
+                    extras.push((tr("Edit Image"), ToolAction::EditImage));
+                }
+                if *kind == Kind::Video && files.len() == 1 {
+                    extras.push((tr("Trim Video"), ToolAction::TrimVideo));
                 }
                 if files.len() == 1 {
                     extras.push((tr("Strip Meta"), ToolAction::StripMeta));
@@ -479,6 +485,20 @@ impl Panel for ToolsPanel {
                         let res = metadata::strip_metadata(&p).map(|out| format!("Clean copy: {}", file_name(&out.to_string_lossy())));
                         tx.send(AppEvent::Tool(News::ActionDone(res)));
                     });
+                }
+            }
+            ToolAction::EditImage => {
+                if let Work::Ready { files, .. } = &self.work
+                    && let Some(first) = files.first()
+                {
+                    image_editor::open(Path::new(first), ctx.tx.clone());
+                }
+            }
+            ToolAction::TrimVideo => {
+                if let Work::Ready { files, .. } = &self.work
+                    && let Some(first) = files.first()
+                {
+                    video_trim::open(Path::new(first), ctx.tx.clone());
                 }
             }
             ToolAction::Zip => {

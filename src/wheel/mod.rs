@@ -39,6 +39,8 @@ pub enum SliceAction {
     SplitPdf,
     ReadQr,
     StripMeta,
+    EditImage,
+    TrimVideo,
     CopyPath,
     OpenTerminal,
     OpenFolder,
@@ -110,6 +112,10 @@ pub fn slices_for(mode: WheelMode, files: &[String]) -> Vec<Slice> {
             }
             if kind == Some(Kind::Picture) && files.len() == 1 {
                 out.push(Slice { label: "Read QR".into(), glyph: '\u{ED14}', action: SliceAction::ReadQr });
+                out.push(Slice { label: "Edit Image".into(), glyph: '\u{E70F}', action: SliceAction::EditImage });
+            }
+            if kind == Some(Kind::Video) && files.len() == 1 {
+                out.push(Slice { label: "Trim Video".into(), glyph: '\u{E8C6}', action: SliceAction::TrimVideo });
             }
             if files.len() == 1 {
                 out.push(Slice { label: "Strip Meta".into(), glyph: '\u{E72E}', action: SliceAction::StripMeta });

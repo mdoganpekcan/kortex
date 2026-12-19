@@ -696,3 +696,5 @@ Strip Meta	Strip Meta
 Tool install failed	Tool install failed
 Tools ready	Tools ready
 Zip	Zip
+Edit Image	Edit Image
+Trim Video	Trim Video

@@ -696,3 +696,5 @@ Strip Meta	Metadata Sil
 Tool install failed	Araç kurulumu başarısız
 Tools ready	Araçlar hazır
 Zip	Ziple
+Edit Image	Görseli Düzenle
+Trim Video	Videoyu Kes

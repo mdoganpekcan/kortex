@@ -13,7 +13,7 @@ use crate::events::{AppEvent, EventSender};
 use crate::net;
 use crate::search::shell::show_in_folder;
 use crate::shelf;
-use crate::tools::{News, archive, convert, metadata, pdf, qr};
+use crate::tools::{News, archive, convert, image_editor, metadata, pdf, qr, video_trim};
 
 pub fn execute(action: &SliceAction, files: &[String], tx: &EventSender, hwnd: HWND) {
     if files.is_empty() {
@@ -87,6 +87,12 @@ pub fn execute(action: &SliceAction, files: &[String], tx: &EventSender, hwnd: H
                 let res = metadata::strip_metadata(&p).map(|out| format!("Clean copy: {}", file_name(&out)));
                 tx.send(AppEvent::Tool(News::ActionDone(res)));
             });
+        }
+        SliceAction::EditImage => {
+            image_editor::open(Path::new(&files[0]), tx.clone());
+        }
+        SliceAction::TrimVideo => {
+            video_trim::open(Path::new(&files[0]), tx.clone());
         }
         SliceAction::CopyPath => {
             let joined = files.join("\r\n");

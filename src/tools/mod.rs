@@ -6,6 +6,7 @@ pub mod choose;
 pub mod convert;
 pub mod documents;
 pub mod libre;
+pub mod image_editor;
 pub mod media;
 pub mod metadata;
 pub mod office;
@@ -15,6 +16,7 @@ pub mod pdf;
 pub mod picker;
 pub mod qr;
 pub mod toolchain;
+pub mod video_trim;
 pub mod webdl;
 
 use std::path::PathBuf;

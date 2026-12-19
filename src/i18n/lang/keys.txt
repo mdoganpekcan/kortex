@@ -131,6 +131,7 @@ Drop files here
 Drop pictures, videos or documents here
 Duplicate
 Dynamic Island and dock
+Edit Image
 Empty pill
 End
 End task
@@ -563,6 +564,7 @@ Top
 Touchpad
 Town or city
 Tray icons
+Trim Video
 Troubleshoot
 Try another word, or another tab
 Turn auto-hide off
