@@ -1,6 +1,7 @@
 //! Public web media downloader (`Ctrl+Shift+D`): direct images via HTTP or
 //! video/audio pages via `yt-dlp` into `Downloads\Kortex\`.
 
+use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
 use std::process::Command;
 
@@ -81,7 +82,7 @@ fn download_ytdlp(url: &str) -> Result<PathBuf, String> {
         cmd.args(["--ffmpeg-location", &ff_dir.to_string_lossy()]);
     }
     cmd.arg(url);
-    let out = cmd.output().map_err(|e| format!("yt-dlp failed: {e}"))?;
+    let out = cmd.creation_flags(0x0800_0000).output().map_err(|e| format!("yt-dlp failed: {e}"))?;
     if !out.status.success() {
         let err = String::from_utf8_lossy(&out.stderr);
         let first_line = err.lines().find(|l| !l.trim().is_empty()).unwrap_or("Download failed");

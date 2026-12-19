@@ -699,3 +699,13 @@ Tools ready	Tools ready
 Zip	Zip
 Edit Image	Edit Image
 Trim Video	Trim Video
+Beyin	Beyin
+Beyin error	Beyin error
+Capture	Capture
+Connecting to Avenox Beyin vault...	Connecting to Avenox Beyin vault...
+Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
+Quick capture note or URL (Enter)	Quick capture note or URL (Enter)
+Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
+Sync	Sync
+Task	Task
+Visualizer	Visualizer

@@ -102,6 +102,8 @@ pub enum AppEvent {
     Tool(crate::tools::News),
     /// A local app or shortcut was picked for the Apps tab.
     AppsPicked(Vec<String>),
+    /// Events from the Avenox Beyin V3 background tasks.
+    Beyin(crate::beyin::News),
     Shelf(crate::shelf::News),
     /// Take a screenshot once the island is out of the way: of the whole
     /// screen, or of what is picked.

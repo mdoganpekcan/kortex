@@ -1,6 +1,7 @@
 //! Lightweight native Win32/Direct2D Video Trim editor (In/Out markers + FFmpeg).
 
 use std::cell::RefCell;
+use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -91,6 +92,7 @@ fn probe_duration(path: &Path) -> f64 {
     let out = Command::new(ffprobe)
         .args(["-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1"])
         .arg(path)
+        .creation_flags(0x0800_0000)
         .output();
     if let Ok(o) = out
         && o.status.success()
@@ -163,6 +165,7 @@ fn run_trim(path: PathBuf, range: TrimRange, tx: EventSender) {
         let args = ffmpeg_args(&path, &dst, range.start_s, range.end_s, false);
         let res = Command::new(ffmpeg)
             .args(&args)
+            .creation_flags(0x0800_0000)
             .output()
             .map_err(|e| format!("FFmpeg failed: {e}"))
             .and_then(|o| {

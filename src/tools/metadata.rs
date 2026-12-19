@@ -1,5 +1,6 @@
 //! Metadata stripping via ExifTool without modifying the original file.
 
+use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -20,6 +21,7 @@ pub fn strip_metadata(path: &Path) -> Result<PathBuf, String> {
 
     let out = Command::new(exiftool)
         .args(["-all=", "-o", &out_path.to_string_lossy(), &path.to_string_lossy()])
+        .creation_flags(0x0800_0000)
         .output()
         .map_err(|e| format!("ExifTool failed: {e}"))?;
     if !out.status.success() || !out_path.is_file() {

@@ -3,6 +3,7 @@
 //! Resolves tools from `data/tools/` first, then `PATH`. Missing tools can be
 //! downloaded on demand with SHA-256 verification into `data/tools/`.
 
+use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -116,6 +117,7 @@ fn tar_extract(archive: &Path, dest: &Path) -> Result<(), String> {
     let tar = Path::new(r"C:\Windows\System32\tar.exe");
     let out = Command::new(tar)
         .args(["-xf", &archive.to_string_lossy(), "-C", &dest.to_string_lossy()])
+        .creation_flags(0x0800_0000)
         .output()
         .map_err(|e| format!("tar failed: {e}"))?;
     if !out.status.success() {

@@ -1,5 +1,6 @@
 //! Archive extraction & ZIP creation using Windows 11 built-in `tar.exe`.
 
+use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -24,6 +25,7 @@ pub fn extract(archive: &Path) -> Result<PathBuf, String> {
 
     let out = Command::new(TAR)
         .args(["-xf", &archive.to_string_lossy(), "-C", &dest.to_string_lossy()])
+        .creation_flags(0x0800_0000)
         .output()
         .map_err(|e| format!("tar failed: {e}"))?;
     if !out.status.success() {
@@ -50,7 +52,7 @@ pub fn compress_zip(paths: &[PathBuf]) -> Result<PathBuf, String> {
         let name = p.file_name().ok_or("Invalid file name")?;
         cmd.arg(name);
     }
-    let out = cmd.output().map_err(|e| format!("tar failed: {e}"))?;
+    let out = cmd.creation_flags(0x0800_0000).output().map_err(|e| format!("tar failed: {e}"))?;
     if !out.status.success() {
         let _ = std::fs::remove_file(&out_zip);
         return Err(format!("Zip failed: {}", String::from_utf8_lossy(&out.stderr)));

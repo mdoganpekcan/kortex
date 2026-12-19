@@ -36,6 +36,8 @@ Automatic
 Background
 Battery opens
 Behaviour
+Beyin
+Beyin error
 Black
 Bluetooth
 Bluetooth and devices
@@ -54,6 +56,7 @@ Camera
 Can't be read
 Cancel
 Caps Lock
+Capture
 Cast
 Centred
 Change
@@ -90,6 +93,7 @@ Colours of the island
 Connect
 Connected
 Connected, secured
+Connecting to Avenox Beyin vault...
 Convert
 Convert files
 Converted
@@ -102,6 +106,7 @@ Copy the link, then press Paste link.
 Copy “Secret address in iCal format”, then press Paste link.
 Couldn't be opened
 Counts an app's new notifications on its icon
+Create new task in Beyin (Enter)
 Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Space
@@ -411,6 +416,7 @@ Project page
 Push the pointer against the edge to bring the dock back
 Quick
 Quick Controls
+Quick capture note or URL (Enter)
 Quick settings
 Quick settings button
 Quit
@@ -442,6 +448,7 @@ Screenshot key
 Screenshot taken
 Scroll over the dock to turn the volume
 Search
+Search Second Brain vault (Enter)
 Search key
 Search on the dock
 Search the web for “{}”
@@ -493,8 +500,10 @@ Storage
 Strip Meta
 Sunset
 Support PixelPerch
+Sync
 Synced lyrics
 Tabs
+Task
 Task Manager
 Task Manager order
 Task Manager rows
@@ -591,6 +600,7 @@ Use PixelPerch's taskbar
 VPN
 Version {}
 Violet
+Visualizer
 Voice access
 Volume
 Volume mixer

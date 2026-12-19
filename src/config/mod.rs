@@ -261,8 +261,8 @@ impl Theme {
 }
 
 /// Every tab, in the usual order.
-pub const PANELS: [&str; 12] = [
-    "music", "search", "apps", "calendar", "widgets", "tools", "shelf", "taskmgr", "screentime", "clipboard", "notifications", "controls",
+pub const PANELS: [&str; 13] = [
+    "music", "search", "apps", "beyin", "calendar", "widgets", "tools", "shelf", "taskmgr", "screentime", "clipboard", "notifications", "controls",
 ];
 
 /// Which tabs there were when `panels` was written.
@@ -821,6 +821,19 @@ impl Default for WheelCfg {
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
+pub struct BeyinCfg {
+    /// Path to the Avenox Second Brain (V3) vault folder.
+    pub vault: String,
+}
+
+impl Default for BeyinCfg {
+    fn default() -> Self {
+        Self { vault: r"C:\Users\velcr\Documents\MY_AGENTS\agybeynim".into() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
 pub struct Config {
     pub general: General,
     pub island: IslandCfg,
@@ -843,6 +856,7 @@ pub struct Config {
     pub screenshots: ScreenshotsCfg,
     pub webdl: WebDlCfg,
     pub wheel: WheelCfg,
+    pub beyin: BeyinCfg,
 }
 
 impl Default for Config {
@@ -867,6 +881,7 @@ impl Default for Config {
             screenshots: ScreenshotsCfg::default(),
             webdl: WebDlCfg::default(),
             wheel: WheelCfg::default(),
+            beyin: BeyinCfg::default(),
         };
         c.add_builtin_themes();
         c

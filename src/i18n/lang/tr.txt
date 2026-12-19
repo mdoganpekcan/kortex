@@ -698,3 +698,13 @@ Tools ready	Araçlar hazır
 Zip	Ziple
 Edit Image	Görseli Düzenle
 Trim Video	Videoyu Kes
+Beyin	Beyin
+Beyin error	Beyin hatası
+Capture	Yakala
+Connecting to Avenox Beyin vault...	Avenox Beyin kasasına bağlanılıyor...
+Create new task in Beyin (Enter)	Beyin içinde yeni görev oluştur (Enter)
+Quick capture note or URL (Enter)	Hızlı not veya URL yakala (Enter)
+Search Second Brain vault (Enter)	İkinci Beyin kasasında ara (Enter)
+Sync	Eşitle
+Task	Görev
+Visualizer	Görselleştirici

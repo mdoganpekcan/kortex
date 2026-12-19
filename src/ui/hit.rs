@@ -24,6 +24,8 @@ pub enum Action {
     Time(crate::screentime::panel::TimeAction),
     /// Actions in the Apps launcher tab.
     Apps(crate::apps::panel::AppsAction),
+    /// Actions in the Avenox Beyin V3 tab.
+    Beyin(crate::beyin::panel::BeyinAction),
     /// One of the places the empty Music tab offers.
     Listen(usize),
     /// The music panel's volume bar (a drag region).

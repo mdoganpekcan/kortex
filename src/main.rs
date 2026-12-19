@@ -7,6 +7,7 @@ mod i18n;
 mod apps;
 mod app;
 mod autostart;
+mod beyin;
 mod calendar;
 mod clipboard;
 mod controls;

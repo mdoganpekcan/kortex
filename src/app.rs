@@ -380,6 +380,7 @@ fn make_panel(id: PanelId, tx: &EventSender) -> Box<dyn Panel> {
     match id {
         PanelId::Music => Box::new(MusicPanel::new(tx.clone())),
         PanelId::Apps => Box::new(crate::apps::panel::AppsPanel::new()),
+        PanelId::Beyin => Box::new(crate::beyin::panel::BeyinPanel::new()),
         PanelId::Calendar => Box::new(crate::calendar::panel::CalendarPanel::new(tx)),
         PanelId::Shelf => Box::new(crate::shelf::panel::ShelfPanel::new()),
         PanelId::ScreenTime => Box::new(crate::screentime::panel::TimePanel::new()),
@@ -1557,6 +1558,7 @@ impl App {
             | AppEvent::EventSoon { .. }
             | AppEvent::Search(_)
             | AppEvent::AppsPicked(_)
+            | AppEvent::Beyin(_)
             | AppEvent::TaskSample(_)
             | AppEvent::ClipboardChanged
             | AppEvent::Notifications(_)
