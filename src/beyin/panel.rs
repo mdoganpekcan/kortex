@@ -95,6 +95,7 @@ impl BeyinPanel {
         let tx = ctx.tx.clone();
         match self.mode {
             Mode::Capture => {
+                self.status_line = "...".into();
                 net::spawn("beyin-capture", move || {
                     let res = cli::capture(&v, &text);
                     tx.send(AppEvent::Beyin(News::Action(res)));
@@ -102,12 +103,15 @@ impl BeyinPanel {
                 self.field.text.clear();
             }
             Mode::Search => {
+                self.hits.clear();
+                self.status_line = format!("{}...", tr("Search"));
                 net::spawn("beyin-search", move || {
                     let res = cli::search(&v, &text);
                     tx.send(AppEvent::Beyin(News::Search(res)));
                 });
             }
             Mode::Task => {
+                self.status_line = "...".into();
                 net::spawn("beyin-task", move || {
                     let res = cli::create_task(&v, &text);
                     tx.send(AppEvent::Beyin(News::Action(res)));
@@ -267,6 +271,7 @@ impl Panel for BeyinPanel {
             News::Recap(Err(_)) => false,
             News::Search(Ok(hits)) => {
                 self.hits = hits.clone();
+                self.status_line = if self.hits.is_empty() { tr("No matches").into() } else { String::new() };
                 true
             }
             News::Search(Err(err)) => {
@@ -278,6 +283,7 @@ impl Panel for BeyinPanel {
                     Ok(msg) => (GLYPH_DONE, tr("Beyin"), msg.clone()),
                     Err(err) => (GLYPH_ERR, tr("Beyin error"), err.clone()),
                 };
+                self.status_line = detail.clone();
                 self.popups.push(PopupKind::Note { glyph, title: title.into(), detail });
                 true
             }
@@ -298,6 +304,7 @@ impl Panel for BeyinPanel {
         }
         if key == VK_RETURN {
             self.submit(ctx);
+            self.field.release();
             return true;
         }
         if key == VK_ESCAPE {
