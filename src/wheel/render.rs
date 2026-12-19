@@ -1,38 +1,110 @@
-//! Topmost transparent radial wheel window (`KortexWheel`) with OLE `IDropTarget`.
+//! Topmost per-pixel transparent Nashi-style annular-wedge wheel (`KortexWheel`).
+//! Uses `UpdateLayeredWindow` with `ID2D1DCRenderTarget` so the area outside the
+//! circular ring is 100% transparent, and renders only on show/hover changes.
 
 use std::cell::RefCell;
 use std::f32::consts::PI;
 
 use windows::Foundation::Numerics::Vector2;
-use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, POINTL, RECT, WPARAM};
-use windows::Win32::Graphics::Direct2D::Common::{D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F};
-use windows::Win32::Graphics::Direct2D::{
-    D2D1_ELLIPSE, D2D1_FEATURE_LEVEL_DEFAULT, D2D1_HWND_RENDER_TARGET_PROPERTIES, D2D1_PRESENT_OPTIONS_NONE,
-    D2D1_RENDER_TARGET_PROPERTIES, D2D1_RENDER_TARGET_TYPE_DEFAULT, D2D1_RENDER_TARGET_USAGE_NONE, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE,
-    ID2D1HwndRenderTarget,
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, POINTL, RECT, SIZE, WPARAM};
+use windows::Win32::Graphics::Direct2D::Common::{
+    D2D_RECT_F, D2D_SIZE_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED,
+    D2D1_FIGURE_END_CLOSED, D2D1_PIXEL_FORMAT,
 };
-use windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT_CENTER;
+use windows::Win32::Graphics::Direct2D::{
+    D2D1_ARC_SEGMENT, D2D1_ARC_SIZE_LARGE, D2D1_ARC_SIZE_SMALL, D2D1_ELLIPSE, D2D1_FEATURE_LEVEL_DEFAULT,
+    D2D1_RENDER_TARGET_PROPERTIES, D2D1_RENDER_TARGET_TYPE_DEFAULT, D2D1_RENDER_TARGET_USAGE_NONE,
+    D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE,
+    ID2D1DCRenderTarget,
+};
+use windows::Win32::Graphics::DirectWrite::{
+    DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_WEIGHT_SEMI_BOLD,
+    DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_CENTER,
+};
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_B8G8R8A8_UNORM;
-use windows::Win32::Graphics::Gdi::{BeginPaint, EndPaint, PAINTSTRUCT};
+use windows::Win32::Graphics::Gdi::{
+    AC_SRC_ALPHA, AC_SRC_OVER, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION, CreateCompatibleDC,
+    CreateDIBSection, DIB_RGB_COLORS, DeleteDC, DeleteObject, HBITMAP, HDC, SelectObject,
+};
 use windows::Win32::System::Com::IDataObject;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Ole::{DROPEFFECT, DROPEFFECT_COPY, DROPEFFECT_NONE, IDropTarget, IDropTarget_Impl, RegisterDragDrop};
 use windows::Win32::System::SystemServices::MODIFIERKEYS_FLAGS;
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, HWND_TOPMOST, LWA_ALPHA, RegisterClassW, SW_HIDE, SW_SHOWNOACTIVATE, SWP_NOACTIVATE,
-    SetLayeredWindowAttributes, SetWindowPos, ShowWindow, WM_ERASEBKGND, WM_PAINT, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE,
-    WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
+    CreateWindowExW, DefWindowProcW, HWND_TOPMOST, RegisterClassW, SW_HIDE, SW_SHOWNOACTIVATE, SWP_NOACTIVATE,
+    SetWindowPos, ShowWindow, ULW_ALPHA, UpdateLayeredWindow, WM_ERASEBKGND, WNDCLASSW, WS_EX_LAYERED,
+    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
 };
 use windows::core::{PCWSTR, Ref, Result, implement, w};
 
-use super::{INNER_R, OUTER_R, Slice, WheelMode, actions, slice_at, slices_for};
+use super::{INNER_R, OUTER_R, Slice, WheelMode, actions, slice_at, slices_for, start_angle};
 use crate::events::EventSender;
 use crate::log;
 use crate::render::device::RenderDevice;
 use crate::taskbar::drop::dropped_files;
 
 const CLASS: PCWSTR = w!("KortexWheel");
-const SIZE: i32 = (OUTER_R as i32) * 2 + 24;
+const WIN_SIZE: i32 = 360;
+const HALF: f32 = WIN_SIZE as f32 / 2.0;
+
+struct LayeredSurface {
+    hdc: HDC,
+    hbmp: HBITMAP,
+    old_obj: windows::Win32::Graphics::Gdi::HGDIOBJ,
+    dev: RenderDevice,
+    rt: ID2D1DCRenderTarget,
+}
+
+impl LayeredSurface {
+    fn new() -> Option<Self> {
+        let dev = RenderDevice::new().ok()?;
+        unsafe {
+            let hdc = CreateCompatibleDC(None);
+            if hdc.is_invalid() {
+                return None;
+            }
+            let bmi = BITMAPINFO {
+                bmiHeader: BITMAPINFOHEADER {
+                    biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                    biWidth: WIN_SIZE,
+                    biHeight: -WIN_SIZE,
+                    biPlanes: 1,
+                    biBitCount: 32,
+                    biCompression: BI_RGB.0,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
+            let mut bits: *mut std::ffi::c_void = std::ptr::null_mut();
+            let hbmp = CreateDIBSection(Some(hdc), &bmi, DIB_RGB_COLORS, &mut bits, None, 0).ok()?;
+            let old_obj = SelectObject(hdc, hbmp.into());
+
+            let props = D2D1_RENDER_TARGET_PROPERTIES {
+                r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
+                pixelFormat: D2D1_PIXEL_FORMAT {
+                    format: DXGI_FORMAT_B8G8R8A8_UNORM,
+                    alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED,
+                },
+                dpiX: 96.0,
+                dpiY: 96.0,
+                usage: D2D1_RENDER_TARGET_USAGE_NONE,
+                minLevel: D2D1_FEATURE_LEVEL_DEFAULT,
+            };
+            let rt: ID2D1DCRenderTarget = dev.d2d_factory.CreateDCRenderTarget(&props).ok()?;
+            Some(Self { hdc, hbmp, old_obj, dev, rt })
+        }
+    }
+}
+
+impl Drop for LayeredSurface {
+    fn drop(&mut self) {
+        unsafe {
+            SelectObject(self.hdc, self.old_obj);
+            let _ = DeleteObject(self.hbmp.into());
+            let _ = DeleteDC(self.hdc);
+        }
+    }
+}
 
 struct WheelState {
     hwnd: HWND,
@@ -43,7 +115,7 @@ struct WheelState {
     center: POINT,
     tx: EventSender,
     visible: bool,
-    rt: Option<(RenderDevice, ID2D1HwndRenderTarget)>,
+    surface: Option<LayeredSurface>,
 }
 
 thread_local! {
@@ -66,8 +138,7 @@ impl WheelWindow {
             };
             RegisterClassW(&wc);
             let ex = WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
-            let hwnd = CreateWindowExW(ex, CLASS, w!("Kortex wheel"), WS_POPUP, 0, 0, SIZE, SIZE, None, None, Some(inst.into()), None)?;
-            let _ = SetLayeredWindowAttributes(hwnd, windows::Win32::Foundation::COLORREF(0), 235, LWA_ALPHA);
+            let hwnd = CreateWindowExW(ex, CLASS, w!("Kortex wheel"), WS_POPUP, 0, 0, WIN_SIZE, WIN_SIZE, None, None, Some(inst.into()), None)?;
 
             let target: IDropTarget = DropHandler.into();
             if let Err(e) = RegisterDragDrop(hwnd, &target) {
@@ -84,7 +155,7 @@ impl WheelWindow {
                     center: POINT::default(),
                     tx,
                     visible: false,
-                    rt: None,
+                    surface: None,
                 });
             });
             Ok(Self { hwnd })
@@ -100,11 +171,11 @@ impl WheelWindow {
             st.slices = slices_for(mode, &st.files);
             st.visible = true;
             unsafe {
-                let x = cursor.x - SIZE / 2;
-                let y = cursor.y - SIZE / 2;
-                let _ = SetWindowPos(self.hwnd, Some(HWND_TOPMOST), x, y, SIZE, SIZE, SWP_NOACTIVATE);
+                let x = cursor.x - WIN_SIZE / 2;
+                let y = cursor.y - WIN_SIZE / 2;
+                let _ = SetWindowPos(self.hwnd, Some(HWND_TOPMOST), x, y, WIN_SIZE, WIN_SIZE, SWP_NOACTIVATE);
+                render_layered(st);
                 let _ = ShowWindow(self.hwnd, SW_SHOWNOACTIVATE);
-                let _ = windows::Win32::Graphics::Gdi::InvalidateRect(Some(self.hwnd), None, false);
             }
         });
     }
@@ -142,9 +213,7 @@ impl IDropTarget_Impl for DropHandler_Impl {
                 let dx = (pt.x - st.center.x) as f32;
                 let dy = (pt.y - st.center.y) as f32;
                 st.hovered = slice_at(dx, dy, st.slices.len(), INNER_R, OUTER_R);
-                unsafe {
-                    let _ = windows::Win32::Graphics::Gdi::InvalidateRect(Some(st.hwnd), None, false);
-                }
+                render_layered(st);
             }
         });
         if let Some(e) = unsafe { effect.as_mut() } {
@@ -161,9 +230,7 @@ impl IDropTarget_Impl for DropHandler_Impl {
                 let next = slice_at(dx, dy, st.slices.len(), INNER_R, OUTER_R);
                 if next != st.hovered {
                     st.hovered = next;
-                    unsafe {
-                        let _ = windows::Win32::Graphics::Gdi::InvalidateRect(Some(st.hwnd), None, false);
-                    }
+                    render_layered(st);
                 }
             }
         });
@@ -177,9 +244,7 @@ impl IDropTarget_Impl for DropHandler_Impl {
         STATE.with_borrow_mut(|s| {
             if let Some(st) = s.as_mut() {
                 st.hovered = None;
-                unsafe {
-                    let _ = windows::Win32::Graphics::Gdi::InvalidateRect(Some(st.hwnd), None, false);
-                }
+                render_layered(st);
             }
         });
         Ok(())
@@ -219,112 +284,193 @@ impl IDropTarget_Impl for DropHandler_Impl {
 unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     match msg {
         WM_ERASEBKGND => LRESULT(1),
-        WM_PAINT => {
-            let mut ps = PAINTSTRUCT::default();
-            unsafe {
-                let _ = BeginPaint(hwnd, &mut ps);
-            }
-            let visible = STATE.with_borrow(|s| s.as_ref().is_some_and(|st| st.visible));
-            if visible {
-                paint_wheel(hwnd);
-            }
-            unsafe {
-                let _ = EndPaint(hwnd, &ps);
-            }
-            LRESULT(0)
-        }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
     }
 }
 
-fn create_wheel_rt(hwnd: HWND, w: u32, h: u32) -> Option<(RenderDevice, ID2D1HwndRenderTarget)> {
-    let dev = RenderDevice::new().ok()?;
-    let props = D2D1_RENDER_TARGET_PROPERTIES {
-        r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
-        pixelFormat: windows::Win32::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT {
-            format: DXGI_FORMAT_B8G8R8A8_UNORM,
-            alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED,
-        },
-        dpiX: 96.0,
-        dpiY: 96.0,
-        usage: D2D1_RENDER_TARGET_USAGE_NONE,
-        minLevel: D2D1_FEATURE_LEVEL_DEFAULT,
-    };
-    let hwnd_props = D2D1_HWND_RENDER_TARGET_PROPERTIES {
-        hwnd,
-        pixelSize: windows::Win32::Graphics::Direct2D::Common::D2D_SIZE_U { width: w, height: h },
-        presentOptions: D2D1_PRESENT_OPTIONS_NONE,
-    };
-    let rt: ID2D1HwndRenderTarget = unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }.ok()?;
-    Some((dev, rt))
+fn pt_on_circle(cx: f32, cy: f32, r: f32, angle: f32) -> Vector2 {
+    Vector2 { x: cx + r * angle.cos(), y: cy + r * angle.sin() }
 }
 
-fn paint_wheel(hwnd: HWND) {
-    let mut rc = RECT::default();
+fn build_wedge_geometry(
+    factory: &windows::Win32::Graphics::Direct2D::ID2D1Factory,
+    cx: f32,
+    cy: f32,
+    r_in: f32,
+    r_out: f32,
+    a0: f32,
+    a1: f32,
+) -> Option<windows::Win32::Graphics::Direct2D::ID2D1PathGeometry> {
     unsafe {
-        if windows::Win32::UI::WindowsAndMessaging::GetClientRect(hwnd, &mut rc).is_err() {
+        let geom = factory.CreatePathGeometry().ok()?;
+        let sink = geom.Open().ok()?;
+        let large = if (a1 - a0).abs() > PI { D2D1_ARC_SIZE_LARGE } else { D2D1_ARC_SIZE_SMALL };
+        sink.BeginFigure(pt_on_circle(cx, cy, r_in, a0), D2D1_FIGURE_BEGIN_FILLED);
+        sink.AddLine(pt_on_circle(cx, cy, r_out, a0));
+        sink.AddArc(&D2D1_ARC_SEGMENT {
+            point: pt_on_circle(cx, cy, r_out, a1),
+            size: D2D_SIZE_F { width: r_out, height: r_out },
+            rotationAngle: 0.0,
+            sweepDirection: D2D1_SWEEP_DIRECTION_CLOCKWISE,
+            arcSize: large,
+        });
+        sink.AddLine(pt_on_circle(cx, cy, r_in, a1));
+        sink.AddArc(&D2D1_ARC_SEGMENT {
+            point: pt_on_circle(cx, cy, r_in, a0),
+            size: D2D_SIZE_F { width: r_in, height: r_in },
+            rotationAngle: 0.0,
+            sweepDirection: D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE,
+            arcSize: large,
+        });
+        sink.EndFigure(D2D1_FIGURE_END_CLOSED);
+        sink.Close().ok()?;
+        Some(geom)
+    }
+}
+
+fn render_layered(st: &mut WheelState) {
+    if st.surface.is_none() {
+        st.surface = LayeredSurface::new();
+    }
+    let Some(surf) = st.surface.as_ref() else { return };
+    let rc_dc = RECT { left: 0, top: 0, right: WIN_SIZE, bottom: WIN_SIZE };
+
+    let end_res = unsafe {
+        if surf.rt.BindDC(surf.hdc, &rc_dc).is_err() {
             return;
         }
-    }
-    let w = (rc.right - rc.left).max(1) as u32;
-    let h = (rc.bottom - rc.top).max(1) as u32;
+        surf.rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+        surf.rt.BeginDraw();
+        surf.rt.Clear(Some(&D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }));
 
-    STATE.with_borrow_mut(|s| {
-        let Some(st) = s.as_mut() else { return };
-        if st.rt.is_none() {
-            st.rt = create_wheel_rt(hwnd, w, h);
-        }
-        let Some((dev, rt)) = st.rt.as_ref() else { return };
-        let end_res = unsafe {
-            rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
-            rt.BeginDraw();
-            rt.Clear(Some(&D2D1_COLOR_F { r: 0.08, g: 0.09, b: 0.11, a: 0.94 }));
+        let rt = &surf.rt;
+        let bg_circle = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.09, g: 0.095, b: 0.11, a: 0.92 }, None);
+        let ring_brush = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 1.0, g: 1.0, b: 1.0, a: 0.12 }, None);
+        let wedge_bg = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.15, g: 0.16, b: 0.19, a: 0.96 }, None);
+        let wedge_hi = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.92, g: 0.70, b: 0.03, a: 0.96 }, None);
+        let txt_light = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.96, g: 0.96, b: 0.97, a: 1.0 }, None);
+        let txt_dark = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.08, g: 0.08, b: 0.09, a: 1.0 }, None);
+        let txt_gold = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.96, g: 0.78, b: 0.18, a: 1.0 }, None);
 
-            let cx = w as f32 / 2.0;
-            let cy = h as f32 / 2.0;
+        let icon_fmt = surf.dev.dwrite.CreateTextFormat(
+            w!("Segoe Fluent Icons"),
+            None,
+            DWRITE_FONT_WEIGHT_SEMI_BOLD,
+            DWRITE_FONT_STYLE_NORMAL,
+            DWRITE_FONT_STRETCH_NORMAL,
+            20.0,
+            w!("en-us"),
+        );
+        let label_fmt = surf.dev.dwrite.CreateTextFormat(
+            w!("Segoe UI"),
+            None,
+            DWRITE_FONT_WEIGHT_SEMI_BOLD,
+            DWRITE_FONT_STYLE_NORMAL,
+            DWRITE_FONT_STRETCH_NORMAL,
+            10.0,
+            w!("en-us"),
+        );
+        let hub_fmt = surf.dev.dwrite.CreateTextFormat(
+            w!("Segoe UI"),
+            None,
+            DWRITE_FONT_WEIGHT_BOLD,
+            DWRITE_FONT_STYLE_NORMAL,
+            DWRITE_FONT_STRETCH_NORMAL,
+            11.5,
+            w!("en-us"),
+        );
 
-            if let Ok(bg_brush) = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.16, g: 0.18, b: 0.22, a: 0.95 }, None)
-                && let Ok(hi_brush) = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.28, g: 0.56, b: 0.96, a: 0.95 }, None)
-                && let Ok(txt_brush) = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.95, g: 0.96, b: 0.98, a: 1.0 }, None)
-                && let Ok(fmt) = dev.dwrite.CreateTextFormat(
-                    w!("Segoe UI"),
-                    None,
-                    windows::Win32::Graphics::DirectWrite::DWRITE_FONT_WEIGHT_SEMI_BOLD,
-                    windows::Win32::Graphics::DirectWrite::DWRITE_FONT_STYLE_NORMAL,
-                    windows::Win32::Graphics::DirectWrite::DWRITE_FONT_STRETCH_NORMAL,
-                    11.5,
-                    w!("en-us"),
-                )
-            {
-                let _ = fmt.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
-                rt.FillEllipse(
-                    &D2D1_ELLIPSE { point: Vector2 { x: cx, y: cy }, radiusX: INNER_R, radiusY: INNER_R },
-                    &bg_brush,
-                );
-                let title_w: Vec<u16> = st.mode.title().encode_utf16().collect();
-                let title_r = D2D_RECT_F { left: cx - INNER_R, top: cy - 8.0, right: cx + INNER_R, bottom: cy + 8.0 };
-                rt.DrawText(&title_w, &fmt, &title_r, &txt_brush, Default::default(), Default::default());
+        if let (
+            Ok(bg_circle),
+            Ok(ring_brush),
+            Ok(wedge_bg),
+            Ok(wedge_hi),
+            Ok(txt_light),
+            Ok(txt_dark),
+            Ok(txt_gold),
+            Ok(icon_fmt),
+            Ok(label_fmt),
+            Ok(hub_fmt),
+        ) = (bg_circle, ring_brush, wedge_bg, wedge_hi, txt_light, txt_dark, txt_gold, icon_fmt, label_fmt, hub_fmt)
+        {
+            let _ = icon_fmt.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            let _ = icon_fmt.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            let _ = label_fmt.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            let _ = label_fmt.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            let _ = hub_fmt.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            let _ = hub_fmt.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
 
-                let n = st.slices.len().max(1);
-                let r_mid = (INNER_R + OUTER_R) * 0.5;
-                for (i, sl) in st.slices.iter().enumerate() {
-                    let angle = (i as f32 + 0.5) * (2.0 * PI / n as f32);
-                    let sx = cx + angle.sin() * r_mid;
-                    let sy = cy - angle.cos() * r_mid;
-                    let brush = if st.hovered == Some(i) { &hi_brush } else { &bg_brush };
-                    rt.FillEllipse(
-                        &D2D1_ELLIPSE { point: Vector2 { x: sx, y: sy }, radiusX: 34.0, radiusY: 20.0 },
-                        brush,
-                    );
-                    let label_w: Vec<u16> = sl.label.encode_utf16().collect();
-                    let lr = D2D_RECT_F { left: sx - 32.0, top: sy - 8.0, right: sx + 32.0, bottom: sy + 8.0 };
-                    rt.DrawText(&label_w, &fmt, &lr, &txt_brush, Default::default(), Default::default());
+            let outer_shell = D2D1_ELLIPSE { point: Vector2 { x: HALF, y: HALF }, radiusX: OUTER_R + 6.0, radiusY: OUTER_R + 6.0 };
+            rt.FillEllipse(&outer_shell, &bg_circle);
+            rt.DrawEllipse(&outer_shell, &ring_brush, 1.2, None);
+
+            let n = st.slices.len().max(1);
+            let step = (2.0 * PI) / n as f32;
+            let gap = if n > 1 { 0.015 } else { 0.0 };
+            let r_in = INNER_R + 4.0;
+            let r_out = OUTER_R - 2.0;
+            let r_mid = (r_in + r_out) * 0.52;
+
+            for (i, sl) in st.slices.iter().enumerate() {
+                let center_a = start_angle(n) + step * i as f32;
+                let a0 = center_a - step * 0.5 + gap;
+                let a1 = center_a + step * 0.5 - gap;
+                let hot = st.hovered == Some(i);
+                let fill = if hot { &wedge_hi } else { &wedge_bg };
+                let fg = if hot { &txt_dark } else { &txt_light };
+
+                if let Some(geom) = build_wedge_geometry(&surf.dev.d2d_factory, HALF, HALF, r_in, r_out, a0, a1) {
+                    rt.FillGeometry(&geom, fill, None);
+                    rt.DrawGeometry(&geom, &ring_brush, 1.0, None);
                 }
+
+                let sx = HALF + r_mid * center_a.cos();
+                let sy = HALF + r_mid * center_a.sin();
+                let glyph_w: Vec<u16> = [sl.glyph].iter().collect::<String>().encode_utf16().collect();
+                let glyph_r = D2D_RECT_F { left: sx - 24.0, top: sy - 22.0, right: sx + 24.0, bottom: sy + 2.0 };
+                rt.DrawText(&glyph_w, &icon_fmt, &glyph_r, fg, Default::default(), Default::default());
+
+                let lbl = sl.label.to_ascii_uppercase();
+                let label_w: Vec<u16> = lbl.encode_utf16().collect();
+                let lr = D2D_RECT_F { left: sx - 42.0, top: sy + 2.0, right: sx + 42.0, bottom: sy + 26.0 };
+                rt.DrawText(&label_w, &label_fmt, &lr, fg, Default::default(), Default::default());
             }
-            rt.EndDraw(None, None)
-        };
-        if end_res.is_err() {
-            st.rt = None;
+
+            let hub = D2D1_ELLIPSE { point: Vector2 { x: HALF, y: HALF }, radiusX: INNER_R - 4.0, radiusY: INNER_R - 4.0 };
+            rt.FillEllipse(&hub, &bg_circle);
+            rt.DrawEllipse(&hub, &ring_brush, 1.2, None);
+
+            let (hub_text, hub_brush) = match st.hovered.and_then(|i| st.slices.get(i)) {
+                Some(sl) => (sl.label.to_ascii_uppercase(), &txt_gold),
+                None => (st.mode.title().to_string(), &txt_light),
+            };
+            let hub_w: Vec<u16> = hub_text.encode_utf16().collect();
+            let hub_r = D2D_RECT_F {
+                left: HALF - (INNER_R - 8.0),
+                top: HALF - 18.0,
+                right: HALF + (INNER_R - 8.0),
+                bottom: HALF + 18.0,
+            };
+            rt.DrawText(&hub_w, &hub_fmt, &hub_r, hub_brush, Default::default(), Default::default());
         }
-    });
+        rt.EndDraw(None, None)
+    };
+
+    if end_res.is_err() {
+        st.surface = None;
+        return;
+    }
+
+    unsafe {
+        let dst = POINT { x: st.center.x - WIN_SIZE / 2, y: st.center.y - WIN_SIZE / 2 };
+        let sz = SIZE { cx: WIN_SIZE, cy: WIN_SIZE };
+        let src = POINT { x: 0, y: 0 };
+        let blend = BLENDFUNCTION {
+            BlendOp: AC_SRC_OVER as u8,
+            BlendFlags: 0,
+            SourceConstantAlpha: 255,
+            AlphaFormat: AC_SRC_ALPHA as u8,
+        };
+        let _ = UpdateLayeredWindow(st.hwnd, None, Some(&dst), Some(&sz), Some(surf.hdc), Some(&src), windows::Win32::Foundation::COLORREF(0), Some(&blend), ULW_ALPHA);
+    }
 }

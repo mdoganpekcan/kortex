@@ -191,6 +191,48 @@ pub fn rotate_pages(input: &Path, output: &Path, degrees: i64) -> Result<(), Str
     Ok(())
 }
 
+/// Reorders, duplicates, deletes, and rotates pages according to `plan`
+/// (`(1-based original page number, extra rotation degrees)`), saving to `output`.
+pub fn organize_pages(input: &Path, plan: &[(u32, i64)], output: &Path) -> Result<(), String> {
+    if plan.is_empty() {
+        return Err("Keep at least 1 page".into());
+    }
+    let mut doc = Document::load(input).map_err(|e| format!("Failed to load PDF: {e}"))?;
+    let pages_map = doc.get_pages();
+    let mut kids: Vec<Object> = Vec::with_capacity(plan.len());
+    let mut seen = std::collections::HashSet::new();
+
+    for &(page_num, rot) in plan {
+        let orig_id = *pages_map.get(&page_num).ok_or_else(|| format!("Missing page {page_num}"))?;
+        let target_id = if seen.insert(orig_id) {
+            orig_id
+        } else {
+            let obj = doc.get_object(orig_id).map_err(|e| e.to_string())?.clone();
+            doc.add_object(obj)
+        };
+        if rot != 0
+            && let Ok(dict) = doc.get_object_mut(target_id).and_then(|o| o.as_dict_mut())
+        {
+            let cur = dict.get(b"Rotate").and_then(|o| o.as_i64()).unwrap_or(0);
+            dict.set("Rotate", Object::Integer((cur + rot).rem_euclid(360)));
+        }
+        kids.push(Object::Reference(target_id));
+    }
+
+    let pages_root_id = doc
+        .catalog()
+        .and_then(|c| c.get(b"Pages"))
+        .and_then(|o| o.as_reference())
+        .map_err(|e| format!("Missing Pages root: {e}"))?;
+    if let Ok(root_dict) = doc.get_object_mut(pages_root_id).and_then(|o| o.as_dict_mut()) {
+        root_dict.set("Kids", Object::Array(kids));
+        root_dict.set("Count", Object::Integer(plan.len() as i64));
+    }
+    doc.prune_objects();
+    doc.save(output).map_err(|e| format!("Failed to save organized PDF: {e}"))?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -252,6 +294,12 @@ mod tests {
 
         assert_eq!(std::fs::read(&a).unwrap(), a_bytes);
         assert_eq!(std::fs::read(&b).unwrap(), b_bytes);
+
+        let organized = root.join("organized.pdf");
+        organize_pages(&merged, &[(3, 90), (1, 0), (1, 180)], &organized).unwrap();
+        let o_doc = Document::load(&organized).unwrap();
+        assert_eq!(o_doc.get_pages().len(), 3);
+
         let _ = std::fs::remove_dir_all(&root);
     }
 }
