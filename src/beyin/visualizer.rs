@@ -102,8 +102,14 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
     match msg {
         WM_ERASEBKGND => LRESULT(1),
         WM_PAINT => {
+            let mut ps = windows::Win32::Graphics::Gdi::PAINTSTRUCT::default();
+            unsafe {
+                let _ = windows::Win32::Graphics::Gdi::BeginPaint(hwnd, &mut ps);
+            }
             paint_viz(hwnd);
-            let _ = unsafe { windows::Win32::Graphics::Gdi::ValidateRect(Some(hwnd), None) };
+            unsafe {
+                let _ = windows::Win32::Graphics::Gdi::EndPaint(hwnd, &ps);
+            }
             LRESULT(0)
         }
         WM_MOUSEWHEEL => {

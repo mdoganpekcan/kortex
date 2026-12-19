@@ -13,6 +13,7 @@ use windows::Win32::Graphics::Direct2D::{
 };
 use windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_ALIGNMENT_CENTER;
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_B8G8R8A8_UNORM;
+use windows::Win32::Graphics::Gdi::{BeginPaint, EndPaint, PAINTSTRUCT};
 use windows::Win32::System::Com::IDataObject;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Ole::{DROPEFFECT, DROPEFFECT_COPY, DROPEFFECT_NONE, IDropTarget, IDropTarget_Impl, RegisterDragDrop};
@@ -42,6 +43,7 @@ struct WheelState {
     center: POINT,
     tx: EventSender,
     visible: bool,
+    rt: Option<(RenderDevice, ID2D1HwndRenderTarget)>,
 }
 
 thread_local! {
@@ -82,6 +84,7 @@ impl WheelWindow {
                     center: POINT::default(),
                     tx,
                     visible: false,
+                    rt: None,
                 });
             });
             Ok(Self { hwnd })
@@ -217,24 +220,25 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
     match msg {
         WM_ERASEBKGND => LRESULT(1),
         WM_PAINT => {
-            paint_wheel(hwnd);
-            let _ = unsafe { windows::Win32::Graphics::Gdi::ValidateRect(Some(hwnd), None) };
+            let mut ps = PAINTSTRUCT::default();
+            unsafe {
+                let _ = BeginPaint(hwnd, &mut ps);
+            }
+            let visible = STATE.with_borrow(|s| s.as_ref().is_some_and(|st| st.visible));
+            if visible {
+                paint_wheel(hwnd);
+            }
+            unsafe {
+                let _ = EndPaint(hwnd, &ps);
+            }
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
     }
 }
 
-fn paint_wheel(hwnd: HWND) {
-    let Ok(dev) = RenderDevice::new() else { return };
-    let mut rc = RECT::default();
-    unsafe {
-        if windows::Win32::UI::WindowsAndMessaging::GetClientRect(hwnd, &mut rc).is_err() {
-            return;
-        }
-    }
-    let w = (rc.right - rc.left).max(1) as u32;
-    let h = (rc.bottom - rc.top).max(1) as u32;
+fn create_wheel_rt(hwnd: HWND, w: u32, h: u32) -> Option<(RenderDevice, ID2D1HwndRenderTarget)> {
+    let dev = RenderDevice::new().ok()?;
     let props = D2D1_RENDER_TARGET_PROPERTIES {
         r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
         pixelFormat: windows::Win32::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT {
@@ -251,13 +255,27 @@ fn paint_wheel(hwnd: HWND) {
         pixelSize: windows::Win32::Graphics::Direct2D::Common::D2D_SIZE_U { width: w, height: h },
         presentOptions: D2D1_PRESENT_OPTIONS_NONE,
     };
-    let Ok(rt): Result<ID2D1HwndRenderTarget> = (unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }) else {
-        return;
-    };
+    let rt: ID2D1HwndRenderTarget = unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }.ok()?;
+    Some((dev, rt))
+}
 
-    STATE.with_borrow(|s| {
-        let Some(st) = s.as_ref() else { return };
-        unsafe {
+fn paint_wheel(hwnd: HWND) {
+    let mut rc = RECT::default();
+    unsafe {
+        if windows::Win32::UI::WindowsAndMessaging::GetClientRect(hwnd, &mut rc).is_err() {
+            return;
+        }
+    }
+    let w = (rc.right - rc.left).max(1) as u32;
+    let h = (rc.bottom - rc.top).max(1) as u32;
+
+    STATE.with_borrow_mut(|s| {
+        let Some(st) = s.as_mut() else { return };
+        if st.rt.is_none() {
+            st.rt = create_wheel_rt(hwnd, w, h);
+        }
+        let Some((dev, rt)) = st.rt.as_ref() else { return };
+        let end_res = unsafe {
             rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
             rt.BeginDraw();
             rt.Clear(Some(&D2D1_COLOR_F { r: 0.08, g: 0.09, b: 0.11, a: 0.94 }));
@@ -303,7 +321,10 @@ fn paint_wheel(hwnd: HWND) {
                     rt.DrawText(&label_w, &fmt, &lr, &txt_brush, Default::default(), Default::default());
                 }
             }
-            let _ = rt.EndDraw(None, None);
+            rt.EndDraw(None, None)
+        };
+        if end_res.is_err() {
+            st.rt = None;
         }
     });
 }
