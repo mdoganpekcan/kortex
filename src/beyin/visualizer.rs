@@ -92,10 +92,10 @@ pub fn open(vault: String, tx: EventSender, doctor: Option<DoctorSummary>, recei
 }
 
 const NAV_ITEMS: [(&str, NavTab); 4] = [
-    ("Genel Bakış", NavTab::Overview),
-    ("Notlar", NavTab::Notes),
-    ("Makbuzlar", NavTab::Receipts),
-    ("Görevler", NavTab::Tasks),
+    (k!("Overview"), NavTab::Overview),
+    (k!("Notes"), NavTab::Notes),
+    (k!("Receipts"), NavTab::Receipts),
+    (k!("Tasks"), NavTab::Tasks),
 ];
 
 unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
@@ -234,14 +234,14 @@ fn paint_viz(hwnd: HWND) {
                     let y = 60.0 + i as f32 * 42.0;
                     let r = D2D_RECT_F { left: 14.0, top: y, right: SIDE_W - 14.0, bottom: y + 34.0 };
                     rt.FillRectangle(&r, if st.tab == *tab { &hi_b } else { &btn_b });
-                    let lw: Vec<u16> = label.encode_utf16().collect();
+                    let lw: Vec<u16> = crate::i18n::tr(label).encode_utf16().collect();
                     rt.DrawText(&lw, &fmt, &D2D_RECT_F { top: y + 8.0, ..r }, &txt_b, Default::default(), Default::default());
                 }
 
                 for (y, label) in [(260.0, "Şimdi Eşitle (Sync)"), (306.0, "Web Arayüzünü Aç")] {
                     let r = D2D_RECT_F { left: 14.0, top: y, right: SIDE_W - 14.0, bottom: y + 34.0 };
                     rt.FillRectangle(&r, &btn_b);
-                    let lw: Vec<u16> = label.encode_utf16().collect();
+                    let lw: Vec<u16> = crate::i18n::tr(label).encode_utf16().collect();
                     rt.DrawText(&lw, &fmt, &D2D_RECT_F { top: y + 8.0, ..r }, &txt_b, Default::default(), Default::default());
                 }
 

@@ -709,3 +709,47 @@ Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
 Sync	Sync
 Task	Task
 Visualizer	Visualizer
+Actions	פעולות
+Add BG	הוסף רקע
+Annotate	הוסף הערה
+Arrow	חץ
+Bleep	צפצוף
+Blur	טשטוש
+Channels	ערוצים
+Collage	קולאז'
+Compress	דחוס
+Copy Path	העתק נתיב
+Copy To	העתק אל
+Create PDF	צור PDF
+Crop	חתוך
+Crop Video	חתוך וידאו
+Delete	מחק
+Down	למטה
+Edit Photo	ערוך תמונה
+Extract	חלץ
+Join Videos	חבר סרטונים
+Metadata	מטא-נתונים
+Move To	העבר אל
+Mute Audio	השתק שמע
+Normalize	נרמל
+Notes	פתקים
+Organize	ארגן
+Overview	סקירה
+Receipts	קבלות
+Rect	מלבן
+Redact	צנזר
+Rotate 90°	סובב 90°
+Save Copy	שמור עותק
+Set In (I)	התחלה (I)
+Set Out (O)	סיום (O)
+Share	שתף
+Snapshots	תמונות מסך
+Speed	מהירות
+Split	פצל
+Terminal	מסוף
+To Shelf	למדף
+Trim	חתוך
+Trim & Save	חתוך ושמור
+Trim Audio	חתוך שמע
+Undo	בטל
+Up	למעלה

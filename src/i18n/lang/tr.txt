@@ -708,3 +708,47 @@ Search Second Brain vault (Enter)	İkinci Beyin kasasında ara (Enter)
 Sync	Eşitle
 Task	Görev
 Visualizer	Görselleştirici
+Actions	İşlemler
+Add BG	Arka Plan
+Annotate	İşaretle
+Arrow	Ok
+Bleep	Biple
+Blur	Bulanıklaştır
+Channels	Kanallar
+Collage	Kolaj
+Compress	Sıkıştır
+Copy Path	Yolu Kopyala
+Copy To	Şuraya Kopyala
+Create PDF	PDF Oluştur
+Crop	Kırp
+Crop Video	Video Kırp
+Delete	Sil
+Down	Aşağı
+Edit Photo	Fotoğrafı Düzenle
+Extract	Çıkar
+Join Videos	Videoları Birleştir
+Metadata	Meta Veri
+Move To	Şuraya Taşı
+Mute Audio	Sesi Kaldır
+Normalize	Dengele
+Notes	Notlar
+Organize	Düzenle
+Overview	Genel Bakış
+Receipts	Makbuzlar
+Rect	Kutu
+Redact	Sansürle
+Rotate 90°	90° Döndür
+Save Copy	Kopyayı Kaydet
+Set In (I)	Başlangıç (I)
+Set Out (O)	Bitiş (O)
+Share	Paylaş
+Snapshots	Kare Yakala
+Speed	Hız
+Split	Böl
+Terminal	Terminal
+To Shelf	Rafa At
+Trim	Kes
+Trim & Save	Kes ve Kaydet
+Trim Audio	Sesi Kes
+Undo	Geri Al
+Up	Yukarı

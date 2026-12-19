@@ -708,3 +708,47 @@ Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
 Sync	Sync
 Task	Task
 Visualizer	Visualizer
+Actions	操作
+Add BG	添加背景
+Annotate	标注
+Arrow	箭头
+Bleep	消音
+Blur	模糊
+Channels	声道
+Collage	拼图
+Compress	压缩
+Copy Path	复制路径
+Copy To	复制到
+Create PDF	创建 PDF
+Crop	裁剪
+Crop Video	裁剪视频
+Delete	删除
+Down	下移
+Edit Photo	编辑照片
+Extract	解压
+Join Videos	合并视频
+Metadata	元数据
+Move To	移动到
+Mute Audio	移除音频
+Normalize	音量均衡
+Notes	笔记
+Organize	整理页面
+Overview	概览
+Receipts	回执
+Rect	矩形
+Redact	遮盖
+Rotate 90°	旋转 90°
+Save Copy	保存副本
+Set In (I)	设起点 (I)
+Set Out (O)	设终点 (O)
+Share	分享
+Snapshots	截图
+Speed	倍速
+Split	分割
+Terminal	终端
+To Shelf	放到暂存架
+Trim	剪辑
+Trim & Save	剪辑并保存
+Trim Audio	剪辑音频
+Undo	撤销
+Up	上移

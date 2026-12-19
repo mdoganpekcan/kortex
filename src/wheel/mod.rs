@@ -7,6 +7,7 @@ pub mod render;
 use std::f32::consts::PI;
 use std::path::Path;
 
+use crate::i18n::tr;
 use crate::tools::archive;
 use crate::tools::convert::{self, Kind, To};
 
@@ -24,9 +25,9 @@ pub enum WheelMode {
 impl WheelMode {
     pub fn title(self) -> &'static str {
         match self {
-            WheelMode::Convert => "CONVERT",
-            WheelMode::Tools => "TOOLS",
-            WheelMode::FileActions => "ACTIONS",
+            WheelMode::Convert => tr("Convert"),
+            WheelMode::Tools => tr("Tools"),
+            WheelMode::FileActions => tr("Actions"),
         }
     }
 }
@@ -142,11 +143,11 @@ pub fn slices_for(mode: WheelMode, files: &[String]) -> Vec<Slice> {
                 .map(|to| s(to.label(), '\u{E8AB}', SliceAction::Convert(to)))
                 .collect();
                 if out.is_empty() {
-                    out.push(s("Zip", '\u{E8DE}', SliceAction::CompressZip));
+                    out.push(s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip));
                 }
                 out
             } else {
-                vec![s("Zip", '\u{E8DE}', SliceAction::CompressZip)]
+                vec![s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip)]
             }
         }
         WheelMode::Tools => {
@@ -158,126 +159,126 @@ pub fn slices_for(mode: WheelMode, files: &[String]) -> Vec<Slice> {
             if is_image_ext(&ext) || (kind == Some(Kind::Picture) && ext != "svg" && ext != "gif") {
                 if multi {
                     return vec![
-                        s("Create PDF", '\u{EA90}', SliceAction::CreatePdf),
-                        s("Collage", '\u{E80A}', SliceAction::CreateCollage),
-                        s("Compress", '\u{E740}', SliceAction::Compress),
-                        s("Metadata", '\u{E72E}', SliceAction::StripMeta),
-                        s("Zip", '\u{E8DE}', SliceAction::CompressZip),
+                        s(tr("Create PDF"), '\u{EA90}', SliceAction::CreatePdf),
+                        s(tr("Collage"), '\u{E80A}', SliceAction::CreateCollage),
+                        s(tr("Compress"), '\u{E740}', SliceAction::Compress),
+                        s(tr("Metadata"), '\u{E72E}', SliceAction::StripMeta),
+                        s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip),
                     ];
                 }
                 return vec![
-                    s("Crop", '\u{E7A8}', SliceAction::CropImage),
-                    s("Annotate", '\u{E70F}', SliceAction::AnnotateImage),
-                    s("Edit Photo", '\u{E790}', SliceAction::EditPhoto),
-                    s("Add BG", '\u{E81E}', SliceAction::AddBackground),
-                    s("Redact", '\u{E72E}', SliceAction::RedactImage),
-                    s("Compress", '\u{E740}', SliceAction::Compress),
-                    s("Metadata", '\u{E946}', SliceAction::StripMeta),
-                    s("Read QR", '\u{ED14}', SliceAction::ReadQr),
+                    s(tr("Crop"), '\u{E7A8}', SliceAction::CropImage),
+                    s(tr("Annotate"), '\u{E70F}', SliceAction::AnnotateImage),
+                    s(tr("Edit Photo"), '\u{E790}', SliceAction::EditPhoto),
+                    s(tr("Add BG"), '\u{E81E}', SliceAction::AddBackground),
+                    s(tr("Redact"), '\u{E72E}', SliceAction::RedactImage),
+                    s(tr("Compress"), '\u{E740}', SliceAction::Compress),
+                    s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta),
+                    s(tr("Read QR"), '\u{ED14}', SliceAction::ReadQr),
                 ];
             }
 
             if ext == "svg" {
                 if multi {
                     return vec![
-                        s("Create PDF", '\u{EA90}', SliceAction::CreatePdf),
-                        s("Collage", '\u{E80A}', SliceAction::CreateCollage),
-                        s("Zip", '\u{E8DE}', SliceAction::CompressZip),
+                        s(tr("Create PDF"), '\u{EA90}', SliceAction::CreatePdf),
+                        s(tr("Collage"), '\u{E80A}', SliceAction::CreateCollage),
+                        s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip),
                     ];
                 }
                 return vec![
-                    s("Zip", '\u{E8DE}', SliceAction::CompressZip),
-                    s("To Shelf", '\u{E7B8}', SliceAction::SendToShelf),
+                    s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip),
+                    s(tr("To Shelf"), '\u{E7B8}', SliceAction::SendToShelf),
                 ];
             }
 
             if ext == "pdf" || kind == Some(Kind::Pdf) {
                 if multi {
                     return vec![
-                        s("Merge PDF", '\u{E8F4}', SliceAction::MergePdf),
-                        s("Split PDF", '\u{E8C6}', SliceAction::SplitPdf),
-                        s("Compress", '\u{E740}', SliceAction::Compress),
-                        s("Metadata", '\u{E946}', SliceAction::StripMeta),
+                        s(tr("Merge PDF"), '\u{E8F4}', SliceAction::MergePdf),
+                        s(tr("Split PDF"), '\u{E8C6}', SliceAction::SplitPdf),
+                        s(tr("Compress"), '\u{E740}', SliceAction::Compress),
+                        s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta),
                     ];
                 }
                 return vec![
-                    s("Split PDF", '\u{E8C6}', SliceAction::SplitPdf),
-                    s("Organize", '\u{E8FD}', SliceAction::OrganizePdf),
-                    s("Compress", '\u{E740}', SliceAction::Compress),
-                    s("Metadata", '\u{E946}', SliceAction::StripMeta),
+                    s(tr("Split PDF"), '\u{E8C6}', SliceAction::SplitPdf),
+                    s(tr("Organize"), '\u{E8FD}', SliceAction::OrganizePdf),
+                    s(tr("Compress"), '\u{E740}', SliceAction::Compress),
+                    s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta),
                 ];
             }
 
             if is_video_ext(&ext) || kind == Some(Kind::Video) {
                 if multi {
                     return vec![
-                        s("Join Videos", '\u{E8F4}', SliceAction::JoinVideos),
-                        s("Mute Audio", '\u{E74F}', SliceAction::MuteVideo),
-                        s("Compress", '\u{E740}', SliceAction::Compress),
-                        s("Metadata", '\u{E946}', SliceAction::StripMeta),
+                        s(tr("Join Videos"), '\u{E8F4}', SliceAction::JoinVideos),
+                        s(tr("Mute Audio"), '\u{E74F}', SliceAction::MuteVideo),
+                        s(tr("Compress"), '\u{E740}', SliceAction::Compress),
+                        s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta),
                     ];
                 }
                 return vec![
-                    s("Trim", '\u{E8C6}', SliceAction::TrimVideo),
-                    s("Mute Audio", '\u{E74F}', SliceAction::MuteVideo),
-                    s("Speed", '\u{EC4A}', SliceAction::ChangeVideoSpeed),
-                    s("Snapshots", '\u{E722}', SliceAction::VideoSnapshots),
-                    s("Split", '\u{E8B7}', SliceAction::SplitVideo),
-                    s("Crop Video", '\u{E7A8}', SliceAction::CropVideo),
-                    s("Redact", '\u{E72E}', SliceAction::RedactVideo),
-                    s("Compress", '\u{E740}', SliceAction::Compress),
+                    s(tr("Trim"), '\u{E8C6}', SliceAction::TrimVideo),
+                    s(tr("Mute Audio"), '\u{E74F}', SliceAction::MuteVideo),
+                    s(tr("Speed"), '\u{EC4A}', SliceAction::ChangeVideoSpeed),
+                    s(tr("Snapshots"), '\u{E722}', SliceAction::VideoSnapshots),
+                    s(tr("Split"), '\u{E8B7}', SliceAction::SplitVideo),
+                    s(tr("Crop Video"), '\u{E7A8}', SliceAction::CropVideo),
+                    s(tr("Redact"), '\u{E72E}', SliceAction::RedactVideo),
+                    s(tr("Compress"), '\u{E740}', SliceAction::Compress),
                 ];
             }
 
             if ext == "gif" {
                 return vec![
-                    s("Metadata", '\u{E946}', SliceAction::StripMeta),
-                    s("Zip", '\u{E8DE}', SliceAction::CompressZip),
-                    s("To Shelf", '\u{E7B8}', SliceAction::SendToShelf),
+                    s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta),
+                    s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip),
+                    s(tr("To Shelf"), '\u{E7B8}', SliceAction::SendToShelf),
                 ];
             }
 
             if is_audio_ext(&ext) || kind == Some(Kind::Sound) {
                 if multi {
                     return vec![
-                        s("Normalize", '\u{E995}', SliceAction::NormalizeAudio),
-                        s("Compress", '\u{E740}', SliceAction::Compress),
-                        s("Metadata", '\u{E946}', SliceAction::StripMeta),
+                        s(tr("Normalize"), '\u{E995}', SliceAction::NormalizeAudio),
+                        s(tr("Compress"), '\u{E740}', SliceAction::Compress),
+                        s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta),
                     ];
                 }
                 return vec![
-                    s("Trim Audio", '\u{E8C6}', SliceAction::TrimAudio),
-                    s("Normalize", '\u{E995}', SliceAction::NormalizeAudio),
-                    s("Channels", '\u{E7F6}', SliceAction::AudioChannels),
-                    s("Bleep", '\u{E74F}', SliceAction::BleepAudio),
-                    s("Visualizer", '\u{E9D2}', SliceAction::AudioVisualizer),
-                    s("Compress", '\u{E740}', SliceAction::Compress),
-                    s("Metadata", '\u{E946}', SliceAction::StripMeta),
+                    s(tr("Trim Audio"), '\u{E8C6}', SliceAction::TrimAudio),
+                    s(tr("Normalize"), '\u{E995}', SliceAction::NormalizeAudio),
+                    s(tr("Channels"), '\u{E7F6}', SliceAction::AudioChannels),
+                    s(tr("Bleep"), '\u{E74F}', SliceAction::BleepAudio),
+                    s(tr("Visualizer"), '\u{E9D2}', SliceAction::AudioVisualizer),
+                    s(tr("Compress"), '\u{E740}', SliceAction::Compress),
+                    s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta),
                 ];
             }
 
             if first.is_some_and(archive::is_archive) || matches!(ext.as_str(), "zip" | "tar" | "gz" | "tgz" | "rar") {
                 return vec![
-                    s("Extract", '\u{E8B7}', SliceAction::ExtractArchive),
-                    s("Zip", '\u{E8DE}', SliceAction::CompressZip),
-                    s("To Shelf", '\u{E7B8}', SliceAction::SendToShelf),
+                    s(tr("Extract"), '\u{E8B7}', SliceAction::ExtractArchive),
+                    s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip),
+                    s(tr("To Shelf"), '\u{E7B8}', SliceAction::SendToShelf),
                 ];
             }
 
-            let mut out = vec![s("Zip", '\u{E8DE}', SliceAction::CompressZip)];
+            let mut out = vec![s(tr("Zip"), '\u{E8DE}', SliceAction::CompressZip)];
             if !multi {
-                out.push(s("Metadata", '\u{E946}', SliceAction::StripMeta));
+                out.push(s(tr("Metadata"), '\u{E946}', SliceAction::StripMeta));
             }
-            out.push(s("To Shelf", '\u{E7B8}', SliceAction::SendToShelf));
+            out.push(s(tr("To Shelf"), '\u{E7B8}', SliceAction::SendToShelf));
             out
         }
         WheelMode::FileActions => vec![
-            s("Share", '\u{E72D}', SliceAction::Share),
-            s("To Shelf", '\u{E7B8}', SliceAction::SendToShelf),
-            s("Copy To", '\u{E8C8}', SliceAction::CopyTo),
-            s("Move To", '\u{E8DE}', SliceAction::MoveTo),
-            s("Copy Path", '\u{E71B}', SliceAction::CopyPath),
-            s("Terminal", '\u{E756}', SliceAction::OpenTerminal),
+            s(tr("Share"), '\u{E72D}', SliceAction::Share),
+            s(tr("To Shelf"), '\u{E7B8}', SliceAction::SendToShelf),
+            s(tr("Copy To"), '\u{E8C8}', SliceAction::CopyTo),
+            s(tr("Move To"), '\u{E8DE}', SliceAction::MoveTo),
+            s(tr("Copy Path"), '\u{E71B}', SliceAction::CopyPath),
+            s(tr("Terminal"), '\u{E756}', SliceAction::OpenTerminal),
         ],
     }
 }

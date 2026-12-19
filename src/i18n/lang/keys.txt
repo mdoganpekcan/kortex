@@ -9,7 +9,9 @@ About this PC
 Accent colour
 Accessibility
 Action failed
+Actions
 Activation
+Add BG
 Add a reminder, e.g. Meeting 15:30
 Add a time, like 6pm or tomorrow
 Add apps (.exe/.lnk) or web links with + App / + Link
@@ -21,6 +23,7 @@ Allow it in Windows Settings › Privacy & security › Notifications
 Alt+Space
 Always
 Animation speed
+Annotate
 App
 Appearance
 Apps
@@ -30,6 +33,7 @@ Apps on each screen
 Apps show up here once they play something.
 Apps, Windows settings and your files, by name
 Area
+Arrow
 Auto
 Auto-hide
 Automatic
@@ -39,11 +43,13 @@ Behaviour
 Beyin
 Beyin error
 Black
+Bleep
 Bluetooth
 Bluetooth and devices
 Bluetooth devices
 Bluetooth devices disconnecting
 Bluetooth is off
+Blur
 Bottom
 Brightness
 Brightness can't be changed on this screen
@@ -60,6 +66,7 @@ Capture
 Cast
 Centred
 Change
+Channels
 Check for updates
 Checking the link…
 Choose files
@@ -87,9 +94,11 @@ Closed height
 Closed width
 Closing…
 Cloudy
+Collage
 Color filters
 Colors
 Colours of the island
+Compress
 Connect
 Connected
 Connected, secured
@@ -99,6 +108,8 @@ Convert files
 Converted
 Copied, and kept in the Tools tab
 Copy
+Copy Path
+Copy To
 Copy screenshots
 Copy text, links, pictures or files and they show up here
 Copy the ICS link, then press Paste link.
@@ -106,7 +117,10 @@ Copy the link, then press Paste link.
 Copy “Secret address in iCal format”, then press Paste link.
 Couldn't be opened
 Counts an app's new notifications on its icon
+Create PDF
 Create new task in Beyin (Enter)
+Crop
+Crop Video
 Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Space
@@ -116,12 +130,14 @@ Data folder
 Data usage
 Date and time
 Default apps
+Delete
 Delete settings and history too
 Desktop PCs only
 Disconnect
 Disconnected
 Display
 Done
+Down
 Down and up beside the icon, every second
 Download failed
 Downloaded
@@ -137,6 +153,7 @@ Drop pictures, videos or documents here
 Duplicate
 Dynamic Island and dock
 Edit Image
+Edit Photo
 Empty pill
 End
 End task
@@ -145,6 +162,7 @@ Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
 Events from the calendars you use
 Every screen
 Extend
+Extract
 Fetched from LRCLIB using only the song title and artist
 File shelf
 Files
@@ -230,6 +248,7 @@ Items to keep
 Its level; a click opens the volume, the wheel over it turns it
 Its settings and history are gone too.
 Its settings are kept for the next time.
+Join Videos
 Keep on the shelf
 Keep password copies
 Keep pill
@@ -268,6 +287,7 @@ Maximised and snapped windows stop below it
 Measuring…
 Memory
 Merge PDF
+Metadata
 Microphone
 Microphone in use
 Microphone is muted
@@ -287,8 +307,10 @@ More files
 Mostly clear
 Mouse
 Move
+Move To
 Multitasking
 Music
+Mute Audio
 Muted
 Muted apps
 NET
@@ -321,6 +343,7 @@ No wireless displays found
 None. Use the bell-off button on a notification to mute its app.
 None. Use the button on a clipboard item to skip its app.
 Normal
+Normalize
 Not adjustable on this screen
 Not all converted
 Not available
@@ -333,6 +356,7 @@ Not set up
 Not supported on this Windows build
 Not there now
 Notch
+Notes
 Nothing came out of that file
 Nothing copied yet
 Nothing counted here yet
@@ -379,7 +403,9 @@ Open width
 Open {}
 Opens Windows' search
 Opens the Search tab from any app
+Organize
 Over maximised windows
+Overview
 PC screen only
 Paired
 Partly cloudy
@@ -424,8 +450,11 @@ RAM
 Rain
 Read QR
 Ready to paste; each one is saved in your Screenshots folder too
+Receipts
 Recent
 Recovery
+Rect
+Redact
 Reminder
 Remote Desktop
 Remove
@@ -436,7 +465,9 @@ Rest the pointer on the island at the top of the screen to open it. It starts wi
 Restart
 Right
 Rose
+Rotate 90°
 Same as Windows
+Save Copy
 Saved as {}
 Say Yes when Windows asks
 Screen
@@ -454,12 +485,15 @@ Search on the dock
 Search the web for “{}”
 Second screen only
 Secured
+Set In (I)
+Set Out (O)
 Set up
 Setting up
 Settings
 Settings and clipboard history live here
 Settings error
 Shape
+Share
 Show Windows taskbar
 Show Windows' taskbar
 Show desktop
@@ -475,6 +509,7 @@ Shrink to a thin line so it never covers tabs
 Side
 Sign-in options
 Size
+Snapshots
 Snow
 Solid when closed
 Some files are still in use: {}
@@ -484,6 +519,8 @@ Sound on the dock
 Sound output
 Space between an island dock and the screen edge
 Speakers
+Speed
+Split
 Split PDF
 Start
 Start at the top and add below, or centred along the side
@@ -511,6 +548,7 @@ Taskbar
 Taskbar settings
 Tasks
 Temperature
+Terminal
 Text
 Text size
 That PDF can't be read
@@ -561,6 +599,7 @@ This needs Microsoft Office or LibreOffice
 Thunderstorm
 Time's up
 Timer
+To Shelf
 To drag out again anywhere
 To {}  ·  {}%
 Today
@@ -573,6 +612,9 @@ Top
 Touchpad
 Town or city
 Tray icons
+Trim
+Trim & Save
+Trim Audio
 Trim Video
 Troubleshoot
 Try another word, or another tab
@@ -585,11 +627,13 @@ Type your town to see it here
 Typing
 Under the record: the apps' icons, without their names
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
+Undo
 Unknown title
 Unpin from taskbar
 Unread badges
 Until {}
 Untitled window
+Up
 Up to 8 calendars can be followed.
 Update
 Update ready

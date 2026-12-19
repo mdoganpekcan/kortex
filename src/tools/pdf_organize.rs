@@ -107,7 +107,7 @@ pub fn open(path: &Path, tx: EventSender) {
     }
 }
 
-const BTNS: [&str; 7] = ["Up", "Down", "Rotate 90°", "Duplicate", "Delete", "Save Copy", "Cancel"];
+const BTNS: [&str; 7] = [k!("Up"), k!("Down"), k!("Rotate 90°"), k!("Duplicate"), k!("Delete"), k!("Save Copy"), k!("Cancel")];
 
 unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     match msg {
@@ -266,7 +266,7 @@ fn paint_org(hwnd: HWND) {
                     let bx = (i as f32) * 90.0 + 4.0;
                     let br = D2D_RECT_F { left: bx, top: 6.0, right: bx + 84.0, bottom: TOOLBAR_H - 6.0 };
                     rt.FillRectangle(&br, if i == 5 { &sel_b } else { &row_b });
-                    let lw: Vec<u16> = label.encode_utf16().collect();
+                    let lw: Vec<u16> = crate::i18n::tr(label).encode_utf16().collect();
                     rt.DrawText(&lw, &fmt, &D2D_RECT_F { top: 12.0, ..br }, if i == 5 { &dark_b } else { &txt_b }, Default::default(), Default::default());
                 }
                 for (i, p) in st.pages.iter().enumerate() {

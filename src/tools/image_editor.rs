@@ -307,14 +307,14 @@ fn win_to_img(wx: i32, wy: i32, hwnd: HWND, img_w: u32, img_h: u32) -> (i32, i32
 }
 
 const BUTTONS: [(&str, Option<EditorTool>); 8] = [
-    ("Crop", Some(EditorTool::Crop)),
-    ("Arrow", Some(EditorTool::Arrow)),
-    ("Rect", Some(EditorTool::Rect)),
-    ("Blur", Some(EditorTool::Blur)),
-    ("Redact", Some(EditorTool::SolidRedact)),
-    ("Undo", None),
-    ("Save Copy", None),
-    ("Cancel", None),
+    (k!("Crop"), Some(EditorTool::Crop)),
+    (k!("Arrow"), Some(EditorTool::Arrow)),
+    (k!("Rect"), Some(EditorTool::Rect)),
+    (k!("Blur"), Some(EditorTool::Blur)),
+    (k!("Redact"), Some(EditorTool::SolidRedact)),
+    (k!("Undo"), None),
+    (k!("Save Copy"), None),
+    (k!("Cancel"), None),
 ];
 
 unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
@@ -492,7 +492,7 @@ fn paint_editor(hwnd: HWND) {
                     let r = D2D_RECT_F { left: (i as f32) * 100.0 + 4.0, top: 4.0, right: (i as f32 + 1.0) * 100.0 - 4.0, bottom: TOOLBAR_H - 4.0 };
                     let active = tool.is_some_and(|t| t == d.state.tool);
                     rt.FillRectangle(&r, if active { &hi_b } else { &bg_b });
-                    let lw: Vec<u16> = label.encode_utf16().collect();
+                    let lw: Vec<u16> = crate::i18n::tr(label).encode_utf16().collect();
                     let tr = D2D_RECT_F { top: r.top + 7.0, ..r };
                     rt.DrawText(&lw, &fmt, &tr, &txt_b, Default::default(), Default::default());
                 }

@@ -441,8 +441,7 @@ fn render_layered(st: &mut WheelState) {
                 let glyph_r = D2D_RECT_F { left: sx - 24.0, top: sy - 22.0, right: sx + 24.0, bottom: sy + 2.0 };
                 rt.DrawText(&glyph_w, &icon_fmt, &glyph_r, fg, Default::default(), Default::default());
 
-                let lbl = sl.label.to_ascii_uppercase();
-                let label_w: Vec<u16> = lbl.encode_utf16().collect();
+                let label_w: Vec<u16> = sl.label.encode_utf16().collect();
                 let lr = D2D_RECT_F { left: sx - 40.0, top: sy + 2.0, right: sx + 40.0, bottom: sy + 26.0 };
                 rt.DrawText(&label_w, &label_fmt, &lr, fg, Default::default(), Default::default());
             }
@@ -452,8 +451,8 @@ fn render_layered(st: &mut WheelState) {
             rt.DrawEllipse(&hub, &ring_brush, 1.2, None);
 
             let (hub_text, hub_brush) = match st.hovered.and_then(|i| st.slices.get(i)) {
-                Some(sl) => (sl.label.to_ascii_uppercase(), &txt_gold),
-                None => (st.mode.title().to_string(), &txt_light),
+                Some(sl) => (sl.label.as_str(), &txt_gold),
+                None => (st.mode.title(), &txt_light),
             };
             let hub_w: Vec<u16> = hub_text.encode_utf16().collect();
             let hub_r = D2D_RECT_F {

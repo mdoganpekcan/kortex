@@ -708,3 +708,47 @@ Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
 Sync	Sync
 Task	Task
 Visualizer	Visualizer
+Actions	アクション
+Add BG	背景追加
+Annotate	注釈
+Arrow	矢印
+Bleep	ピー音
+Blur	ぼかし
+Channels	チャンネル
+Collage	コラージュ
+Compress	圧縮
+Copy Path	パスをコピー
+Copy To	コピー先
+Create PDF	PDF作成
+Crop	切り抜き
+Crop Video	動画切り抜き
+Delete	削除
+Down	下へ
+Edit Photo	写真編集
+Extract	展開
+Join Videos	動画を結合
+Metadata	メタデータ
+Move To	移動先
+Mute Audio	音声削除
+Normalize	音量正規化
+Notes	ノート
+Organize	整理
+Overview	概要
+Receipts	履歴
+Rect	四角
+Redact	墨消し
+Rotate 90°	90°回転
+Save Copy	コピーを保存
+Set In (I)	開始位置 (I)
+Set Out (O)	終了位置 (O)
+Share	共有
+Snapshots	スナップショット
+Speed	速度
+Split	分割
+Terminal	ターミナル
+To Shelf	シェルフへ
+Trim	トリム
+Trim & Save	トリムして保存
+Trim Audio	音声トリム
+Undo	元に戻す
+Up	上へ

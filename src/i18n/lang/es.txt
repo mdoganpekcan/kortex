@@ -708,3 +708,47 @@ Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
 Sync	Sync
 Task	Task
 Visualizer	Visualizer
+Actions	Acciones
+Add BG	Fondo
+Annotate	Anotar
+Arrow	Flecha
+Bleep	Censurar
+Blur	Desenfocar
+Channels	Canales
+Collage	Collage
+Compress	Comprimir
+Copy Path	Copiar ruta
+Copy To	Copiar a
+Create PDF	Crear PDF
+Crop	Recortar
+Crop Video	Recortar video
+Delete	Eliminar
+Down	Bajar
+Edit Photo	Editar foto
+Extract	Extraer
+Join Videos	Unir videos
+Metadata	Metadatos
+Move To	Mover a
+Mute Audio	Quitar audio
+Normalize	Normalizar
+Notes	Notas
+Organize	Organizar
+Overview	Resumen
+Receipts	Registros
+Rect	Rectángulo
+Redact	Censurar
+Rotate 90°	Girar 90°
+Save Copy	Guardar copia
+Set In (I)	Inicio (I)
+Set Out (O)	Fin (O)
+Share	Compartir
+Snapshots	Capturas
+Speed	Velocidad
+Split	Dividir
+Terminal	Terminal
+To Shelf	Al estante
+Trim	Recortar
+Trim & Save	Recortar y guardar
+Trim Audio	Recortar audio
+Undo	Deshacer
+Up	Subir

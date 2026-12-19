@@ -708,3 +708,47 @@ Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
 Sync	Sync
 Task	Task
 Visualizer	Visualizer
+Actions	Tác vụ
+Add BG	Thêm nền
+Annotate	Chú thích
+Arrow	Mũi tên
+Bleep	Tiếng bíp
+Blur	Làm mờ
+Channels	Kênh
+Collage	Ghép ảnh
+Compress	Nén
+Copy Path	Sao chép đường dẫn
+Copy To	Sao chép tới
+Create PDF	Tạo PDF
+Crop	Cắt
+Crop Video	Cắt video
+Delete	Xóa
+Down	Xuống
+Edit Photo	Sửa ảnh
+Extract	Giải nén
+Join Videos	Ghép video
+Metadata	Siêu dữ liệu
+Move To	Di chuyển tới
+Mute Audio	Tắt âm
+Normalize	Chuẩn hóa
+Notes	Ghi chú
+Organize	Sắp xếp
+Overview	Tổng quan
+Receipts	Biên nhận
+Rect	Hình chữ nhật
+Redact	Che mờ
+Rotate 90°	Xoay 90°
+Save Copy	Lưu bản sao
+Set In (I)	Điểm đầu (I)
+Set Out (O)	Điểm cuối (O)
+Share	Chia sẻ
+Snapshots	Ảnh chụp
+Speed	Tốc độ
+Split	Chia nhỏ
+Terminal	Terminal
+To Shelf	Vào kệ
+Trim	Cắt bớt
+Trim & Save	Cắt & Lưu
+Trim Audio	Cắt âm thanh
+Undo	Hoàn tác
+Up	Lên

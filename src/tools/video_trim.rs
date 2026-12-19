@@ -179,7 +179,7 @@ fn run_trim(path: PathBuf, range: TrimRange, tx: EventSender) {
     });
 }
 
-const BTNS: [&str; 6] = ["-1s", "+1s", "Set In (I)", "Set Out (O)", "Trim & Save", "Cancel"];
+const BTNS: [&str; 6] = ["-1s", "+1s", k!("Set In (I)"), k!("Set Out (O)"), k!("Trim & Save"), k!("Cancel")];
 
 unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     match msg {
@@ -337,7 +337,8 @@ fn paint_trim(hwnd: HWND) {
                 for (i, label) in BTNS.iter().enumerate() {
                     let r = D2D_RECT_F { left: 20.0 + (i as f32) * 96.0, top: 124.0, right: 20.0 + (i as f32 + 1.0) * 96.0 - 6.0, bottom: 158.0 };
                     rt.FillRectangle(&r, if i == 4 { &hi_b } else { &bg_b });
-                    let lw: Vec<u16> = label.encode_utf16().collect();
+                    let text = if i < 2 { *label } else { crate::i18n::tr(label) };
+                    let lw: Vec<u16> = text.encode_utf16().collect();
                     rt.DrawText(&lw, &fmt, &D2D_RECT_F { top: r.top + 8.0, ..r }, &txt_b, Default::default(), Default::default());
                 }
             }
