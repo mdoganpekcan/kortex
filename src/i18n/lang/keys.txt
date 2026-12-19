@@ -5,16 +5,13 @@
 7 days
 A note before events
 A thin strip at the end of the dock
-AI
-AI apps on this PC, a website, or any program
 About this PC
 Accent colour
 Accessibility
 Activation
 Add a reminder, e.g. Meeting 15:30
-Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
-Add your own
+Add apps (.exe/.lnk) or web links with + App / + Link
 Airplane mode
 All
 All apps
@@ -23,16 +20,15 @@ Allow it in Windows Settings › Privacy & security › Notifications
 Alt+Space
 Always
 Animation speed
-Anime
 App
 Appearance
+Apps
 Apps listed in the Task Manager tab
 Apps not kept
 Apps on each screen
 Apps show up here once they play something.
 Apps, Windows settings and your files, by name
 Area
-Assistants
 Auto
 Auto-hide
 Automatic
@@ -60,19 +56,15 @@ Caps Lock
 Cast
 Centred
 Change
-Changing…
 Check for updates
 Checking the link…
 Choose files
-City
 Clear
 Clear all
 Clear all?
 Clear sky
 Clear unpinned?
 Clear?
-Click one to show or hide it in the AI tab
-Click to add
 Clicking an item also pastes it where you were typing
 Clipboard
 Clipboard history
@@ -108,21 +100,16 @@ Copy the ICS link, then press Paste link.
 Copy the link, then press Paste link.
 Copy “Secret address in iCal format”, then press Paste link.
 Couldn't be opened
-Couldn't keep a copy of your own wallpaper, so nothing was changed
-Couldn't save the picture
-Couldn't save the picture: {}
 Counts an app's new notifications on its icon
 Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Space
 DISK
-Daily
 Data & about
 Data folder
 Data usage
 Date and time
 Default apps
-Delete it?
 Delete settings and history too
 Desktop PCs only
 Disconnect
@@ -168,7 +155,6 @@ Forest
 Found 1 event in {} ✓
 Found {} events in {} ✓
 Frequent
-From the section you switch "Daily" on for in the Wallpapers tab
 From the top
 Full over maximised windows
 Full width
@@ -179,8 +165,6 @@ Gap from edge
 Gap from top
 General
 Get LibreOffice
-Getting today's pictures…
-Ghibli
 GitHub couldn't be asked
 Glass
 Google Calendar, Outlook or Todoist, by their secret link
@@ -223,7 +207,6 @@ Island in the music's colour
 It couldn't be put in that folder: {}
 It couldn't be saved
 It couldn't be started: {}
-It is in the AI tab already.
 It is in {}
 It starts with Windows, for this account only.
 It stays on your PC. Off in Settings, Tabs.
@@ -238,6 +221,7 @@ Keep room for the island
 Keep what you copy
 Kept in the Tools tab
 Keyboard language
+Kortex Settings
 Language
 Language and region
 Last: {}
@@ -255,7 +239,6 @@ Loading controls…
 Location
 Lock screen
 Look for updates
-Looking for apps on this PC…
 Looking outside…
 Looking…
 Looking… Windows may ask for your location first
@@ -273,7 +256,6 @@ Microphone in use
 Microphone is muted
 Microphone mute
 Microphone on the dock
-Minimal
 Mirror Windows notifications in the island
 Mobile hotspot
 Mobile hotspot isn't available on this connection
@@ -294,7 +276,6 @@ Muted
 Muted apps
 NET
 Narrator
-Nature
 Nearby sharing
 Needs Office or LibreOffice (free)
 Needs a password: opening Windows' Wi-Fi list
@@ -302,21 +283,17 @@ Network and internet
 Network on the dock
 Network speed always shown
 Never
-New note
 New notifications drop down from the island
 New notifications from your apps show up here
-New wallpaper every day
 Next to the original, which is unchanged
 Next: {}
 Night light
 Night light can't be changed on this Windows build
-No AI apps found on this PC.
 No Wi-Fi adapter
 No app is playing sound
 No app matches
 No lyrics for this track
 No matches
-No more fit
 No networks found
 No output device
 No paired devices
@@ -339,13 +316,11 @@ Not set up
 Not supported on this Windows build
 Not there now
 Notch
-Notes
 Nothing came out of that file
 Nothing copied yet
 Nothing counted here yet
 Nothing on this day
 Nothing playing
-Nothing to do
 Notification access is off
 Notifications
 Notifications aren't set up: {}. You can do it later in the Notifications tab.
@@ -387,7 +362,6 @@ Open width
 Open {}
 Opens Windows' search
 Opens the Search tab from any app
-Or copy a website's link or a program's path, then press Paste link.
 Over maximised windows
 PC screen only
 Paired
@@ -397,12 +371,10 @@ Paste on click
 Pause notch
 Paused
 Permission wasn't given
-Photos
 Pick an area or a window, from any app
 Pin to taskbar
 Pinned
 Pinned items are always kept
-PixelPerch Settings
 PixelPerch Setup
 PixelPerch is removed
 PixelPerch is running
@@ -447,8 +419,6 @@ Right
 Rose
 Same as Windows
 Saved as {}
-Saved just now
-Saved {} ago
 Say Yes when Windows asks
 Screen
 Screen time
@@ -492,7 +462,6 @@ Song title on the closed island
 Sound
 Sound on the dock
 Sound output
-Space
 Space between an island dock and the screen edge
 Speakers
 Start
@@ -533,16 +502,13 @@ That kind of file can't be converted
 That link gives a web page, not a calendar: copy the secret (iCal) address.
 That picture couldn't be written
 That time is over
-The AI tab is full: hide one to add another.
 The Windows logo in your accent colour, or in Windows' blue
-The clipboard has no link or program path.
 The closed island stays a thin line; hover it to see the music
 The dock sits in the middle of this edge
 The last ones show here
 The link didn't answer: check the internet connection, or copy it again.
 The notch already shows the time when nothing is playing
 The one playing
-The picture service didn't answer
 The shelf is full
 The update couldn't be put in place. Nothing has changed.
 The update is being fetched again
@@ -557,7 +523,6 @@ Then go to another folder or app and drag them out again
 There is no room for the pictures
 There is no room to work in
 There is no update
-There is no wallpaper of your own to go back to
 These never pop up
 Thin line
 Thin line thickness
@@ -576,8 +541,6 @@ To drag out again anywhere
 To {}  ·  {}%
 Today
 Today {} to {}
-Today's
-Todo
 Tomorrow
 Tools
 Top
@@ -585,7 +548,6 @@ Touchpad
 Town or city
 Tray icons
 Troubleshoot
-Try again
 Try another word, or another tab
 Turn auto-hide off
 Turn auto-hide on
@@ -619,9 +581,7 @@ Volume with the wheel
 Volume, Wi-Fi and more in one click
 Wait for this one first
 Wallpaper
-Wallpapers
 Weather
-Website
 What drops down from the island
 What the closed island shows
 What you copy, kept for later
@@ -631,7 +591,6 @@ When nothing is playing
 When several apps have music, the island shows this one
 Where PixelPerch goes
 Where things are kept, and the version
-Which assistants the AI tab shows
 Which monitor shows the island
 Which tabs the open island has, and their keys
 While something plays
@@ -655,7 +614,6 @@ Windows couldn't switch the display mode
 Windows didn't allow it just now
 Windows didn't change the mobile hotspot
 Windows didn't take the certificate
-Windows didn't take the picture
 Windows didn't turn {} on
 Windows go under the dock
 Windows has no support for this file's format
@@ -674,14 +632,12 @@ With more than one screen
 Without it, right-click the island for Settings and Quit
 Without it, the strip lights up only under the pointer
 Working on it…
-Write something down…
 W{}
 Yesterday
 You're all caught up
 Your calendars
 Your info
 Your {} minute timer
-Yours
 admin
 min
 not on this PC yet
@@ -694,7 +650,6 @@ under 1 min
 {} bytes
 {} days ago
 {} documents
-{} done
 {} events
 {} files saved
 {} free

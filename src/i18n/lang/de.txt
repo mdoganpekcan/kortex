@@ -12,7 +12,6 @@
 7 days	7 Tage
 A note before events	Hinweis vor Terminen
 A thin strip at the end of the dock	Schmaler Streifen am Ende des Docks
-AI	KI
 About this PC	Info
 Accent colour	Akzentfarbe
 Accessibility	Barrierefreiheit
@@ -26,7 +25,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	In den Win
 Alt+Space	Alt+Leertaste
 Always	Immer
 Animation speed	Animationstempo
-Anime	Anime
 App	App
 Appearance	Darstellung
 Apps listed in the Task Manager tab	Apps im Tab „Task-Manager“
@@ -58,11 +56,9 @@ Cancel	Abbrechen
 Caps Lock	Feststelltaste
 Cast	Übertragen
 Change	Ändern
-Changing…	Wird geändert…
 Check for updates	Nach Updates suchen
 Checking the link…	Link wird geprüft…
 Choose files	Dateien auswählen
-City	Stadt
 Clear	Löschen
 Clear all	Alle löschen
 Clear all?	Alle löschen?
@@ -102,21 +98,16 @@ Copy the ICS link, then press Paste link.	Kopieren Sie den ICS-Link und klicken 
 Copy the link, then press Paste link.	Kopieren Sie den Link und klicken Sie dann auf „Link einfügen“.
 Copy “Secret address in iCal format”, then press Paste link.	Kopieren Sie „Privatadresse im iCal-Format“ und klicken Sie dann auf „Link einfügen“.
 Couldn't be opened	Konnte nicht geöffnet werden
-Couldn't keep a copy of your own wallpaper, so nothing was changed	Ihr Hintergrund konnte nicht gesichert werden, daher wurde nichts geändert
-Couldn't save the picture	Bild konnte nicht gespeichert werden
-Couldn't save the picture: {}	Bild konnte nicht gespeichert werden: {}
 Counts an app's new notifications on its icon	Zeigt die Anzahl neuer Benachrichtigungen auf dem App-Symbol
 Ctrl+Print Screen	Strg+Druck
 Ctrl+Shift+S	Strg+Umschalt+S
 Ctrl+Space	Strg+Leertaste
 DISK	DISK
-Daily	Täglich
 Data & about	Daten & Info
 Data folder	Datenordner
 Data usage	Datennutzung
 Date and time	Datum und Uhrzeit
 Default apps	Standard-Apps
-Delete it?	Löschen?
 Delete settings and history too	Auch Einstellungen und Verlauf löschen
 Disconnect	Trennen
 Display	Bildschirm
@@ -154,7 +145,6 @@ Force end	Beenden erzwingen
 Forest	Wald
 Found 1 event in {} ✓	1 Termin in {} gefunden ✓
 Found {} events in {} ✓	{} Termine in {} gefunden ✓
-From the section you switch "Daily" on for in the Wallpapers tab	Aus dem Bereich, für den Sie im Tab „Hintergründe“ „Täglich“ aktivieren
 GPU	GPU
 Game Mode	Spielmodus
 Games and videos get the whole screen	Spiele und Videos nutzen den ganzen Bildschirm
@@ -162,8 +152,6 @@ Gap from edge	Abstand zum Rand
 Gap from top	Abstand oben
 General	Allgemein
 Get LibreOffice	LibreOffice herunterladen
-Getting today's pictures…	Bilder von heute werden geladen…
-Ghibli	Ghibli
 GitHub couldn't be asked	GitHub ist nicht erreichbar
 Glass	Glas
 Google Calendar, Outlook or Todoist, by their secret link	Google Kalender, Outlook oder Todoist über ihren geheimen Link
@@ -246,7 +234,6 @@ Microphone in use	Mikrofon wird verwendet
 Microphone is muted	Mikrofon stummgeschaltet
 Microphone mute	Mikrofon stumm
 Microphone on the dock	Mikrofon im Dock
-Minimal	Minimal
 Mirror Windows notifications in the island	Windows-Benachrichtigungen in der Insel spiegeln
 Mobile hotspot	Mobiler Hotspot
 Mobile hotspot isn't available on this connection	Mobiler Hotspot ist bei dieser Verbindung nicht verfügbar
@@ -266,15 +253,12 @@ Muted	Stumm
 Muted apps	Stummgeschaltete Apps
 NET	NETZ
 Narrator	Sprachausgabe
-Nature	Natur
 Nearby sharing	Umgebungsfreigabe
 Needs Office or LibreOffice (free)	Erfordert Office oder LibreOffice (kostenlos)
 Needs a password: opening Windows' Wi-Fi list	Kennwort nötig: WLAN-Liste von Windows wird geöffnet
 Network and internet	Netzwerk und Internet
-New note	Neue Notiz
 New notifications drop down from the island	Neue Benachrichtigungen klappen aus der Insel herunter
 New notifications from your apps show up here	Neue Benachrichtigungen Ihrer Apps erscheinen hier
-New wallpaper every day	Jeden Tag ein neuer Hintergrund
 Next to the original, which is unchanged	Neben dem Original, das unverändert bleibt
 Next: {}	Nächster: {}
 Night light	Nachtmodus
@@ -282,7 +266,6 @@ Night light can't be changed on this Windows build	Nachtmodus kann in diesem Win
 No Wi-Fi adapter	Kein WLAN-Adapter
 No lyrics for this track	Kein Songtext für diesen Titel
 No matches	Keine Treffer
-No more fit	Kein Platz mehr
 No networks found	Keine Netzwerke gefunden
 No output device	Kein Ausgabegerät
 No paired devices	Keine gekoppelten Geräte
@@ -303,7 +286,6 @@ Not set up	Nicht eingerichtet
 Not supported on this Windows build	In diesem Windows-Build nicht unterstützt
 Not there now	Nicht mehr da
 Notch	Notch
-Notes	Notizen
 Nothing came out of that file	Die Konvertierung hat keine Datei erzeugt
 Nothing copied yet	Noch nichts kopiert
 Nothing counted here yet	Noch keine Bildschirmzeit erfasst
@@ -356,11 +338,9 @@ Paste on click	Beim Klicken einfügen
 Pause notch	Notch pausieren
 Paused	Pausiert
 Permission wasn't given	Keine Erlaubnis erteilt
-Photos	Fotos
 Pick an area or a window, from any app	Bereich oder Fenster wählen, aus jeder App
 Pin to taskbar	An Taskleiste anheften
 Pinned items are always kept	Angeheftete Elemente bleiben immer erhalten
-PixelPerch Settings	PixelPerch-Einstellungen
 PixelPerch Setup	PixelPerch-Setup
 PixelPerch is removed	PixelPerch wurde entfernt
 PixelPerch is running	PixelPerch wird ausgeführt
@@ -399,8 +379,6 @@ Right	Rechts
 Rose	Rosé
 Same as Windows	Wie Windows
 Saved as {}	Gespeichert als {}
-Saved just now	Gerade gespeichert
-Saved {} ago	Vor {} gespeichert
 Say Yes when Windows asks	Bestätigen Sie mit „Ja“, wenn Windows fragt
 Screen	Bildschirm
 Screen time	Bildschirmzeit
@@ -439,7 +417,6 @@ Solid when closed	Deckend, wenn geschlossen
 Some files are still in use: {}	Einige Dateien werden noch verwendet: {}
 Sound	Sound
 Sound output	Audioausgabe
-Space	Weltraum
 Space between an island dock and the screen edge	Abstand zwischen Insel-Dock und Bildschirmrand
 Speakers	Lautsprecher
 Start	Start
@@ -480,7 +457,6 @@ The dock sits in the middle of this edge	Das Dock sitzt mittig an diesem Rand
 The last ones show here	Hier erscheinen Ihre letzten Screenshots
 The link didn't answer: check the internet connection, or copy it again.	Der Link antwortet nicht: Prüfen Sie die Internetverbindung oder kopieren Sie ihn erneut.
 The notch already shows the time when nothing is playing	Die Notch zeigt bereits die Uhrzeit, wenn nichts läuft
-The picture service didn't answer	Der Bilderdienst antwortet nicht
 The shelf is full	Die Ablage ist voll
 The update couldn't be put in place. Nothing has changed.	Das Update konnte nicht eingespielt werden. Es hat sich nichts geändert.
 The update is being fetched again	Das Update wird erneut geladen
@@ -494,7 +470,6 @@ Then go to another folder or app and drag them out again	Dann in einen anderen O
 There is no room for the pictures	Kein Platz für die Bilder
 There is no room to work in	Temporärer Ordner konnte nicht erstellt werden
 There is no update	Kein Update vorhanden
-There is no wallpaper of your own to go back to	Kein eigener Hintergrund zum Wiederherstellen
 These never pop up	Für diese Apps erscheinen keine Pop-ups in der Insel
 Thin line	Dünne Linie
 Thin line thickness	Dicke der Linie
@@ -512,14 +487,12 @@ To drag out again anywhere	Zum späteren Herausziehen an beliebiger Stelle
 To {}  ·  {}%	In {}  ·  {} %
 Today	Heute
 Today {} to {}	Heute {} bis {}
-Today's	Von heute
 Tomorrow	Morgen
 Tools	Tools
 Top	Oben
 Touchpad	Touchpad
 Town or city	Ort oder Stadt
 Troubleshoot	Problembehandlung
-Try again	Erneut versuchen
 Try another word, or another tab	Anderes Wort oder anderen Tab versuchen
 Turn auto-hide off	Automatisch ausblenden aus
 Turn auto-hide on	Automatisch ausblenden ein
@@ -549,7 +522,6 @@ Volume	Lautstärke
 Volume mixer	Lautstärkemixer
 Wait for this one first	Erst diesen Vorgang abwarten
 Wallpaper	Hintergrund
-Wallpapers	Hintergründe
 Weather	Wetter
 What drops down from the island	Was aus der Insel herunterklappt
 What the closed island shows	Was die geschlossene Insel zeigt
@@ -578,7 +550,6 @@ Windows couldn't switch the display mode	Windows konnte den Anzeigemodus nicht w
 Windows didn't allow it just now	Windows hat es gerade nicht zugelassen
 Windows didn't change the mobile hotspot	Windows hat den mobilen Hotspot nicht geändert
 Windows didn't take the certificate	Windows hat das Zertifikat nicht angenommen
-Windows didn't take the picture	Windows hat das Bild nicht angenommen
 Windows didn't turn {} on	Windows hat {} nicht eingeschaltet
 Windows has no support for this file's format	Windows unterstützt das Format dieser Datei nicht
 Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows hat Ihre Bluetooth-Geräte nicht gefunden. Wenn auch die Bluetooth-Seite von Windows weiter sucht, kann Windows nach dem Problem suchen.
@@ -592,14 +563,12 @@ Windows' search isn't running, so files are left out	Die Windows-Suche läuft ni
 With Auto-hide on	Bei automatischem Ausblenden
 With more than one screen	Mit mehreren Bildschirmen
 Working on it…	Wird ausgeführt…
-Write something down…	Etwas notieren…
 W{}	KW {}
 Yesterday	Gestern
 You're all caught up	Alles erledigt
 Your calendars	Ihre Kalender
 Your info	Ihre Infos
 Your {} minute timer	Ihr {}-Minuten-Timer
-Yours	Eigener
 admin	Admin
 min	Min.
 not on this PC yet	noch nicht auf diesem PC
@@ -683,33 +652,16 @@ Their copies stay out of the history	Kopiertes aus diesen Apps erscheint nicht i
 None. Use the button on a clipboard item to skip its app.	Keine. Klicken Sie zum Ausschließen einer App auf die Schaltfläche am jeweiligen Zwischenablageeintrag.
 Ready to paste; each one is saved in your Screenshots folder too	Bereit zum Einfügen; jeder wird auch in deinem Screenshots-Ordner gespeichert
 Without it, right-click the island for Settings and Quit	Ohne es: Rechtsklick auf die Insel für Einstellungen und Beenden
-AI apps on this PC, a website, or any program	KI-Apps auf diesem PC, eine Website oder ein beliebiges Programm
-Add a task, e.g. Pay rent friday	Aufgabe hinzufügen, z. B. Miete zahlen 18:00
-Add your own	Eigene hinzufügen
 Apps show up here once they play something.	Apps erscheinen hier, sobald sie etwas abspielen.
-Assistants	Assistenten
 Automatic	Automatisch
-Click one to show or hide it in the AI tab	Klicken Sie auf einen Assistenten, um ihn im KI-Tab ein- oder auszublenden
-Click to add	Zum Hinzufügen klicken
-It is in the AI tab already.	Dieser Assistent ist schon im KI-Tab.
-Looking for apps on this PC…	Suche Apps auf diesem PC…
-No AI apps found on this PC.	Keine KI-Apps auf diesem PC gefunden.
-Nothing to do	Nichts zu tun
-Or copy a website's link or a program's path, then press Paste link.	Oder kopieren Sie den Link einer Website oder den Pfad eines Programms und klicken Sie dann auf „Link einfügen“.
 Player to follow	Bevorzugter Player
-The AI tab is full: hide one to add another.	Der KI-Tab ist voll. Blenden Sie zuerst einen Assistenten aus.
-The clipboard has no link or program path.	Die Zwischenablage enthält keinen Link und keinen Programmpfad.
 The one playing	Aktiver Player
-Website	Website
 When several apps have music, the island shows this one	Wenn mehrere Apps Musik abspielen, zeigt die Insel diesen Player an
-Which assistants the AI tab shows	Welche Assistenten der KI-Tab zeigt
 Pop up when Windows' banners are off	Pop-ups auch ohne Windows-Banner
 Turn off an app's banners in Windows to see it only here	Deaktivieren Sie die Banner der App in Windows, um ihre Hinweise nur in der Insel zu sehen
 Support PixelPerch	PixelPerch unterstützen
 Start on the dock	Start auf dem Dock
 Off: the Windows key still opens Start	Aus: Die Windows-Taste öffnet Start weiterhin
-Todo	Aufgaben
-{} done	{} erledigt
 Clock while music plays	Uhr während der Musik
 On the closed island, between the cover and the bars	Auf der geschlossenen Insel, zwischen Cover und Balken
 Disconnected	Getrennt
@@ -724,3 +676,6 @@ From the top	Oben
 Icons on a side dock	Symbole an der Seite des Docks
 Start at the top and add below, or centred along the side	Oben beginnen und unten anfügen, oder an der Seite zentrieren
 Player doesn't report progress	Player meldet keinen Fortschritt
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Apps	Apps
+Kortex Settings	Kortex Settings

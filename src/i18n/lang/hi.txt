@@ -12,7 +12,6 @@
 7 days	7 दिन
 A note before events	इवेंट से पहले रिमाइंडर
 A thin strip at the end of the dock	डॉक के अंत में एक पतली पट्टी
-AI	AI
 About this PC	इस PC के बारे में
 Accent colour	एक्सेंट रंग
 Accessibility	पहुँच-योग्यता
@@ -26,7 +25,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	इसे 
 Alt+Space	Alt+Space
 Always	हमेशा
 Animation speed	एनिमेशन गति
-Anime	एनीमे
 App	ऐप
 Appearance	रूप
 Apps listed in the Task Manager tab	कार्य प्रबंधक टैब में दिखने वाले ऐप्स
@@ -58,11 +56,9 @@ Cancel	रद्द करें
 Caps Lock	Caps Lock
 Cast	कास्ट करें
 Change	बदलें
-Changing…	बदला जा रहा है…
 Check for updates	अपडेट की जाँच करें
 Checking the link…	लिंक जाँचा जा रहा है…
 Choose files	फ़ाइलें चुनें
-City	शहर
 Clear	साफ़ करें
 Clear all	सभी साफ़ करें
 Clear all?	सभी साफ़ करें?
@@ -102,21 +98,16 @@ Copy the ICS link, then press Paste link.	ICS लिंक कॉपी कर�
 Copy the link, then press Paste link.	लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Copy “Secret address in iCal format”, then press Paste link.	“Secret address in iCal format” कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Couldn't be opened	खोला नहीं जा सका
-Couldn't keep a copy of your own wallpaper, so nothing was changed	आपके अपने वॉलपेपर की कॉपी नहीं रखी जा सकी, इसलिए कुछ नहीं बदला गया
-Couldn't save the picture	चित्र सहेजा नहीं जा सका
-Couldn't save the picture: {}	चित्र सहेजा नहीं जा सका: {}
 Counts an app's new notifications on its icon	ऐप के आइकन पर उसकी नई सूचनाओं की गिनती दिखाता है
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 DISK	डिस्क
-Daily	रोज़ाना
 Data & about	डेटा और परिचय
 Data folder	डेटा फ़ोल्डर
 Data usage	डेटा उपयोग
 Date and time	दिनांक और समय
 Default apps	डिफ़ॉल्ट ऐप्स
-Delete it?	हटाएँ?
 Delete settings and history too	सेटिंग्स और इतिहास भी हटाएँ
 Disconnect	डिस्कनेक्ट करें
 Display	डिस्प्ले
@@ -154,7 +145,6 @@ Force end	ज़बरदस्ती बंद करें
 Forest	वन
 Found 1 event in {} ✓	{} में 1 इवेंट मिला ✓
 Found {} events in {} ✓	{1} में {0} इवेंट मिले ✓
-From the section you switch "Daily" on for in the Wallpapers tab	वॉलपेपर टैब में जिस अनुभाग के लिए आप "रोज़ाना" चालू करते हैं, उससे
 GPU	GPU
 Game Mode	गेम मोड
 Games and videos get the whole screen	गेम और वीडियो को पूरी स्क्रीन मिलती है
@@ -162,8 +152,6 @@ Gap from edge	किनारे से दूरी
 Gap from top	ऊपर से दूरी
 General	सामान्य
 Get LibreOffice	LibreOffice पाएँ
-Getting today's pictures…	आज के चित्र लाए जा रहे हैं…
-Ghibli	Ghibli
 GitHub couldn't be asked	GitHub से पूछा नहीं जा सका
 Glass	ग्लास
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook या Todoist, उनके गुप्त लिंक से
@@ -246,7 +234,6 @@ Microphone in use	माइक्रोफ़ोन उपयोग में �
 Microphone is muted	माइक्रोफ़ोन म्यूट है
 Microphone mute	माइक्रोफ़ोन म्यूट
 Microphone on the dock	डॉक पर माइक्रोफ़ोन
-Minimal	न्यूनतम
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
 Mobile hotspot	मोबाइल हॉटस्पॉट
 Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
@@ -266,15 +253,12 @@ Muted	म्यूट
 Muted apps	म्यूट किए गए ऐप्स
 NET	नेटवर्क
 Narrator	कथावाचक
-Nature	प्रकृति
 Nearby sharing	आस-पास साझाकरण
 Needs Office or LibreOffice (free)	Office या LibreOffice (निःशुल्क) चाहिए
 Needs a password: opening Windows' Wi-Fi list	पासवर्ड चाहिए: Windows की Wi-Fi सूची खोली जा रही है
 Network and internet	नेटवर्क और इंटरनेट
-New note	नया नोट
 New notifications drop down from the island	नई सूचनाएँ आइलैंड से नीचे आती हैं
 New notifications from your apps show up here	आपके ऐप्स की नई सूचनाएँ यहाँ दिखती हैं
-New wallpaper every day	हर दिन नया वॉलपेपर
 Next to the original, which is unchanged	मूल फ़ाइल के बगल में, जो अपरिवर्तित रहती है
 Next: {}	अगला: {}
 Night light	रात्रि प्रकाश
@@ -282,7 +266,6 @@ Night light can't be changed on this Windows build	इस Windows बिल्�
 No Wi-Fi adapter	कोई Wi-Fi एडैप्टर नहीं
 No lyrics for this track	इस गाने के बोल नहीं हैं
 No matches	कोई मिलान नहीं
-No more fit	और जगह नहीं
 No networks found	कोई नेटवर्क नहीं मिला
 No output device	कोई आउटपुट डिवाइस नहीं
 No paired devices	कोई युग्मित डिवाइस नहीं
@@ -303,7 +286,6 @@ Not set up	सेट अप नहीं है
 Not supported on this Windows build	इस Windows बिल्ड पर समर्थित नहीं
 Not there now	अब यहाँ नहीं है
 Notch	नॉच
-Notes	नोट्स
 Nothing came out of that file	रूपांतरण से कोई फ़ाइल नहीं बनी
 Nothing copied yet	अभी तक कुछ कॉपी नहीं किया गया
 Nothing counted here yet	अभी तक स्क्रीन टाइम दर्ज नहीं हुआ है
@@ -356,11 +338,9 @@ Paste on click	क्लिक पर पेस्ट करें
 Pause notch	नॉच रोकें
 Paused	रुका हुआ
 Permission wasn't given	अनुमति नहीं दी गई
-Photos	फ़ोटो
 Pick an area or a window, from any app	किसी भी ऐप से क्षेत्र या विंडो चुनें
 Pin to taskbar	टास्कबार पर पिन करें
 Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
-PixelPerch Settings	PixelPerch सेटिंग्स
 PixelPerch Setup	PixelPerch सेटअप
 PixelPerch is removed	PixelPerch हटा दिया गया
 PixelPerch is running	PixelPerch चल रहा है
@@ -399,8 +379,6 @@ Right	दाएँ
 Rose	गुलाबी
 Same as Windows	Windows के समान
 Saved as {}	{} के रूप में सहेजा गया
-Saved just now	अभी सहेजा गया
-Saved {} ago	{} पहले सहेजा गया
 Say Yes when Windows asks	Windows पूछे तो हाँ चुनें
 Screen	स्क्रीन
 Screen time	स्क्रीन टाइम
@@ -439,7 +417,6 @@ Solid when closed	बंद होने पर ठोस
 Some files are still in use: {}	कुछ फ़ाइलें अभी भी उपयोग में हैं: {}
 Sound	ध्वनि
 Sound output	ध्वनि आउटपुट
-Space	अंतरिक्ष
 Space between an island dock and the screen edge	आइलैंड डॉक और स्क्रीन के किनारे के बीच की दूरी
 Speakers	स्पीकर
 Start	प्रारंभ
@@ -480,7 +457,6 @@ The dock sits in the middle of this edge	डॉक इस किनारे क
 The last ones show here	हाल के स्क्रीनशॉट यहाँ दिखेंगे
 The link didn't answer: check the internet connection, or copy it again.	लिंक ने जवाब नहीं दिया: इंटरनेट कनेक्शन जाँचें या इसे फिर से कॉपी करें।
 The notch already shows the time when nothing is playing	कुछ न चलने पर नॉच पहले से समय दिखाता है
-The picture service didn't answer	चित्र सेवा ने जवाब नहीं दिया
 The shelf is full	शेल्फ़ भर गया है
 The update couldn't be put in place. Nothing has changed.	अपडेट लागू नहीं किया जा सका। कुछ नहीं बदला।
 The update is being fetched again	अपडेट फिर से लाया जा रहा है
@@ -494,7 +470,6 @@ Then go to another folder or app and drag them out again	फिर किसी 
 There is no room for the pictures	चित्रों के लिए जगह नहीं है
 There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
 There is no update	कोई अपडेट नहीं है
-There is no wallpaper of your own to go back to	वापस जाने के लिए आपका अपना कोई वॉलपेपर नहीं है
 These never pop up	इन ऐप्स की सूचनाएँ आइलैंड पर पॉप अप नहीं होंगी
 Thin line	पतली लाइन
 Thin line thickness	पतली लाइन की मोटाई
@@ -512,14 +487,12 @@ To drag out again anywhere	कहीं भी फिर से बाहर ख
 To {}  ·  {}%	{} में  ·  {}%
 Today	आज
 Today {} to {}	आज {} से {}
-Today's	आज का
 Tomorrow	कल
 Tools	टूल्स
 Top	ऊपर
 Touchpad	टचपैड
 Town or city	कस्बा या शहर
 Troubleshoot	समस्या निवारण
-Try again	फिर से प्रयास करें
 Try another word, or another tab	कोई दूसरा शब्द या दूसरा टैब आज़माएँ
 Turn auto-hide off	स्वतः छिपाना बंद करें
 Turn auto-hide on	स्वतः छिपाना चालू करें
@@ -549,7 +522,6 @@ Volume	वॉल्यूम
 Volume mixer	वॉल्यूम मिक्सर
 Wait for this one first	पहले इसके पूरा होने की प्रतीक्षा करें
 Wallpaper	वॉलपेपर
-Wallpapers	वॉलपेपर
 Weather	मौसम
 What drops down from the island	आइलैंड से क्या नीचे आता है
 What the closed island shows	बंद आइलैंड क्या दिखाता है
@@ -578,7 +550,6 @@ Windows couldn't switch the display mode	Windows डिस्प्ले मो
 Windows didn't allow it just now	Windows ने अभी इसकी अनुमति नहीं दी
 Windows didn't change the mobile hotspot	Windows ने मोबाइल हॉटस्पॉट नहीं बदला
 Windows didn't take the certificate	Windows ने प्रमाणपत्र स्वीकार नहीं किया
-Windows didn't take the picture	Windows ने चित्र स्वीकार नहीं किया
 Windows didn't turn {} on	Windows ने {} चालू नहीं किया
 Windows has no support for this file's format	Windows इस फ़ाइल के फ़ॉर्मेट का समर्थन नहीं करता
 Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows को आपके Bluetooth डिवाइस नहीं मिले। अगर उसका अपना Bluetooth पेज भी खोजता रहता है, तो Windows समस्या का पता लगा सकता है।
@@ -592,14 +563,12 @@ Windows' search isn't running, so files are left out	Windows खोज नही
 With Auto-hide on	स्वतः छिपाएँ चालू होने पर
 With more than one screen	एक से अधिक स्क्रीन होने पर
 Working on it…	काम चल रहा है…
-Write something down…	कुछ लिखें…
 W{}	सप्ताह {}
 Yesterday	बीता कल
 You're all caught up	आपने सब देख लिया
 Your calendars	आपके कैलेंडर
 Your info	आपकी जानकारी
 Your {} minute timer	आपका {} मिनट का टाइमर
-Yours	आपका
 admin	व्यवस्थापक
 min	मिनट
 not on this PC yet	अभी इस PC पर नहीं
@@ -683,33 +652,16 @@ Their copies stay out of the history	इन ऐप से कॉपी की �
 None. Use the button on a clipboard item to skip its app.	कोई नहीं। किसी ऐप को बाहर रखने के लिए उससे कॉपी किए गए आइटम के बटन पर क्लिक करें।
 Ready to paste; each one is saved in your Screenshots folder too	पेस्ट के लिए तैयार; हर एक आपके Screenshots फ़ोल्डर में भी सहेजा जाता है
 Without it, right-click the island for Settings and Quit	इसके बिना, सेटिंग्स और बंद करने के लिए आइलैंड पर राइट-क्लिक करें
-AI apps on this PC, a website, or any program	इस पीसी पर AI ऐप, कोई वेबसाइट या कोई भी प्रोग्राम
-Add a task, e.g. Pay rent friday	कार्य जोड़ें, जैसे किराया भरना 18:00
-Add your own	अपने जोड़ें
 Apps show up here once they play something.	कुछ चलाते ही ऐप यहाँ दिखते हैं।
-Assistants	असिस्टेंट
 Automatic	अपने-आप
-Click one to show or hide it in the AI tab	AI टैब में किसी असिस्टेंट को दिखाने या छिपाने के लिए उस पर क्लिक करें
-Click to add	जोड़ने के लिए क्लिक करें
-It is in the AI tab already.	यह असिस्टेंट पहले से AI टैब में है।
-Looking for apps on this PC…	इस पीसी पर ऐप खोजे जा रहे हैं…
-No AI apps found on this PC.	इस पीसी पर कोई AI ऐप नहीं मिला।
-Nothing to do	कोई कार्य नहीं
-Or copy a website's link or a program's path, then press Paste link.	या किसी वेबसाइट का लिंक या किसी प्रोग्राम का पाथ कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Player to follow	पसंदीदा प्लेयर
-The AI tab is full: hide one to add another.	AI टैब भरा हुआ है। नया असिस्टेंट जोड़ने के लिए पहले किसी असिस्टेंट को छिपाएँ।
-The clipboard has no link or program path.	क्लिपबोर्ड में कोई लिंक या प्रोग्राम पाथ नहीं है।
 The one playing	सक्रिय प्लेयर
-Website	वेबसाइट
 When several apps have music, the island shows this one	कई ऐप में संगीत चलने पर आइलैंड में चुना हुआ प्लेयर दिखता है
-Which assistants the AI tab shows	AI टैब कौन से असिस्टेंट दिखाता है
 Pop up when Windows' banners are off	Windows के बैनर बंद होने पर भी सूचनाएँ दिखाएँ
 Turn off an app's banners in Windows to see it only here	सूचनाएँ सिर्फ़ आइलैंड पर देखने के लिए Windows में उस ऐप के बैनर बंद करें
 Support PixelPerch	PixelPerch का समर्थन करें
 Start on the dock	डॉक पर Start
 Off: the Windows key still opens Start	बंद: Windows कुंजी से Start अब भी खुलता है
-Todo	कार्य सूची
-{} done	{} पूरे
 Clock while music plays	संगीत चलते समय घड़ी
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
 Disconnected	डिस्कनेक्ट हुआ
@@ -724,3 +676,6 @@ From the top	ऊपर से
 Icons on a side dock	किनारे के डॉक पर आइकन
 Start at the top and add below, or centred along the side	ऊपर से शुरू करें और नीचे जोड़ें, या किनारे के साथ केंद्र में रखें
 Player doesn't report progress	प्लेयर प्रगति की जानकारी नहीं देता
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Apps	Apps
+Kortex Settings	Kortex Settings

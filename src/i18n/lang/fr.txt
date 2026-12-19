@@ -12,7 +12,6 @@
 7 days	7 jours
 A note before events	Une alerte avant les événements
 A thin strip at the end of the dock	Une fine bande au bout du dock
-AI	IA
 About this PC	Informations système
 Accent colour	Couleur d'accentuation
 Accessibility	Accessibilité
@@ -26,7 +25,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	Autorisez-
 Alt+Space	Alt+Espace
 Always	Toujours
 Animation speed	Vitesse d'animation
-Anime	Anime
 App	Application
 Appearance	Apparence
 Apps listed in the Task Manager tab	Applications de l'onglet Gestionnaire des tâches
@@ -58,11 +56,9 @@ Cancel	Annuler
 Caps Lock	Verr. Maj
 Cast	Caster
 Change	Modifier
-Changing…	Modification…
 Check for updates	Rechercher des mises à jour
 Checking the link…	Vérification du lien…
 Choose files	Choisir des fichiers
-City	Ville
 Clear	Effacer
 Clear all	Tout effacer
 Clear all?	Tout effacer ?
@@ -102,21 +98,16 @@ Copy the ICS link, then press Paste link.	Copiez le lien ICS, puis appuyez sur C
 Copy the link, then press Paste link.	Copiez le lien, puis appuyez sur Coller le lien.
 Copy “Secret address in iCal format”, then press Paste link.	Copiez « Adresse secrète au format iCal », puis appuyez sur Coller le lien.
 Couldn't be opened	Impossible d'ouvrir
-Couldn't keep a copy of your own wallpaper, so nothing was changed	Impossible de conserver une copie de votre fond d'écran : rien n'a été modifié
-Couldn't save the picture	Impossible d'enregistrer l'image
-Couldn't save the picture: {}	Impossible d'enregistrer l'image : {}
 Counts an app's new notifications on its icon	Affiche le nombre de nouvelles notifications sur l'icône de l'application
 Ctrl+Print Screen	Ctrl+Impr. écran
 Ctrl+Shift+S	Ctrl+Maj+S
 Ctrl+Space	Ctrl+Espace
 DISK	DISQUE
-Daily	Quotidien
 Data & about	Données et infos
 Data folder	Dossier de données
 Data usage	Utilisation des données
 Date and time	Date et heure
 Default apps	Applications par défaut
-Delete it?	Le supprimer ?
 Delete settings and history too	Supprimer aussi les paramètres et l'historique
 Disconnect	Se déconnecter
 Display	Écran
@@ -154,7 +145,6 @@ Force end	Forcer l'arrêt
 Forest	Forêt
 Found 1 event in {} ✓	1 événement trouvé dans {} ✓
 Found {} events in {} ✓	{} événements trouvés dans {} ✓
-From the section you switch "Daily" on for in the Wallpapers tab	De la section où vous activez « Quotidien » dans l'onglet Fonds d'écran
 GPU	GPU
 Game Mode	Mode Jeu
 Games and videos get the whole screen	Les jeux et vidéos occupent tout l'écran
@@ -162,8 +152,6 @@ Gap from edge	Écart du bord
 Gap from top	Écart du haut
 General	Général
 Get LibreOffice	Obtenir LibreOffice
-Getting today's pictures…	Récupération des images du jour…
-Ghibli	Ghibli
 GitHub couldn't be asked	Impossible de contacter GitHub
 Glass	Verre
 Google Calendar, Outlook or Todoist, by their secret link	Google Agenda, Outlook ou Todoist, via leur lien secret
@@ -246,7 +234,6 @@ Microphone in use	Microphone utilisé
 Microphone is muted	Microphone coupé
 Microphone mute	Micro coupé
 Microphone on the dock	Microphone sur le dock
-Minimal	Minimaliste
 Mirror Windows notifications in the island	Reproduire les notifications Windows dans l'îlot
 Mobile hotspot	Point d'accès mobile
 Mobile hotspot isn't available on this connection	Point d'accès mobile indisponible sur cette connexion
@@ -266,15 +253,12 @@ Muted	Muet
 Muted apps	Applications en sourdine
 NET	RÉSEAU
 Narrator	Narrateur
-Nature	Nature
 Nearby sharing	Partage de proximité
 Needs Office or LibreOffice (free)	Nécessite Office ou LibreOffice (gratuit)
 Needs a password: opening Windows' Wi-Fi list	Mot de passe requis : ouverture de la liste Wi-Fi de Windows
 Network and internet	Réseau et Internet
-New note	Nouvelle note
 New notifications drop down from the island	Les nouvelles notifications descendent de l'îlot
 New notifications from your apps show up here	Les nouvelles notifications de vos applications s'affichent ici
-New wallpaper every day	Nouveau fond d'écran chaque jour
 Next to the original, which is unchanged	À côté de l'original, qui reste intact
 Next: {}	Prochain : {}
 Night light	Éclairage nocturne
@@ -282,7 +266,6 @@ Night light can't be changed on this Windows build	Impossible de modifier l'écl
 No Wi-Fi adapter	Aucune carte Wi-Fi
 No lyrics for this track	Pas de paroles pour ce titre
 No matches	Aucun résultat
-No more fit	Plus de place
 No networks found	Aucun réseau trouvé
 No output device	Aucun périphérique de sortie
 No paired devices	Aucun appareil associé
@@ -303,7 +286,6 @@ Not set up	Non configuré
 Not supported on this Windows build	Non pris en charge sur cette build de Windows
 Not there now	Introuvable
 Notch	Encoche
-Notes	Notes
 Nothing came out of that file	La conversion n’a produit aucun fichier
 Nothing copied yet	Rien n'a encore été copié
 Nothing counted here yet	Aucun temps d’écran enregistré
@@ -356,11 +338,9 @@ Paste on click	Coller au clic
 Pause notch	Suspendre l'encoche
 Paused	En pause
 Permission wasn't given	Autorisation refusée
-Photos	Photos
 Pick an area or a window, from any app	Choisissez une zone ou une fenêtre, depuis n'importe quelle application
 Pin to taskbar	Épingler à la barre des tâches
 Pinned items are always kept	Les éléments épinglés sont toujours conservés
-PixelPerch Settings	Paramètres de PixelPerch
 PixelPerch Setup	Installation de PixelPerch
 PixelPerch is removed	PixelPerch a été supprimé
 PixelPerch is running	PixelPerch est en cours d'exécution
@@ -399,8 +379,6 @@ Right	Droite
 Rose	Rose
 Same as Windows	Comme Windows
 Saved as {}	Enregistré sous {}
-Saved just now	Enregistré à l'instant
-Saved {} ago	Enregistré il y a {}
 Say Yes when Windows asks	Répondez Oui quand Windows le demande
 Screen	Écran
 Screen time	Temps d'écran
@@ -439,7 +417,6 @@ Solid when closed	Opaque une fois fermé
 Some files are still in use: {}	Certains fichiers sont encore utilisés : {}
 Sound	Son
 Sound output	Sortie audio
-Space	Espace
 Space between an island dock and the screen edge	Espace entre un dock îlot et le bord de l'écran
 Speakers	Haut-parleurs
 Start	Démarrer
@@ -480,7 +457,6 @@ The dock sits in the middle of this edge	Le dock se place au milieu de ce bord
 The last ones show here	Vos captures récentes s’affichent ici
 The link didn't answer: check the internet connection, or copy it again.	Le lien ne répond pas : vérifiez la connexion Internet ou copiez-le à nouveau.
 The notch already shows the time when nothing is playing	L'encoche affiche déjà l'heure quand rien n'est en lecture
-The picture service didn't answer	Le service d'images ne répond pas
 The shelf is full	L'étagère est pleine
 The update couldn't be put in place. Nothing has changed.	Impossible d'installer la mise à jour. Rien n'a changé.
 The update is being fetched again	La mise à jour est à nouveau téléchargée
@@ -494,7 +470,6 @@ Then go to another folder or app and drag them out again	Puis allez dans un autr
 There is no room for the pictures	Pas assez de place pour les images
 There is no room to work in	Impossible de créer le dossier temporaire
 There is no update	Aucune mise à jour
-There is no wallpaper of your own to go back to	Aucun fond d'écran personnel à restaurer
 These never pop up	Les notifications de ces applications ne surgissent pas dans l’îlot
 Thin line	Ligne fine
 Thin line thickness	Épaisseur de la ligne fine
@@ -512,14 +487,12 @@ To drag out again anywhere	Pour les faire glisser à nouveau n'importe où
 To {}  ·  {}%	Vers {}  ·  {} %
 Today	Aujourd'hui
 Today {} to {}	Aujourd'hui de {} à {}
-Today's	Du jour
 Tomorrow	Demain
 Tools	Outils
 Top	Haut
 Touchpad	Pavé tactile
 Town or city	Ville ou commune
 Troubleshoot	Résolution des problèmes
-Try again	Réessayer
 Try another word, or another tab	Essayez un autre mot ou un autre onglet
 Turn auto-hide off	Désactiver le masquage auto
 Turn auto-hide on	Activer le masquage auto
@@ -549,7 +522,6 @@ Volume	Volume
 Volume mixer	Mélangeur de volume
 Wait for this one first	Attendez d'abord la fin de celui-ci
 Wallpaper	Fond d'écran
-Wallpapers	Fonds d'écran
 Weather	Météo
 What drops down from the island	Ce qui descend de l'îlot
 What the closed island shows	Ce qu'affiche l'îlot fermé
@@ -578,7 +550,6 @@ Windows couldn't switch the display mode	Windows n'a pas pu changer le mode d'af
 Windows didn't allow it just now	Windows ne l'a pas autorisé pour l'instant
 Windows didn't change the mobile hotspot	Windows n'a pas modifié le point d'accès mobile
 Windows didn't take the certificate	Windows n'a pas accepté le certificat
-Windows didn't take the picture	Windows n'a pas accepté l'image
 Windows didn't turn {} on	Windows n'a pas activé {}
 Windows has no support for this file's format	Windows ne prend pas en charge le format de ce fichier
 Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows n'a pas trouvé vos appareils Bluetooth. Si sa propre page Bluetooth continue aussi de chercher, Windows peut rechercher le problème.
@@ -592,14 +563,12 @@ Windows' search isn't running, so files are left out	La recherche Windows ne fon
 With Auto-hide on	Avec le masquage auto
 With more than one screen	Avec plusieurs écrans
 Working on it…	En cours…
-Write something down…	Notez quelque chose…
 W{}	S{}
 Yesterday	Hier
 You're all caught up	Vous êtes à jour
 Your calendars	Vos calendriers
 Your info	Vos informations
 Your {} minute timer	Votre minuteur de {} minutes
-Yours	Le vôtre
 admin	admin
 min	min
 not on this PC yet	pas encore sur ce PC
@@ -683,33 +652,16 @@ Their copies stay out of the history	Le contenu copié depuis ces applications n
 None. Use the button on a clipboard item to skip its app.	Aucune. Pour exclure une application, utilisez le bouton de l’un de ses éléments dans le presse-papiers.
 Ready to paste; each one is saved in your Screenshots folder too	Prêtes à coller ; chacune est aussi enregistrée dans votre dossier Captures d'écran
 Without it, right-click the island for Settings and Quit	Sans elle, clic droit sur l'île pour Paramètres et Quitter
-AI apps on this PC, a website, or any program	Apps d'IA sur ce PC, un site web ou n'importe quel programme
-Add a task, e.g. Pay rent friday	Ajouter une tâche, ex. Payer le loyer 18:00
-Add your own	Ajouter les vôtres
 Apps show up here once they play something.	Les apps apparaissent ici dès qu'elles lisent quelque chose.
-Assistants	Assistants
 Automatic	Automatique
-Click one to show or hide it in the AI tab	Cliquez sur un assistant pour l’afficher ou le masquer dans l’onglet IA
-Click to add	Cliquer pour ajouter
-It is in the AI tab already.	Cet assistant figure déjà dans l’onglet IA.
-Looking for apps on this PC…	Recherche des apps sur ce PC…
-No AI apps found on this PC.	Aucune app d'IA trouvée sur ce PC.
-Nothing to do	Rien à faire
-Or copy a website's link or a program's path, then press Paste link.	Ou copiez le lien d'un site web ou le chemin d'un programme, puis appuyez sur Coller le lien.
 Player to follow	Lecteur préféré
-The AI tab is full: hide one to add another.	L’onglet IA est plein. Masquez un assistant pour en ajouter un autre.
-The clipboard has no link or program path.	Le presse-papiers ne contient ni lien ni chemin de programme.
 The one playing	Lecteur actif
-Website	Site web
 When several apps have music, the island shows this one	Si plusieurs applications diffusent de la musique, l’îlot affiche le lecteur choisi
-Which assistants the AI tab shows	Les assistants que montre l'onglet IA
 Pop up when Windows' banners are off	Afficher les alertes même sans bannière Windows
 Turn off an app's banners in Windows to see it only here	Désactivez les bannières de l’application dans Windows pour voir ses alertes uniquement dans l’îlot
 Support PixelPerch	Soutenir PixelPerch
 Start on the dock	Démarrer sur le dock
 Off: the Windows key still opens Start	Désactivé : la touche Windows ouvre toujours Démarrer
-Todo	Tâches
-{} done	{} terminées
 Clock while music plays	Horloge pendant la musique
 On the closed island, between the cover and the bars	Sur l'île fermée, entre la pochette et les barres
 Disconnected	Déconnecté
@@ -724,3 +676,6 @@ From the top	En haut
 Icons on a side dock	Icônes sur un dock latéral
 Start at the top and add below, or centred along the side	Commencer en haut et ajouter en dessous, ou centrer le long du côté
 Player doesn't report progress	Le lecteur ne transmet pas la progression
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Apps	Apps
+Kortex Settings	Kortex Settings

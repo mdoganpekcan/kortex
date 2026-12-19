@@ -68,8 +68,6 @@ const CLIP_SETTLE_MS: u32 = 150;
 const OSD_AWAY_MS: u64 = 2500;
 /// The idle island's clock moves on.
 const TIMER_IDLE: usize = 6;
-/// Now and then, with "Change every day" on: is there a new wallpaper?
-const TIMER_DAILY: usize = 7;
 /// The file preview follows the selection.
 const TIMER_PREVIEW: usize = 8;
 /// The island closes before a screenshot asked for in it.
@@ -100,7 +98,6 @@ const AREA_AGAIN_MS: u32 = 400;
 const BAR_CLEAR_DIP: f32 = 6.0;
 /// How far below such a bar the closed island catches the pointer (DIP).
 const BAR_CATCH_DIP: f32 = 30.0;
-const DAILY_MS: u32 = 30 * 60_000;
 /// The idle island while a timer runs.
 const COUNTDOWN_MS: u32 = 1000;
 /// The idle island's text (DIP), and the gap between time and day.
@@ -222,8 +219,6 @@ pub struct App {
     picker: Option<Picker>,
     /// The screenshot waiting for the island to close is of the whole screen.
     shot_whole: bool,
-    /// The wallpaper section a new picture comes from every day.
-    daily_from: Option<crate::wallpaper::sources::Section>,
     /// The calendar was opened for want of music, not picked.
     stood_in: bool,
     tray: Tray,
@@ -383,14 +378,11 @@ fn idle_fit_scaled(w: f32, tw: f32, dw: f32, mark: f32, gap: f32, pad: f32) -> (
 fn make_panel(id: PanelId, tx: &EventSender) -> Box<dyn Panel> {
     match id {
         PanelId::Music => Box::new(MusicPanel::new(tx.clone())),
-        PanelId::Ai => Box::new(crate::ai::panel::AiPanel::default()),
+        PanelId::Apps => Box::new(crate::apps::panel::AppsPanel::new()),
         PanelId::Calendar => Box::new(crate::calendar::panel::CalendarPanel::new(tx)),
-        PanelId::Todo => Box::new(crate::todo::panel::TodoPanel::new()),
-        PanelId::Notes => Box::new(crate::notes::panel::NotesPanel::new()),
         PanelId::Shelf => Box::new(crate::shelf::panel::ShelfPanel::new()),
         PanelId::ScreenTime => Box::new(crate::screentime::panel::TimePanel::new()),
         PanelId::Widgets => Box::new(crate::widgets::panel::WidgetsPanel::new()),
-        PanelId::Wallpapers => Box::new(crate::wallpaper::panel::WallPanel::new()),
         PanelId::Search => Box::new(crate::search::panel::SearchPanel::new()),
         PanelId::Tools => Box::new(tools::panel::ToolsPanel::new()),
         PanelId::TaskMgr => Box::new(crate::taskmgr::panel::TaskPanel::new()),
@@ -525,7 +517,6 @@ impl App {
             preview: None,
             picker: None,
             shot_whole: false,
-            daily_from: None,
             stood_in: false,
             tray,
             taskbar_created,
@@ -610,7 +601,6 @@ impl App {
             self.volume_keys = None;
         }
         self.update_volume_keys();
-        self.update_daily();
         update::sync(self.cfg.current.general.updates, &self.tx);
         self.update_hotkeys();
         if !self.cfg.current.preview.enabled {
@@ -748,23 +738,6 @@ impl App {
             self.expand();
         }
         self.size == SizeClass::Expanded && self.panels[self.active].id() == id
-    }
-
-    /// Looks for the picture of the day now and then while that is on.
-    fn update_daily(&mut self) {
-        let from = self.cfg.current.wallpapers.section();
-        if from == self.daily_from {
-            return;
-        }
-        self.daily_from = from;
-        unsafe {
-            if from.is_some() {
-                SetTimer(Some(self.hwnd()), TIMER_DAILY, DAILY_MS, None);
-                self.tx.send(AppEvent::DailyWallpaper);
-            } else {
-                let _ = KillTimer(Some(self.hwnd()), TIMER_DAILY);
-            }
-        }
     }
 
     /// The volume keys are ours exactly while the notch would show their
@@ -1574,9 +1547,8 @@ impl App {
             | AppEvent::ReminderDue
             | AppEvent::CalendarsChanged
             | AppEvent::EventSoon { .. }
-            | AppEvent::Wallpaper(_)
-            | AppEvent::DailyWallpaper
             | AppEvent::Search(_)
+            | AppEvent::AppsPicked(_)
             | AppEvent::TaskSample(_)
             | AppEvent::ClipboardChanged
             | AppEvent::Notifications(_)
@@ -2143,10 +2115,6 @@ impl App {
                 }
                 self.on_foreground();
                 taskbar::on_foreground();
-                Some(LRESULT(0))
-            }
-            WM_TIMER if wparam.0 == TIMER_DAILY => {
-                self.route_to_panels(&AppEvent::DailyWallpaper);
                 Some(LRESULT(0))
             }
             WM_TIMER if wparam.0 == TIMER_CLIP => {

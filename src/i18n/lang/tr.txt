@@ -12,7 +12,6 @@
 7 days	7 gün
 A note before events	Etkinliklerden önce hatırlatma
 A thin strip at the end of the dock	Dock'un sonunda ince bir şerit
-AI	Yapay zekâ
 About this PC	Hakkında
 Accent colour	Vurgu rengi
 Accessibility	Erişilebilirlik
@@ -27,7 +26,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	Windows Ay
 Alt+Space	Alt+Space
 Always	Her zaman
 Animation speed	Animasyon hızı
-Anime	Anime
 App	Uygulama
 Appearance	Görünüm
 Apps listed in the Task Manager tab	Görev Yöneticisi sekmesinde listelenen uygulamalar
@@ -59,11 +57,9 @@ Cancel	İptal
 Caps Lock	Caps Lock
 Cast	Yayınla
 Change	Değiştir
-Changing…	Değiştiriliyor…
 Check for updates	Güncellemeleri denetle
 Checking the link…	Bağlantı denetleniyor…
 Choose files	Dosya seçin
-City	Şehir
 Clear	Temizle
 Clear all	Tümünü temizle
 Clear all?	Tümü temizlensin mi?
@@ -104,21 +100,16 @@ Copy the ICS link, then press Paste link.	ICS bağlantısını kopyalayıp “Ba
 Copy the link, then press Paste link.	Bağlantıyı kopyalayıp “Bağlantıyı yapıştır” düğmesine basın.
 Copy “Secret address in iCal format”, then press Paste link.	“iCal biçimindeki gizli adres”i kopyalayıp “Bağlantıyı yapıştır” düğmesine basın.
 Couldn't be opened	Açılamadı
-Couldn't keep a copy of your own wallpaper, so nothing was changed	Kendi duvar kağıdınızın kopyası saklanamadı, bu yüzden hiçbir şey değiştirilmedi
-Couldn't save the picture	Resim kaydedilemedi
-Couldn't save the picture: {}	Resim kaydedilemedi: {}
 Counts an app's new notifications on its icon	Bir uygulamanın yeni bildirimlerini simgesinde sayar
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 DISK	DİSK
-Daily	Günlük
 Data & about	Veriler ve hakkında
 Data folder	Veri klasörü
 Data usage	Veri kullanımı
 Date and time	Tarih ve saat
 Default apps	Varsayılan uygulamalar
-Delete it?	Silinsin mi?
 Delete settings and history too	Ayarları ve geçmişi de sil
 Desktop PCs only	Yalnızca masaüstü bilgisayarlar
 Disconnect	Bağlantıyı kes
@@ -160,7 +151,6 @@ Force end	Zorla sonlandır
 Forest	Orman
 Found 1 event in {} ✓	{} içinde 1 etkinlik bulundu ✓
 Found {} events in {} ✓	{1} içinde {0} etkinlik bulundu ✓
-From the section you switch "Daily" on for in the Wallpapers tab	Duvar kağıtları sekmesinde “Günlük” seçeneğini açtığınız bölümden
 Full over maximised windows	Ekranı kaplayan pencerelerde tam
 Full width	Tam genişlik
 GPU	GPU
@@ -170,8 +160,6 @@ Gap from edge	Kenara uzaklık
 Gap from top	Üste uzaklık
 General	Genel
 Get LibreOffice	LibreOffice'i edinin
-Getting today's pictures…	Bugünün resimleri alınıyor…
-Ghibli	Ghibli
 GitHub couldn't be asked	GitHub'a ulaşılamadı
 Glass	Cam
 Google Calendar, Outlook or Todoist, by their secret link	Gizli bağlantılarıyla Google Takvim, Outlook veya Todoist
@@ -259,7 +247,6 @@ Microphone in use	Mikrofon kullanımda
 Microphone is muted	Mikrofon sessiz
 Microphone mute	Mikrofonu sessize al
 Microphone on the dock	Dock'ta mikrofon
-Minimal	Minimal
 Mirror Windows notifications in the island	Windows bildirimlerini adada göster
 Mobile hotspot	Mobil etkin nokta
 Mobile hotspot isn't available on this connection	Bu bağlantıda mobil etkin nokta kullanılamıyor
@@ -280,17 +267,14 @@ Muted	Sessiz
 Muted apps	Sessize alınan uygulamalar
 NET	AĞ
 Narrator	Ekran Okuyucusu
-Nature	Doğa
 Nearby sharing	Yakındaki paylaşım
 Needs Office or LibreOffice (free)	Office veya LibreOffice (ücretsiz) gerekir
 Needs a password: opening Windows' Wi-Fi list	Parola gerekiyor: Windows Wi-Fi listesi açılıyor
 Network and internet	Ağ ve internet
 Network on the dock	Dock'ta ağ
 Never	Hiçbir zaman
-New note	Yeni not
 New notifications drop down from the island	Yeni bildirimler adadan aşağı açılır
 New notifications from your apps show up here	Uygulamalarınızdan gelen yeni bildirimler burada görünür
-New wallpaper every day	Her gün yeni duvar kağıdı
 Next to the original, which is unchanged	Orijinal dosya değişmez. Yeni dosya yanına kaydedilir
 Next: {}	Sıradaki: {}
 Night light	Gece ışığı
@@ -299,7 +283,6 @@ No Wi-Fi adapter	Wi-Fi bağdaştırıcısı yok
 No app is playing sound	Ses çalan uygulama yok
 No lyrics for this track	Bu parça için şarkı sözü yok
 No matches	Eşleşme yok
-No more fit	Yer kalmadı
 No networks found	Ağ bulunamadı
 No output device	Çıkış cihazı yok
 No paired devices	Eşleştirilmiş cihaz yok
@@ -321,7 +304,6 @@ Not set up	Ayarlanmadı
 Not supported on this Windows build	Bu Windows derlemesinde desteklenmiyor
 Not there now	Artık orada değil
 Notch	Çentik
-Notes	Notlar
 Nothing came out of that file	Dönüştürme sonucunda dosya oluşturulamadı
 Nothing copied yet	Henüz bir şey kopyalanmadı
 Nothing counted here yet	Henüz ekran süresi kaydedilmedi
@@ -374,11 +356,9 @@ Paste on click	Tıklayınca yapıştır
 Pause notch	Çentiği duraklat
 Paused	Duraklatıldı
 Permission wasn't given	İzin verilmedi
-Photos	Fotoğraflar
 Pick an area or a window, from any app	Herhangi bir uygulamadan bir alan veya pencere seçin
 Pin to taskbar	Görev çubuğuna sabitle
 Pinned items are always kept	Sabitlenen öğeler her zaman saklanır
-PixelPerch Settings	PixelPerch Ayarları
 PixelPerch Setup	PixelPerch Kurulumu
 PixelPerch is removed	PixelPerch kaldırıldı
 PixelPerch is running	PixelPerch çalışıyor
@@ -419,8 +399,6 @@ Right	Sağ
 Rose	Gül
 Same as Windows	Windows ile aynı
 Saved as {}	{} olarak kaydedildi
-Saved just now	Az önce kaydedildi
-Saved {} ago	{} önce kaydedildi
 Say Yes when Windows asks	Windows sorduğunda Evet deyin
 Screen	Ekran
 Screen time	Ekran süresi
@@ -460,7 +438,6 @@ Solid when closed	Kapalıyken opak
 Some files are still in use: {}	Bazı dosyalar hâlâ kullanımda: {}
 Sound	Ses
 Sound output	Ses çıkışı
-Space	Uzay
 Space between an island dock and the screen edge	Ada biçimli dock ile ekran kenarı arasındaki boşluk
 Speakers	Hoparlörler
 Start	Başlat
@@ -507,7 +484,6 @@ The dock sits in the middle of this edge	Dock bu kenarın ortasında durur
 The last ones show here	Son ekran görüntüleri burada görünür
 The link didn't answer: check the internet connection, or copy it again.	Bağlantı yanıt vermedi: internet bağlantısını denetleyin veya yeniden kopyalayın.
 The notch already shows the time when nothing is playing	Hiçbir şey çalmıyorken çentik zaten saati gösterir
-The picture service didn't answer	Resim hizmeti yanıt vermedi
 The shelf is full	Raf dolu
 The update couldn't be put in place. Nothing has changed.	Güncelleme uygulanamadı. Hiçbir değişiklik yapılmadı.
 The update is being fetched again	Güncelleme yeniden indiriliyor
@@ -520,7 +496,6 @@ Then go to another folder or app and drag them out again	Sonra başka bir klasö
 There is no room for the pictures	Resimler için yer yok
 There is no room to work in	Geçici çalışma klasörü oluşturulamadı
 There is no update	Güncelleme yok
-There is no wallpaper of your own to go back to	Geri dönülecek kendi duvar kağıdınız yok
 These never pop up	Bu uygulamaların bildirimleri açılır pencerede gösterilmez
 Thin line	İnce çizgi
 Thin line thickness	İnce çizgi kalınlığı
@@ -539,14 +514,12 @@ To drag out again anywhere	İstediğiniz yere yeniden sürüklemek için
 To {}  ·  {}%	{} biçimine  ·  %{}
 Today	Bugün
 Today {} to {}	Bugün {} / {}
-Today's	Bugünün
 Tomorrow	Yarın
 Tools	Araçlar
 Top	Üst
 Touchpad	Dokunmatik yüzey
 Town or city	İlçe veya şehir
 Troubleshoot	Sorun giderme
-Try again	Yeniden dene
 Try another word, or another tab	Başka bir sözcük veya başka bir sekme deneyin
 Turn auto-hide off	Otomatik gizlemeyi kapat
 Turn auto-hide on	Otomatik gizlemeyi aç
@@ -579,7 +552,6 @@ Volume with the wheel	Tekerlekle ses düzeyi
 Volume, Wi-Fi and more in one click	Ses düzeyi, Wi-Fi ve fazlası tek tıkla
 Wait for this one first	Önce bunun bitmesini bekleyin
 Wallpaper	Duvar kağıdı
-Wallpapers	Duvar kağıtları
 Weather	Hava durumu
 What drops down from the island	Adadan aşağı açılanlar
 What the closed island shows	Kapalı adanın gösterdiği
@@ -614,7 +586,6 @@ Windows couldn't switch the display mode	Windows ekran modunu değiştiremedi
 Windows didn't allow it just now	Windows buna şu anda izin vermedi
 Windows didn't change the mobile hotspot	Windows mobil etkin noktayı değiştirmedi
 Windows didn't take the certificate	Windows sertifikayı kabul etmedi
-Windows didn't take the picture	Windows resmi kabul etmedi
 Windows didn't turn {} on	Windows şunu açmadı: {}
 Windows go under the dock	Pencereler dock'un altına uzanır
 Windows has no support for this file's format	Windows bu dosyanın biçimini desteklemiyor
@@ -632,14 +603,12 @@ With Auto-hide on	Otomatik gizleme açıkken
 With more than one screen	Birden fazla ekranla
 Without it, the strip lights up only under the pointer	Bu kapalıyken şerit yalnızca işaretçinin altında yanar
 Working on it…	Üzerinde çalışılıyor…
-Write something down…	Bir şeyler yazın…
 W{}	H{}
 Yesterday	Dün
 You're all caught up	Yeni bildirim yok
 Your calendars	Takvimleriniz
 Your info	Bilgileriniz
 Your {} minute timer	{} dakikalık zamanlayıcınız
-Yours	Sizinki
 admin	yönetici
 min	dk
 not on this PC yet	henüz bu bilgisayarda değil
@@ -681,26 +650,11 @@ Ready to paste; each one is saved in your Screenshots folder too	Yapıştırmaya
 Without it, right-click the island for Settings and Quit	Kapalıyken Ayarlar ve Çıkış için adaya sağ tıklayın
 Find an app	Uygulama bul
 No app matches	Eşleşen uygulama yok
-AI apps on this PC, a website, or any program	Bu bilgisayardaki yapay zekâ uygulamaları, bir web sitesi veya herhangi bir program
-Add a task, e.g. Pay rent friday	Görev ekleyin, ör. Kirayı öde 18:00
-Add your own	Kendininkini ekle
 Apps show up here once they play something.	Uygulamalar bir şey çaldığında burada görünür.
-Assistants	Asistanlar
 Automatic	Otomatik
-Click one to show or hide it in the AI tab	Asistanı Yapay zekâ sekmesinde göstermek veya gizlemek için üzerine tıklayın
-Click to add	Eklemek için tıklayın
-It is in the AI tab already.	Zaten yapay zekâ sekmesinde.
-Looking for apps on this PC…	Bu bilgisayardaki uygulamalar aranıyor…
-No AI apps found on this PC.	Bu bilgisayarda yapay zekâ uygulaması bulunamadı.
-Nothing to do	Yapılacak bir şey yok
-Or copy a website's link or a program's path, then press Paste link.	Bir site bağlantısı veya program yolu da kopyalayabilirsiniz. Ardından “Bağlantıyı yapıştır” düğmesine basın.
 Player to follow	İzlenecek oynatıcı
-The AI tab is full: hide one to add another.	Yapay zekâ sekmesi dolu. Yeni asistan eklemek için mevcut asistanlardan birini gizleyin.
-The clipboard has no link or program path.	Panoda bağlantı veya program yolu yok.
 The one playing	Çalan
-Website	Web sitesi
 When several apps have music, the island shows this one	Birden çok uygulamada müzik varken ada bunu gösterir
-Which assistants the AI tab shows	Yapay zekâ sekmesinin gösterdiği asistanlar
 Pop up when Windows' banners are off	Windows bildirim bantları kapalıyken de göster
 Turn off an app's banners in Windows to see it only here	Bildirimleri yalnızca burada görmek için uygulamanın bildirim bantlarını Windows’ta kapatın
 Search on the dock	Görev çubuğunda arama
@@ -708,8 +662,6 @@ Opens Windows' search	Windows aramasını açar
 Support PixelPerch	PixelPerch'ü destekle
 Start on the dock	Dock'ta Başlat
 Off: the Windows key still opens Start	Kapalı: Windows tuşu Başlat'ı yine açar
-Todo	Yapılacaklar
-{} done	{} tamamlandı
 Clock while music plays	Müzik çalarken saat
 On the closed island, between the cover and the bars	Kapalı adada, kapak ile çubukların arasında
 Disconnected	Bağlantı kesildi
@@ -724,3 +676,6 @@ From the top	Üstte
 Icons on a side dock	Dikey dock'ta simgeler
 Start at the top and add below, or centred along the side	Üstten başlar, yenileri altına eklenir; ya da kenarın ortasında durur
 Player doesn't report progress	Oynatıcı ilerleme bilgisi bildirmiyor
+Add apps (.exe/.lnk) or web links with + App / + Link	+ App / + Link ile uygulama (.exe/.lnk) veya web bağlantısı ekleyin
+Apps	Uygulamalar
+Kortex Settings	Kortex Ayarları

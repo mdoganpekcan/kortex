@@ -42,7 +42,7 @@ use crate::render::island::IslandVisual;
 use crate::render::shoulder::Edge;
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 
-pub const CLASS: PCWSTR = w!("PixelPerchBar");
+pub const CLASS: PCWSTR = w!("KortexBar");
 
 /// The dock's corner radius (DIP).
 const DOCK_RADIUS: f32 = 14.0;
@@ -340,7 +340,7 @@ fn create_window(r: RectI) -> Result<HWND> {
         let hwnd = CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_NOREDIRECTIONBITMAP,
             CLASS,
-            w!("PixelPerch taskbar"),
+            w!("Kortex taskbar"),
             WS_POPUP,
             r.left,
             r.top,

@@ -13,12 +13,9 @@ use crate::ui::painter::Painter;
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
 pub enum PanelId {
     Music,
-    Ai,
+    Apps,
     Calendar,
-    Todo,
-    Notes,
     Widgets,
-    Wallpapers,
     Search,
     Tools,
     Shelf,
@@ -33,12 +30,9 @@ impl PanelId {
     pub fn config_name(self) -> &'static str {
         match self {
             PanelId::Music => "music",
-            PanelId::Ai => "ai",
+            PanelId::Apps => "apps",
             PanelId::Calendar => "calendar",
-            PanelId::Todo => "todo",
-            PanelId::Notes => "notes",
             PanelId::Widgets => "widgets",
-            PanelId::Wallpapers => "wallpapers",
             PanelId::Search => "search",
             PanelId::Tools => "tools",
             PanelId::Shelf => "shelf",
@@ -53,12 +47,9 @@ impl PanelId {
     pub fn from_config_name(s: &str) -> Option<PanelId> {
         match s.to_ascii_lowercase().as_str() {
             "music" => Some(PanelId::Music),
-            "ai" => Some(PanelId::Ai),
+            "apps" => Some(PanelId::Apps),
             "calendar" => Some(PanelId::Calendar),
-            "todo" => Some(PanelId::Todo),
-            "notes" => Some(PanelId::Notes),
             "widgets" => Some(PanelId::Widgets),
-            "wallpapers" => Some(PanelId::Wallpapers),
             "search" => Some(PanelId::Search),
             "tools" => Some(PanelId::Tools),
             "shelf" => Some(PanelId::Shelf),
@@ -75,12 +66,9 @@ impl PanelId {
     pub fn title(self) -> &'static str {
         match self {
             PanelId::Music => k!("Music"),
-            PanelId::Ai => k!("AI"),
+            PanelId::Apps => k!("Apps"),
             PanelId::Calendar => k!("Calendar"),
-            PanelId::Todo => k!("Todo"),
-            PanelId::Notes => k!("Notes"),
             PanelId::Widgets => k!("Widgets"),
-            PanelId::Wallpapers => k!("Wallpapers"),
             PanelId::Search => k!("Search"),
             PanelId::Tools => k!("Tools"),
             PanelId::Shelf => k!("File shelf"),
@@ -96,12 +84,9 @@ impl PanelId {
     pub fn glyph(self) -> char {
         match self {
             PanelId::Music => '\u{E8D6}',
-            PanelId::Ai => '\u{E99A}',
+            PanelId::Apps => '\u{E71D}',
             PanelId::Calendar => '\u{E787}',
-            PanelId::Todo => '\u{E73A}',
-            PanelId::Notes => '\u{E70B}',
             PanelId::Widgets => '\u{ECA5}',
-            PanelId::Wallpapers => '\u{E91B}',
             PanelId::Search => '\u{E721}',
             PanelId::Tools => '\u{E90F}',
             PanelId::Shelf => '\u{E7B8}',
@@ -253,8 +238,8 @@ mod tests {
 
     #[test]
     fn reordering_leaves_tabs_not_shown_in_place() {
-        let names = ["music", "controls", "notes"].map(String::from);
-        assert_eq!(reordered(&names, &[PanelId::Notes, PanelId::Music]), ["notes", "controls", "music"]);
+        let names = ["music", "controls", "apps"].map(String::from);
+        assert_eq!(reordered(&names, &[PanelId::Apps, PanelId::Music]), ["apps", "controls", "music"]);
     }
 
     #[test]

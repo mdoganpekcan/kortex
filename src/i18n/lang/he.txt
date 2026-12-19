@@ -13,16 +13,12 @@
 7 days	7 ימים
 A note before events	תזכורת לפני אירועים
 A thin strip at the end of the dock	פס דק בקצה תחנת העגינה
-AI	בינה מלאכותית
-AI apps on this PC, a website, or any program	יישומי בינה מלאכותית במחשב זה, אתר אינטרנט או כל תוכנה
 About this PC	אודות
 Accent colour	צבע הדגשה
 Accessibility	נגישות
 Activation	הפעלה
 Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
-Add a task, e.g. Pay rent friday	הוסף משימה, לדוגמה Pay rent friday
 Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
-Add your own	הוסף משלך
 Airplane mode	מצב טיסה
 All	הכול
 All apps	כל היישומים
@@ -31,7 +27,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	אפשר �
 Alt+Space	Alt+רווח
 Always	תמיד
 Animation speed	מהירות הנפשה
-Anime	אנימה
 App	יישום
 Appearance	מראה
 Apps listed in the Task Manager tab	היישומים שמוצגים בכרטיסיית מנהל המשימות
@@ -40,7 +35,6 @@ Apps on each screen	יישומים בכל מסך
 Apps show up here once they play something.	יישומים יופיעו כאן כשהם ינגנו משהו.
 Apps, Windows settings and your files, by name	יישומים, הגדרות Windows והקבצים שלך, לפי שם
 Area	אזור
-Assistants	עוזרים
 Auto	אוטומטי
 Auto-hide	הסתרה אוטומטית
 Automatic	אוטומטי
@@ -67,19 +61,15 @@ Cancel	ביטול
 Caps Lock	Caps Lock
 Cast	העברה
 Change	שנה
-Changing…	משנה…
 Check for updates	בדוק אם יש עדכונים
 Checking the link…	בודק את הקישור…
 Choose files	בחר קבצים
-City	עיר
 Clear	נקה
 Clear all	נקה הכול
 Clear all?	לנקות הכול?
 Clear sky	שמיים בהירים
 Clear unpinned?	לנקות את מה שלא הוצמד?
 Clear?	לנקות?
-Click one to show or hide it in the AI tab	לחץ על אחד כדי להציג או להסתיר אותו בכרטיסיית הבינה המלאכותית
-Click to add	לחץ כדי להוסיף
 Clicking an item also pastes it where you were typing	לחיצה על פריט גם מדביקה אותו במקום שבו הקלדת
 Clipboard	לוח העתקה
 Clipboard history	היסטוריית לוח ההעתקה
@@ -115,21 +105,16 @@ Copy the ICS link, then press Paste link.	העתק את קישור ה-ICS ולא
 Copy the link, then press Paste link.	העתק את הקישור ולאחר מכן לחץ על "הדבק קישור".
 Copy “Secret address in iCal format”, then press Paste link.	העתק את "כתובת סודית בפורמט iCal" ולאחר מכן לחץ על "הדבק קישור".
 Couldn't be opened	לא ניתן היה לפתוח
-Couldn't keep a copy of your own wallpaper, so nothing was changed	לא ניתן היה לשמור עותק של תמונת הרקע שלך, ולכן לא שונה דבר
-Couldn't save the picture	לא ניתן היה לשמור את התמונה
-Couldn't save the picture: {}	לא ניתן היה לשמור את התמונה: {}
 Counts an app's new notifications on its icon	סופר את ההודעות החדשות של יישום על הסמל שלו
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+רווח
 DISK	דיסק
-Daily	יומי
 Data & about	נתונים ואודות
 Data folder	תיקיית הנתונים
 Data usage	שימוש בנתונים
 Date and time	תאריך ושעה
 Default apps	יישומי ברירת מחדל
-Delete it?	למחוק?
 Delete settings and history too	מחק גם הגדרות והיסטוריה
 Desktop PCs only	למחשבים שולחניים בלבד
 Disconnect	התנתק
@@ -175,7 +160,6 @@ Forest	יער
 Found 1 event in {} ✓	נמצא אירוע אחד ב-{} ✓
 Found {} events in {} ✓	נמצאו {} אירועים ב-{} ✓
 Frequent	תכופים
-From the section you switch "Daily" on for in the Wallpapers tab	מהקטגוריה שבה הפעלת "יומי" בכרטיסיית תמונות הרקע
 Full over maximised windows	מלא מעל חלונות מוגדלים
 Full width	רוחב מלא
 GPU	GPU
@@ -185,8 +169,6 @@ Gap from edge	מרווח מהקצה
 Gap from top	מרווח מלמעלה
 General	כללי
 Get LibreOffice	הורד את LibreOffice
-Getting today's pictures…	מוריד את התמונות של היום…
-Ghibli	ג'יבלי
 GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
 Glass	זכוכית
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
@@ -228,7 +210,6 @@ Island in the music's colour	האי בצבע המוזיקה
 It couldn't be put in that folder: {}	לא ניתן היה להתקין בתיקייה זו: {}
 It couldn't be saved	לא ניתן היה לשמור
 It couldn't be started: {}	לא ניתן היה להפעיל: {}
-It is in the AI tab already.	הוא כבר נמצא בכרטיסיית הבינה המלאכותית.
 It is in {}	הוא נמצא ב-{}
 It starts with Windows, for this account only.	הוא מופעל עם Windows, בחשבון זה בלבד.
 It stays on your PC. Off in Settings, Tabs.	הוא נשאר במחשב שלך. ניתן לכבות בהגדרות, כרטיסיות.
@@ -260,7 +241,6 @@ Loading controls…	טוען פקדים…
 Location	מיקום
 Lock screen	מסך נעילה
 Look for updates	חפש עדכונים
-Looking for apps on this PC…	מחפש יישומים במחשב זה…
 Looking outside…	בודק מה קורה בחוץ…
 Looking…	מחפש…
 Looking… Windows may ask for your location first	מחפש… ייתכן ש-Windows יבקש קודם את המיקום שלך
@@ -278,7 +258,6 @@ Microphone in use	המיקרופון בשימוש
 Microphone is muted	המיקרופון מושתק
 Microphone mute	השתקת מיקרופון
 Microphone on the dock	מיקרופון בתחנת העגינה
-Minimal	מינימליסטי
 Mirror Windows notifications in the island	שיקוף הודעות Windows באי
 Mobile hotspot	נקודה חמה לנייד
 Mobile hotspot isn't available on this connection	נקודה חמה לנייד אינה זמינה בחיבור זה
@@ -299,7 +278,6 @@ Muted	מושתק
 Muted apps	יישומים מושתקים
 NET	רשת
 Narrator	קריין
-Nature	טבע
 Nearby sharing	שיתוף בקרבת מקום
 Needs Office or LibreOffice (free)	נדרש Office או LibreOffice (חינמי)
 Needs a password: opening Windows' Wi-Fi list	נדרשת סיסמה: פותח את רשימת ה-Wi-Fi של Windows
@@ -307,21 +285,17 @@ Network and internet	רשת ואינטרנט
 Network on the dock	רשת בתחנת העגינה
 Network speed always shown	מהירות הרשת מוצגת תמיד
 Never	אף פעם
-New note	פתק חדש
 New notifications drop down from the island	הודעות חדשות יורדות מהאי
 New notifications from your apps show up here	הודעות חדשות מהיישומים שלך יופיעו כאן
-New wallpaper every day	תמונת רקע חדשה בכל יום
 Next to the original, which is unchanged	ליד המקור, שנשאר ללא שינוי
 Next: {}	הבא: {}
 Night light	אור לילה
 Night light can't be changed on this Windows build	לא ניתן לשנות את אור הלילה בגרסת Windows זו
-No AI apps found on this PC.	לא נמצאו יישומי בינה מלאכותית במחשב זה.
 No Wi-Fi adapter	אין מתאם Wi-Fi
 No app is playing sound	אף יישום לא משמיע קול
 No app matches	אין יישום מתאים
 No lyrics for this track	אין מילים לשיר הזה
 No matches	אין תוצאות
-No more fit	אין מקום ליותר
 No networks found	לא נמצאו רשתות
 No output device	אין התקן פלט
 No paired devices	אין התקנים מותאמים
@@ -344,13 +318,11 @@ Not set up	לא הוגדר
 Not supported on this Windows build	לא נתמך בגרסת Windows זו
 Not there now	לא נמצא כרגע
 Notch	מגרעת
-Notes	פתקים
 Nothing came out of that file	לא התקבל דבר מהקובץ
 Nothing copied yet	עדיין לא הועתק דבר
 Nothing counted here yet	עדיין לא נספר כאן דבר
 Nothing on this day	אין דבר ביום זה
 Nothing playing	שום דבר לא מתנגן
-Nothing to do	אין מה לעשות
 Notification access is off	הגישה להודעות כבויה
 Notifications	הודעות
 Notifications aren't set up: {}. You can do it later in the Notifications tab.	ההודעות לא הוגדרו: {}. אפשר לעשות זאת מאוחר יותר בכרטיסיית ההודעות.
@@ -392,7 +364,6 @@ Open width	רוחב במצב פתוח
 Open {}	פתח את {}
 Opens Windows' search	פותח את החיפוש של Windows
 Opens the Search tab from any app	פותח את כרטיסיית החיפוש מכל יישום
-Or copy a website's link or a program's path, then press Paste link.	או העתק קישור לאתר או נתיב של תוכנה, ולאחר מכן לחץ על "הדבק קישור".
 Over maximised windows	מעל חלונות מוגדלים
 PC screen only	מסך המחשב בלבד
 Paired	מותאם
@@ -402,12 +373,10 @@ Paste on click	הדבקה בלחיצה
 Pause notch	השהה את האי
 Paused	מושהה
 Permission wasn't given	ההרשאה לא ניתנה
-Photos	תמונות
 Pick an area or a window, from any app	בחר אזור או חלון, מכל יישום
 Pin to taskbar	הצמד לשורת המשימות
 Pinned	מוצמד
 Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
-PixelPerch Settings	הגדרות PixelPerch
 PixelPerch Setup	התקנת PixelPerch
 PixelPerch is removed	PixelPerch הוסר
 PixelPerch is running	PixelPerch פועל
@@ -451,8 +420,6 @@ Right	ימין
 Rose	ורד
 Same as Windows	כמו ב-Windows
 Saved as {}	נשמר בשם {}
-Saved just now	נשמר כרגע
-Saved {} ago	נשמר לפני {}
 Say Yes when Windows asks	לחץ "כן" כש-Windows ישאל
 Screen	מסך
 Screen time	זמן מסך
@@ -496,7 +463,6 @@ Song title on the closed island	שם השיר באי הסגור
 Sound	קול
 Sound on the dock	קול בתחנת העגינה
 Sound output	פלט קול
-Space	חלל
 Space between an island dock and the screen edge	המרווח בין תחנת עגינה צפה לקצה המסך
 Speakers	רמקולים
 Start	התחל
@@ -536,16 +502,13 @@ That kind of file can't be converted	לא ניתן להמיר קובץ מסוג 
 That link gives a web page, not a calendar: copy the secret (iCal) address.	הקישור מוביל לדף אינטרנט ולא ללוח שנה: העתק את הכתובת הסודית (iCal).
 That picture couldn't be written	לא ניתן היה לשמור את התמונה
 That time is over	הזמן הזה כבר עבר
-The AI tab is full: hide one to add another.	כרטיסיית הבינה המלאכותית מלאה: הסתר אחד כדי להוסיף אחר.
 The Windows logo in your accent colour, or in Windows' blue	הסמל של Windows בצבע ההדגשה שלך, או בכחול של Windows
-The clipboard has no link or program path.	אין בלוח ההעתקה קישור או נתיב של תוכנה.
 The closed island stays a thin line; hover it to see the music	האי הסגור נשאר קו דק; רחף מעליו כדי לראות את המוזיקה
 The dock sits in the middle of this edge	תחנת העגינה ממוקמת באמצע הקצה הזה
 The last ones show here	האחרונים מוצגים כאן
 The link didn't answer: check the internet connection, or copy it again.	הקישור לא הגיב: בדוק את החיבור לאינטרנט, או העתק אותו שוב.
 The notch already shows the time when nothing is playing	האי כבר מציג את השעה כששום דבר לא מתנגן
 The one playing	זה שמתנגן
-The picture service didn't answer	שירות התמונות לא הגיב
 The shelf is full	המדף מלא
 The update couldn't be put in place. Nothing has changed.	לא ניתן היה להתקין את העדכון. לא שונה דבר.
 The update is being fetched again	העדכון מורד שוב
@@ -560,7 +523,6 @@ Then go to another folder or app and drag them out again	לאחר מכן עבו�
 There is no room for the pictures	אין מקום לתמונות
 There is no room to work in	אין מספיק מקום פנוי לעבודה
 There is no update	אין עדכון
-There is no wallpaper of your own to go back to	אין תמונת רקע משלך לחזור אליה
 These never pop up	אלה לעולם לא קופצים
 Thin line	קו דק
 Thin line thickness	עובי הקו הדק
@@ -579,8 +541,6 @@ To drag out again anywhere	כדי לגרור החוצה שוב לכל מקום
 To {}  ·  {}%	ל-{}  ·  {}%
 Today	היום
 Today {} to {}	היום {} עד {}
-Today's	של היום
-Todo	מטלות
 Tomorrow	מחר
 Tools	כלים
 Top	למעלה
@@ -588,7 +548,6 @@ Touchpad	משטח מגע
 Town or city	יישוב או עיר
 Tray icons	סמלים במגש המערכת
 Troubleshoot	פתרון בעיות
-Try again	נסה שוב
 Try another word, or another tab	נסה מילה אחרת, או כרטיסייה אחרת
 Turn auto-hide off	בטל הסתרה אוטומטית
 Turn auto-hide on	הפעל הסתרה אוטומטית
@@ -622,9 +581,7 @@ Volume with the wheel	עוצמת קול עם הגלגלת
 Volume, Wi-Fi and more in one click	עוצמת קול, Wi-Fi ועוד בלחיצה אחת
 Wait for this one first	המתן קודם לזה
 Wallpaper	תמונת רקע
-Wallpapers	תמונות רקע
 Weather	מזג אוויר
-Website	אתר אינטרנט
 What drops down from the island	מה יורד מהאי
 What the closed island shows	מה האי הסגור מציג
 What you copy, kept for later	מה שאתה מעתיק, שמור לאחר כך
@@ -634,7 +591,6 @@ When nothing is playing	כששום דבר לא מתנגן
 When several apps have music, the island shows this one	כשכמה יישומים מנגנים מוזיקה, האי מציג את זה
 Where PixelPerch goes	לאן PixelPerch יותקן
 Where things are kept, and the version	איפה הדברים נשמרים, והגרסה
-Which assistants the AI tab shows	אילו עוזרים מוצגים בכרטיסיית הבינה המלאכותית
 Which monitor shows the island	באיזה צג האי מוצג
 Which tabs the open island has, and their keys	אילו כרטיסיות יש באי הפתוח, ומקשי הקיצור שלהן
 While something plays	בזמן שמשהו מתנגן
@@ -658,7 +614,6 @@ Windows couldn't switch the display mode	Windows לא הצליח להחליף א
 Windows didn't allow it just now	Windows לא אפשר זאת כרגע
 Windows didn't change the mobile hotspot	Windows לא שינה את הנקודה החמה לנייד
 Windows didn't take the certificate	Windows לא קיבל את האישור
-Windows didn't take the picture	Windows לא קיבל את התמונה
 Windows didn't turn {} on	Windows לא הפעיל את {}
 Windows go under the dock	חלונות נכנסים מתחת לתחנת העגינה
 Windows has no support for this file's format	Windows לא תומך בפורמט של הקובץ
@@ -677,14 +632,12 @@ With more than one screen	עם יותר ממסך אחד
 Without it, right-click the island for Settings and Quit	בלעדיו, לחץ לחיצה ימנית על האי עבור הגדרות ויציאה
 Without it, the strip lights up only under the pointer	בלעדיו, הפס מואר רק מתחת למצביע
 Working on it…	עובד על זה…
-Write something down…	רשום משהו…
 W{}	שבוע {}
 Yesterday	אתמול
 You're all caught up	אין הודעות חדשות
 Your calendars	לוחות השנה שלך
 Your info	המידע שלך
 Your {} minute timer	הטיימר שלך ל-{} דקות
-Yours	שלך
 admin	מנהל
 min	דק'
 not on this PC yet	עדיין לא במחשב זה
@@ -697,7 +650,6 @@ under 1 min	פחות מדקה
 {} bytes	{} בתים
 {} days ago	לפני {} ימים
 {} documents	{} מסמכים
-{} done	{} הושלמו
 {} events	{} אירועים
 {} files saved	{} קבצים נשמרו
 {} free	{} פנויים
@@ -725,3 +677,6 @@ From the top	מלמעלה
 Icons on a side dock	סמלים בדוק צדדי
 Start at the top and add below, or centred along the side	להתחיל מלמעלה ולהוסיף מתחת, או למרכז לאורך הצד
 Player doesn't report progress	הנגן אינו מדווח על התקדמות
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Apps	Apps
+Kortex Settings	Kortex Settings

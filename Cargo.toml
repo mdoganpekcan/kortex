@@ -1,10 +1,9 @@
 [package]
-name = "pixelperch"
-version = "1.3.0"
-authors = ["Rover1218"]
-description = "A light Dynamic-Island-style notch and dock for Windows 11"
+name = "kortex"
+version = "0.1.0"
+authors = ["Dogan", "Rover1218"]
+description = "Kortex: A light Rust command center, dynamic island, dock, and media toolkit for Windows 11"
 license = "MIT"
-repository = "https://github.com/Rover1218/PixelPerch"
 edition = "2024"
 
 [dependencies]

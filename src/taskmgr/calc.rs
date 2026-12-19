@@ -123,7 +123,7 @@ pub fn top_n(mut rows: Vec<AppRow>, sort: SortBy, n: usize) -> Vec<AppRow> {
     rows
 }
 
-const PROTECTED: [&str; 13] = [
+const PROTECTED: [&str; 14] = [
     "system",
     "registry",
     "smss.exe",
@@ -137,6 +137,7 @@ const PROTECTED: [&str; 13] = [
     "dwm.exe",
     "fontdrvhost.exe",
     "pixelperch.exe",
+    "kortex.exe",
 ];
 
 pub fn is_protected(image: &str) -> bool {

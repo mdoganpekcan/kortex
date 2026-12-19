@@ -12,7 +12,6 @@
 7 days	7 дней
 A note before events	Напоминание перед событиями
 A thin strip at the end of the dock	Тонкая полоса в конце дока
-AI	ИИ
 About this PC	О системе
 Accent colour	Цвет акцента
 Accessibility	Специальные возможности
@@ -26,7 +25,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	Разре
 Alt+Space	Alt+Пробел
 Always	Всегда
 Animation speed	Скорость анимации
-Anime	Аниме
 App	Приложение
 Appearance	Внешний вид
 Apps listed in the Task Manager tab	Приложения на вкладке «Диспетчер задач»
@@ -58,11 +56,9 @@ Cancel	Отмена
 Caps Lock	Caps Lock
 Cast	Трансляция
 Change	Изменить
-Changing…	Изменение…
 Check for updates	Проверить обновления
 Checking the link…	Проверка ссылки…
 Choose files	Выбрать файлы
-City	Город
 Clear	Очистить
 Clear all	Очистить все
 Clear all?	Очистить все?
@@ -102,21 +98,16 @@ Copy the ICS link, then press Paste link.	Скопируйте ссылку ICS 
 Copy the link, then press Paste link.	Скопируйте ссылку и нажмите «Вставить ссылку».
 Copy “Secret address in iCal format”, then press Paste link.	Скопируйте «Закрытый адрес в формате iCal» и нажмите «Вставить ссылку».
 Couldn't be opened	Не удалось открыть
-Couldn't keep a copy of your own wallpaper, so nothing was changed	Не удалось сохранить копию ваших обоев, поэтому ничего не изменено
-Couldn't save the picture	Не удалось сохранить изображение
-Couldn't save the picture: {}	Не удалось сохранить изображение: {}
 Counts an app's new notifications on its icon	Показывает число новых уведомлений на значке приложения
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Пробел
 DISK	ДИСК
-Daily	Ежедневно
 Data & about	Данные и сведения
 Data folder	Папка данных
 Data usage	Использование данных
 Date and time	Дата и время
 Default apps	Приложения по умолчанию
-Delete it?	Удалить?
 Delete settings and history too	Также удалить параметры и журнал
 Disconnect	Отключиться
 Display	Дисплей
@@ -154,7 +145,6 @@ Force end	Завершить принудительно
 Forest	Лес
 Found 1 event in {} ✓	Найдено 1 событие в «{}» ✓
 Found {} events in {} ✓	Событий в «{1}»: {0} ✓
-From the section you switch "Daily" on for in the Wallpapers tab	Из раздела, для которого включено «Ежедневно» на вкладке «Обои»
 GPU	ГП
 Game Mode	Игровой режим
 Games and videos get the whole screen	Игры и видео занимают весь экран
@@ -162,8 +152,6 @@ Gap from edge	Отступ от края
 Gap from top	Отступ сверху
 General	Общие
 Get LibreOffice	Скачать LibreOffice
-Getting today's pictures…	Загрузка изображений дня…
-Ghibli	Ghibli
 GitHub couldn't be asked	Не удалось связаться с GitHub
 Glass	Стекло
 Google Calendar, Outlook or Todoist, by their secret link	Google Календарь, Outlook или Todoist по секретной ссылке
@@ -246,7 +234,6 @@ Microphone in use	Микрофон используется
 Microphone is muted	Микрофон выключен
 Microphone mute	Отключение микрофона
 Microphone on the dock	Микрофон в доке
-Minimal	Минимализм
 Mirror Windows notifications in the island	Дублировать уведомления Windows на острове
 Mobile hotspot	Мобильный хот-спот
 Mobile hotspot isn't available on this connection	Мобильный хот-спот недоступен для этого подключения
@@ -266,15 +253,12 @@ Muted	Без звука
 Muted apps	Заглушенные приложения
 NET	СЕТЬ
 Narrator	Экранный диктор
-Nature	Природа
 Nearby sharing	Обмен с устройствами поблизости
 Needs Office or LibreOffice (free)	Нужен Office или LibreOffice (бесплатно)
 Needs a password: opening Windows' Wi-Fi list	Нужен пароль: открываем список Wi-Fi Windows
 Network and internet	Сеть и Интернет
-New note	Новая заметка
 New notifications drop down from the island	Новые уведомления выпадают из острова
 New notifications from your apps show up here	Здесь появляются новые уведомления от приложений
-New wallpaper every day	Новые обои каждый день
 Next to the original, which is unchanged	Рядом с оригиналом, который не изменяется
 Next: {}	Далее: {}
 Night light	Ночной свет
@@ -282,7 +266,6 @@ Night light can't be changed on this Windows build	В этой сборке Wind
 No Wi-Fi adapter	Нет адаптера Wi-Fi
 No lyrics for this track	Нет текста для этой песни
 No matches	Нет совпадений
-No more fit	Больше не помещается
 No networks found	Сети не найдены
 No output device	Нет устройства вывода
 No paired devices	Нет сопряженных устройств
@@ -303,7 +286,6 @@ Not set up	Не настроено
 Not supported on this Windows build	Не поддерживается в этой сборке Windows
 Not there now	Больше нет на месте
 Notch	Вырез
-Notes	Заметки
 Nothing came out of that file	При преобразовании не создано ни одного файла
 Nothing copied yet	Пока ничего не скопировано
 Nothing counted here yet	Экранное время ещё не записано
@@ -356,11 +338,9 @@ Paste on click	Вставлять по щелчку
 Pause notch	Приостановить вырез
 Paused	Пауза
 Permission wasn't given	Разрешение не получено
-Photos	Фотографии
 Pick an area or a window, from any app	Выберите область или окно в любом приложении
 Pin to taskbar	Закрепить на панели задач
 Pinned items are always kept	Закрепленные элементы сохраняются всегда
-PixelPerch Settings	Параметры PixelPerch
 PixelPerch Setup	Установка PixelPerch
 PixelPerch is removed	PixelPerch удален
 PixelPerch is running	PixelPerch запущен
@@ -399,8 +379,6 @@ Right	Справа
 Rose	Роза
 Same as Windows	Как в Windows
 Saved as {}	Сохранено как {}
-Saved just now	Сохранено только что
-Saved {} ago	Сохранено {} назад
 Say Yes when Windows asks	Нажмите «Да», когда Windows спросит
 Screen	Экран
 Screen time	Экранное время
@@ -439,7 +417,6 @@ Solid when closed	Непрозрачный в закрытом виде
 Some files are still in use: {}	Некоторые файлы еще используются: {}
 Sound	Звук
 Sound output	Вывод звука
-Space	Космос
 Space between an island dock and the screen edge	Расстояние между доком-островом и краем экрана
 Speakers	Динамики
 Start	Пуск
@@ -480,7 +457,6 @@ The dock sits in the middle of this edge	Док располагается по�
 The last ones show here	Здесь появятся последние снимки экрана
 The link didn't answer: check the internet connection, or copy it again.	Ссылка не отвечает: проверьте подключение к Интернету или скопируйте ее снова.
 The notch already shows the time when nothing is playing	Вырез и так показывает время, когда ничего не играет
-The picture service didn't answer	Сервис изображений не ответил
 The shelf is full	Полка заполнена
 The update couldn't be put in place. Nothing has changed.	Не удалось установить обновление. Ничего не изменилось.
 The update is being fetched again	Обновление загружается повторно
@@ -494,7 +470,6 @@ Then go to another folder or app and drag them out again	Затем перейд
 There is no room for the pictures	Недостаточно места для изображений
 There is no room to work in	Не удалось создать временную папку
 There is no update	Обновлений нет
-There is no wallpaper of your own to go back to	Нет ваших собственных обоев, чтобы вернуться к ним
 These never pop up	Уведомления этих приложений не всплывают на острове
 Thin line	Тонкая линия
 Thin line thickness	Толщина тонкой линии
@@ -512,14 +487,12 @@ To drag out again anywhere	Чтобы потом перетащить куда �
 To {}  ·  {}%	В {}  ·  {}%
 Today	Сегодня
 Today {} to {}	Сегодня от {} до {}
-Today's	Обои дня
 Tomorrow	Завтра
 Tools	Инструменты
 Top	Сверху
 Touchpad	Сенсорная панель
 Town or city	Город или населенный пункт
 Troubleshoot	Устранение неполадок
-Try again	Повторить
 Try another word, or another tab	Попробуйте другое слово или другую вкладку
 Turn auto-hide off	Выключить автоскрытие
 Turn auto-hide on	Включить автоскрытие
@@ -549,7 +522,6 @@ Volume	Громкость
 Volume mixer	Микшер громкости
 Wait for this one first	Сначала дождитесь завершения этого
 Wallpaper	Обои
-Wallpapers	Обои
 Weather	Погода
 What drops down from the island	Что выпадает из острова
 What the closed island shows	Что показывает закрытый остров
@@ -578,7 +550,6 @@ Windows couldn't switch the display mode	Windows не удалось перек�
 Windows didn't allow it just now	Windows сейчас не разрешила это
 Windows didn't change the mobile hotspot	Windows не изменила мобильный хот-спот
 Windows didn't take the certificate	Windows не приняла сертификат
-Windows didn't take the picture	Windows не приняла изображение
 Windows didn't turn {} on	Не удалось включить: {}
 Windows has no support for this file's format	Windows не поддерживает формат этого файла
 Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows не нашла ваши устройства Bluetooth. Если ее собственная страница Bluetooth тоже продолжает поиск, Windows может найти проблему.
@@ -592,14 +563,12 @@ Windows' search isn't running, so files are left out	Поиск Windows не з�
 With Auto-hide on	При включенном автоскрытии
 With more than one screen	При нескольких экранах
 Working on it…	Выполняется…
-Write something down…	Запишите что-нибудь…
 W{}	Нед. {}
 Yesterday	Вчера
 You're all caught up	Новых уведомлений нет
 Your calendars	Ваши календари
 Your info	Ваши данные
 Your {} minute timer	Таймер на {} мин
-Yours	Ваши
 admin	админ
 min	мин
 not on this PC yet	пока нет на этом компьютере
@@ -683,33 +652,16 @@ Their copies stay out of the history	Содержимое, скопирован�
 None. Use the button on a clipboard item to skip its app.	Нет. Чтобы исключить приложение, нажмите кнопку у скопированного из него элемента буфера обмена.
 Ready to paste; each one is saved in your Screenshots folder too	Готовы для вставки; каждый также сохраняется в папке «Снимки экрана»
 Without it, right-click the island for Settings and Quit	Без него щёлкните остров правой кнопкой для настроек и выхода
-AI apps on this PC, a website, or any program	ИИ-приложения на этом ПК, сайт или любая программа
-Add a task, e.g. Pay rent friday	Добавьте задачу, например: Оплатить аренду 18:00
-Add your own	Добавить свои
 Apps show up here once they play something.	Приложения появятся здесь, когда что-то воспроизведут.
-Assistants	Ассистенты
 Automatic	Автоматически
-Click one to show or hide it in the AI tab	Нажмите на ассистента, чтобы показать или скрыть его на вкладке ИИ
-Click to add	Нажмите, чтобы добавить
-It is in the AI tab already.	Этот ассистент уже на вкладке ИИ.
-Looking for apps on this PC…	Поиск приложений на этом ПК…
-No AI apps found on this PC.	ИИ-приложения на этом ПК не найдены.
-Nothing to do	Задач нет
-Or copy a website's link or a program's path, then press Paste link.	Или скопируйте ссылку на сайт или путь к программе и нажмите «Вставить ссылку».
 Player to follow	Предпочитаемый плеер
-The AI tab is full: hide one to add another.	Вкладка ИИ заполнена. Чтобы добавить ассистента, скройте другого.
-The clipboard has no link or program path.	В буфере обмена нет ссылки или пути к программе.
 The one playing	Активный плеер
-Website	Сайт
 When several apps have music, the island shows this one	Если музыку воспроизводят несколько приложений, на острове виден выбранный плеер
-Which assistants the AI tab shows	Какие ассистенты показывает вкладка ИИ
 Pop up when Windows' banners are off	Показывать уведомления и без баннеров Windows
 Turn off an app's banners in Windows to see it only here	Отключите баннеры приложения в Windows, чтобы видеть уведомления только на острове
 Support PixelPerch	Поддержать PixelPerch
 Start on the dock	«Пуск» на доке
 Off: the Windows key still opens Start	Выкл.: клавиша Windows по-прежнему открывает «Пуск»
-Todo	Задачи
-{} done	Выполнено: {}
 Clock while music plays	Часы во время музыки
 On the closed island, between the cover and the bars	На закрытом острове, между обложкой и полосками
 Disconnected	Отключено
@@ -724,3 +676,6 @@ From the top	Сверху
 Icons on a side dock	Значки на боковой панели
 Start at the top and add below, or centred along the side	Начинать сверху и добавлять ниже, или выравнивать по центру вдоль края
 Player doesn't report progress	Плеер не передаёт прогресс воспроизведения
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Apps	Apps
+Kortex Settings	Kortex Settings

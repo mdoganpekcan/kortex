@@ -7,7 +7,7 @@ pub mod offer;
 
 use std::cell::RefCell;
 use std::path::PathBuf;
-use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
+use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::time::Duration;
 
 use crate::i18n::tr;
@@ -15,8 +15,7 @@ use crate::config::data_dir;
 use crate::setup::install;
 use crate::events::{AppEvent, EventSender};
 use crate::log;
-use crate::net::{self, Net};
-use crate::store::STORE;
+use crate::net::Net;
 use crate::window::tray::TrayCommand;
 use offer::{Found, Offer};
 
@@ -56,38 +55,17 @@ fn folder() -> PathBuf {
     data_dir().join("update")
 }
 
-/// UI thread: starts looking, or only when asked to (`by_itself` off).
-pub fn sync(by_itself: bool, tx: &EventSender) {
-    if STORE {
-        return;
-    }
-    TO_APP.set(Some(tx.clone()));
-    THREAD.with_borrow_mut(|t| {
-        if t.as_ref().is_some_and(|(b, _)| *b == by_itself) {
-            return;
-        }
-        let (ask, asked) = channel();
-        let tx = tx.clone();
-        net::spawn("update", move || run(&tx, &asked, by_itself));
-        // The one before ends as its sender goes.
-        *t = Some((by_itself, ask));
-    });
-}
+/// UI thread: upstream PixelPerch update polling is disabled in Kortex.
+pub fn sync(_by_itself: bool, _tx: &EventSender) {}
 
 /// Where things stand, for the Settings window.
 pub fn status() -> Status {
     STATUS.with_borrow(Clone::clone)
 }
 
-/// The user wants to know now.
+/// The user wants to know now (disabled in Kortex fork).
 pub fn check_now() {
-    if STORE {
-        return crate::controls::system::open("ms-windows-store://downloadsandupdates");
-    }
-    let sent = THREAD.with_borrow(|t| t.as_ref().is_some_and(|(_, ask)| ask.send(()).is_ok()));
-    if sent && !matches!(status(), Status::Ready(_)) {
-        STATUS.set(Status::Looking);
-    }
+    STATUS.set(Status::Latest);
 }
 
 /// From the Settings window: the app is to do it.
@@ -192,28 +170,9 @@ fn how_it_went(from: &str) -> Finished {
     if from.trim() == env!("CARGO_PKG_VERSION") { Finished::Not } else { Finished::New }
 }
 
-/// At the start: tidies up after an update; None: there was none.
+/// At the start: tidies up after an update; None: there was none (disabled in Kortex).
 pub fn finish() -> Option<Finished> {
-    if STORE {
-        return None;
-    }
-    if let Some(app) = data_dir().parent() {
-        install::tidy(app);
-    }
-    let dir = folder();
-    let from = std::fs::read_to_string(dir.join("from.txt")).ok()?;
-    net::spawn("update-tidy", move || {
-        // The setup that started us is about to end.
-        for _ in 0..20 {
-            let setup = std::env::temp_dir().join(SETUP);
-            if (!setup.exists() || std::fs::remove_file(&setup).is_ok()) && std::fs::remove_dir_all(&dir).is_ok() {
-                return;
-            }
-            std::thread::sleep(Duration::from_millis(500));
-        }
-        log::debug("update: its folder is still in use");
-    });
-    Some(how_it_went(&from))
+    None
 }
 
 #[cfg(test)]

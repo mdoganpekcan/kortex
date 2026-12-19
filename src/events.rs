@@ -76,11 +76,8 @@ pub enum AppEvent {
     CalendarsChanged,
     /// A calendar event starts soon (local minutes).
     EventSoon { what: String, at: i64 },
-    Wallpaper(crate::wallpaper::News),
     /// The colours taken from the desktop's picture are others now.
     WallpaperColours,
-    /// Time to see whether there is a new picture of the day.
-    DailyWallpaper,
     /// A task manager sample (only while the task manager panel is open).
     TaskSample(crate::taskmgr::sampler::SystemSample),
     /// The Windows clipboard changed (read it on the UI thread).
@@ -103,6 +100,8 @@ pub enum AppEvent {
     Preview(crate::preview::News),
     /// For the Tools tab.
     Tool(crate::tools::News),
+    /// A local app or shortcut was picked for the Apps tab.
+    AppsPicked(Vec<String>),
     Shelf(crate::shelf::News),
     /// Take a screenshot once the island is out of the way: of the whole
     /// screen, or of what is picked.

@@ -12,7 +12,6 @@
 7 days	7 ngày
 A note before events	Nhắc nhở trước sự kiện
 A thin strip at the end of the dock	Một dải mỏng ở cuối dock
-AI	AI
 About this PC	Thông tin về PC này
 Accessibility	Hỗ trợ tiếp cận
 Activation	Kích hoạt
@@ -25,7 +24,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	Cho phép 
 Alt+Space	Alt+Space
 Always	Luôn luôn
 Animation speed	Tốc độ hoạt ảnh
-Anime	Anime
 App	Ứng dụng
 Appearance	Giao diện
 Apps listed in the Task Manager tab	Ứng dụng hiển thị trong tab Trình quản lý tác vụ
@@ -57,11 +55,9 @@ Cancel	Hủy
 Caps Lock	Caps Lock
 Cast	Truyền
 Change	Đổi
-Changing…	Đang đổi…
 Check for updates	Kiểm tra cập nhật
 Checking the link…	Đang kiểm tra liên kết…
 Choose files	Chọn tệp
-City	Thành phố
 Clear	Xóa
 Clear all	Xóa tất cả
 Clear all?	Xóa tất cả?
@@ -102,21 +98,16 @@ Copy the ICS link, then press Paste link.	Sao chép liên kết ICS, rồi nhấ
 Copy the link, then press Paste link.	Sao chép liên kết, rồi nhấn Dán liên kết.
 Copy “Secret address in iCal format”, then press Paste link.	Sao chép “Địa chỉ bí mật ở định dạng iCal” (“Secret address in iCal format”), rồi nhấn Dán liên kết.
 Couldn't be opened	Không thể mở
-Couldn't keep a copy of your own wallpaper, so nothing was changed	Không thể lưu bản sao hình nền của bạn nên chưa có gì thay đổi
-Couldn't save the picture	Không thể lưu ảnh
-Couldn't save the picture: {}	Không thể lưu ảnh: {}
 Counts an app's new notifications on its icon	Hiện số thông báo mới của ứng dụng trên biểu tượng của nó
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 DISK	ĐĨA
-Daily	Hằng ngày
 Data & about	Dữ liệu và thông tin ứng dụng
 Data folder	Thư mục dữ liệu
 Data usage	Mức sử dụng dữ liệu
 Date and time	Ngày & giờ
 Default apps	Ứng dụng mặc định
-Delete it?	Xóa mục này?
 Delete settings and history too	Xóa cả cài đặt và lịch sử
 Disconnect	Ngắt kết nối
 Display	Hiển thị
@@ -155,7 +146,6 @@ Force end	Buộc kết thúc
 Forest	Rừng
 Found 1 event in {} ✓	Tìm thấy 1 sự kiện trong {} ✓
 Found {} events in {} ✓	Tìm thấy {} sự kiện trong {} ✓
-From the section you switch "Daily" on for in the Wallpapers tab	Từ mục bạn bật “Hằng ngày” trong tab Hình nền
 GPU	GPU
 Game Mode	Chế độ trò chơi
 Games and videos get the whole screen	Trò chơi và video chiếm toàn màn hình
@@ -163,8 +153,6 @@ Gap from edge	Khoảng cách từ cạnh
 Gap from top	Khoảng cách từ trên
 General	Chung
 Get LibreOffice	Tải LibreOffice
-Getting today's pictures…	Đang lấy ảnh hôm nay…
-Ghibli	Ghibli
 GitHub couldn't be asked	Không thể kết nối với GitHub
 Glass	Kính
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook hoặc Todoist, qua liên kết bí mật của chúng
@@ -248,7 +236,6 @@ Microphone in use	Micrô đang được dùng
 Microphone is muted	Micrô đang tắt tiếng
 Microphone mute	Tắt tiếng micrô
 Microphone on the dock	Micrô trên dock
-Minimal	Tối giản
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
 Mobile hotspot	Điểm phát sóng di động
 Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
@@ -268,15 +255,12 @@ Muted	Đã tắt tiếng
 Muted apps	Ứng dụng bị tắt tiếng
 NET	MẠNG
 Narrator	Trình tường thuật
-Nature	Thiên nhiên
 Nearby sharing	Chia sẻ lân cận
 Needs Office or LibreOffice (free)	Cần Office hoặc LibreOffice (miễn phí)
 Needs a password: opening Windows' Wi-Fi list	Cần mật khẩu: đang mở danh sách Wi-Fi của Windows
 Network and internet	Mạng & Internet
-New note	Ghi chú mới
 New notifications drop down from the island	Thông báo mới trượt xuống từ island
 New notifications from your apps show up here	Thông báo mới từ ứng dụng của bạn sẽ hiện ở đây
-New wallpaper every day	Hình nền mới mỗi ngày
 Next to the original, which is unchanged	Lưu cạnh tệp gốc và giữ nguyên tệp gốc
 Next: {}	Tiếp theo: {}
 Night light	Ánh sáng ban đêm
@@ -284,7 +268,6 @@ Night light can't be changed on this Windows build	Không thể đổi Ánh sán
 No Wi-Fi adapter	Không có bộ điều hợp Wi-Fi
 No lyrics for this track	Không có lời cho bài hát này
 No matches	Không có kết quả khớp
-No more fit	Không còn chỗ chứa thêm
 No networks found	Không tìm thấy mạng nào
 No output device	Không có thiết bị đầu ra
 No paired devices	Không có thiết bị đã ghép nối
@@ -305,7 +288,6 @@ Not set up	Chưa thiết lập
 Not supported on this Windows build	Không được hỗ trợ trên bản dựng Windows này
 Not there now	Hiện không còn ở đó
 Notch	Notch
-Notes	Ghi chú
 Nothing came out of that file	Không lấy được gì từ tệp đó
 Nothing copied yet	Chưa sao chép gì
 Nothing counted here yet	Chưa ghi nhận thời gian sử dụng
@@ -358,11 +340,9 @@ Paste on click	Dán khi nhấp
 Pause notch	Tạm dừng notch
 Paused	Đã tạm dừng
 Permission wasn't given	Chưa được cấp quyền
-Photos	Ảnh
 Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, từ bất kỳ ứng dụng nào
 Pin to taskbar	Ghim vào thanh tác vụ
 Pinned items are always kept	Các mục đã ghim luôn được giữ lại
-PixelPerch Settings	Cài đặt PixelPerch
 PixelPerch Setup	Trình cài đặt PixelPerch
 PixelPerch is removed	PixelPerch đã được gỡ
 PixelPerch is running	PixelPerch đang chạy
@@ -401,8 +381,6 @@ Right	Phải
 Rose	Hồng
 Same as Windows	Giống Windows
 Saved as {}	Đã lưu thành {}
-Saved just now	Vừa lưu xong
-Saved {} ago	Đã lưu {} trước
 Say Yes when Windows asks	Chọn Có khi Windows hỏi
 Screen	Màn hình
 Screen time	Thời gian sử dụng
@@ -441,7 +419,6 @@ Solid when closed	Không trong suốt khi đóng
 Some files are still in use: {}	Một số tệp vẫn đang được sử dụng: {}
 Sound	Âm thanh
 Sound output	Đầu ra âm thanh
-Space	Vũ trụ
 Space between an island dock and the screen edge	Khoảng cách giữa dock dạng island và cạnh màn hình
 Speakers	Loa
 Start	Bắt đầu
@@ -486,7 +463,6 @@ The dock sits in the middle of this edge	Dock nằm ở giữa cạnh này
 The last ones show here	Ảnh chụp màn hình gần đây sẽ hiện ở đây
 The link didn't answer: check the internet connection, or copy it again.	Liên kết không phản hồi: hãy kiểm tra kết nối internet, hoặc sao chép lại.
 The notch already shows the time when nothing is playing	Notch đã hiện giờ khi không phát gì
-The picture service didn't answer	Dịch vụ ảnh không phản hồi
 The shelf is full	Ngăn tệp đã đầy
 The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
 The update is being fetched again	Bản cập nhật đang được tải lại
@@ -499,7 +475,6 @@ Then go to another folder or app and drag them out again	Sau đó chuyển sang 
 There is no room for the pictures	Không đủ chỗ cho các ảnh
 There is no room to work in	Không thể tạo thư mục tạm
 There is no update	Không có bản cập nhật
-There is no wallpaper of your own to go back to	Không có hình nền riêng của bạn để quay lại
 These never pop up	Những mục này không bao giờ hiện lên
 Thin line	Đường mỏng
 Thin line thickness	Độ dày đường mỏng
@@ -518,14 +493,12 @@ To drag out again anywhere	Để kéo ra lại ở bất cứ đâu
 To {}  ·  {}%	Đến {}  ·  {}%
 Today	Hôm nay
 Today {} to {}	Hôm nay {} đến {}
-Today's	Của hôm nay
 Tomorrow	Ngày mai
 Tools	Công cụ
 Top	Trên
 Touchpad	Bàn di chuột
 Town or city	Thị trấn hoặc thành phố
 Troubleshoot	Khắc phục sự cố
-Try again	Thử lại
 Try another word, or another tab	Thử từ khác, hoặc tab khác
 Turn auto-hide off	Tắt tự động ẩn
 Turn auto-hide on	Bật tự động ẩn
@@ -556,7 +529,6 @@ Volume mixer	Bộ trộn âm lượng
 Volume with the wheel	Chỉnh âm lượng bằng con lăn
 Wait for this one first	Hãy đợi mục này xong trước
 Wallpaper	Hình nền
-Wallpapers	Hình nền
 Weather	Thời tiết
 What drops down from the island	Những gì trượt xuống từ island
 What the closed island shows	Những gì island hiển thị khi đóng
@@ -585,7 +557,6 @@ Windows couldn't switch the display mode	Windows không thể chuyển chế đ�
 Windows didn't allow it just now	Windows vừa không cho phép điều đó
 Windows didn't change the mobile hotspot	Windows không thay đổi điểm phát sóng di động
 Windows didn't take the certificate	Windows không chấp nhận chứng chỉ
-Windows didn't take the picture	Windows không nhận ảnh
 Windows didn't turn {} on	Windows không bật {}
 Windows go under the dock	Cửa sổ nằm dưới dock
 Windows has no support for this file's format	Windows không hỗ trợ định dạng của tệp này
@@ -602,14 +573,12 @@ With Auto-hide on	Khi bật Tự động ẩn
 With more than one screen	Khi có nhiều hơn một màn hình
 Without it, the strip lights up only under the pointer	Nếu không bật, dải chỉ sáng lên dưới con trỏ
 Working on it…	Đang xử lý…
-Write something down…	Ghi gì đó xuống…
 W{}	Tuần {}
 Yesterday	Hôm qua
 You're all caught up	Bạn đã xem hết rồi
 Your calendars	Lịch của bạn
 Your info	Thông tin của bạn
 Your {} minute timer	Hẹn giờ {} phút của bạn
-Yours	Của bạn
 admin	quản trị
 min	phút
 not on this PC yet	chưa có trên máy này
@@ -681,26 +650,11 @@ Their copies stay out of the history	Nội dung sao chép từ các ứng dụng
 None. Use the button on a clipboard item to skip its app.	Chưa có. Để loại trừ một ứng dụng, hãy dùng nút bên cạnh mục đã sao chép từ ứng dụng đó trong bảng nhớ tạm.
 Ready to paste; each one is saved in your Screenshots folder too	Sẵn sàng để dán; mỗi ảnh cũng được lưu vào thư mục Ảnh chụp màn hình
 Without it, right-click the island for Settings and Quit	Khi tắt, nhấp chuột phải vào đảo để mở Cài đặt và Thoát
-AI apps on this PC, a website, or any program	Ứng dụng AI trên máy này, một trang web hoặc bất kỳ chương trình nào
-Add a task, e.g. Pay rent friday	Thêm việc, ví dụ: Trả tiền nhà 18:00
-Add your own	Thêm của bạn
 Apps show up here once they play something.	Ứng dụng sẽ hiện ở đây khi phát gì đó.
-Assistants	Trợ lý
 Automatic	Tự động
-Click one to show or hide it in the AI tab	Nhấp vào một mục để hiện hoặc ẩn trong thẻ AI
-Click to add	Nhấp để thêm
-It is in the AI tab already.	Đã có trong thẻ AI.
-Looking for apps on this PC…	Đang tìm ứng dụng trên máy này…
-No AI apps found on this PC.	Không tìm thấy ứng dụng AI nào trên máy này.
-Nothing to do	Không có việc gì
-Or copy a website's link or a program's path, then press Paste link.	Hoặc sao chép liên kết trang web hay đường dẫn chương trình, rồi nhấn Dán liên kết.
 Player to follow	Trình phát ưu tiên
-The AI tab is full: hide one to add another.	Thẻ AI đã đầy: ẩn bớt một mục để thêm mục khác.
-The clipboard has no link or program path.	Bộ nhớ tạm không có liên kết hay đường dẫn chương trình.
 The one playing	Ứng dụng đang phát nhạc
-Website	Trang web
 When several apps have music, the island shows this one	Khi nhiều ứng dụng cùng phát nhạc, island sẽ hiển thị thông tin từ ứng dụng này
-Which assistants the AI tab shows	Thẻ AI hiện những trợ lý nào
 Pop up when Windows' banners are off	Vẫn bật lên khi biểu ngữ của Windows đã tắt
 Turn off an app's banners in Windows to see it only here	Tắt biểu ngữ của một ứng dụng trong Windows để chỉ thấy nó ở đây
 Search on the dock	Tìm kiếm trên thanh dock
@@ -708,8 +662,6 @@ Opens Windows' search	Mở tìm kiếm của Windows
 Support PixelPerch	Ủng hộ PixelPerch
 Start on the dock	Start trên dock
 Off: the Windows key still opens Start	Tắt: phím Windows vẫn mở Start
-Todo	Việc cần làm
-{} done	Đã xong {}
 Clock while music plays	Đồng hồ khi đang phát nhạc
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
 Disconnected	Đã ngắt kết nối
@@ -724,3 +676,6 @@ From the top	Từ trên xuống
 Icons on a side dock	Biểu tượng trên dock cạnh
 Start at the top and add below, or centred along the side	Bắt đầu từ trên và thêm xuống dưới, hoặc căn giữa dọc theo cạnh
 Player doesn't report progress	Trình phát không báo cáo tiến độ
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Apps	Apps
+Kortex Settings	Kortex Settings

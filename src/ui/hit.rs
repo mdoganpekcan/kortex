@@ -17,16 +17,13 @@ pub enum Action {
     Notif(crate::notifications::panel::NotifAction),
     Ctl(crate::controls::panel::CtlAction),
     Cal(crate::calendar::panel::CalAction),
-    Todo(crate::todo::panel::TodoAction),
-    Note(crate::notes::panel::NoteAction),
     Widget(crate::widgets::panel::WidgetAction),
-    Wall(crate::wallpaper::panel::WallAction),
     Search(crate::search::panel::SearchAction),
     Tool(crate::tools::panel::ToolAction),
     Shelf(crate::shelf::panel::ShelfAction),
     Time(crate::screentime::panel::TimeAction),
-    /// Opens an assistant from the AI tab.
-    Ai(usize),
+    /// Actions in the Apps launcher tab.
+    Apps(crate::apps::panel::AppsAction),
     /// One of the places the empty Music tab offers.
     Listen(usize),
     /// The music panel's volume bar (a drag region).

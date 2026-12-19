@@ -4,7 +4,8 @@ use std::path::Path;
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime};
 
-use super::desk;
+use windows::Win32::UI::WindowsAndMessaging::{SPI_GETDESKWALLPAPER, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS, SystemParametersInfoW};
+
 use crate::config::{self, Backdrop, Rgba, Theme};
 use crate::events::{AppEvent, EventSender};
 use crate::net;
@@ -72,6 +73,24 @@ fn theme_of(bgra: &[u8]) -> Theme {
     glass(rgb(hue, s.clamp(0.3, 0.6), 0.17, TINT_ALPHA), accent)
 }
 
+fn current_wallpaper_path() -> Option<String> {
+    let mut buf = [0u16; 520];
+    let ok = unsafe {
+        SystemParametersInfoW(
+            SPI_GETDESKWALLPAPER,
+            buf.len() as u32,
+            Some(buf.as_mut_ptr() as *mut _),
+            SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0),
+        )
+    };
+    if ok.is_err() {
+        return None;
+    }
+    let len = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
+    let s = String::from_utf16_lossy(&buf[..len]);
+    (!s.is_empty()).then_some(s)
+}
+
 /// Looks at the desktop's picture in the background; tells when its colours
 /// are others. `changed`: Windows has just said there is a new one.
 pub fn look(changed: bool, tx: EventSender) {
@@ -80,7 +99,7 @@ pub fn look(changed: bool, tx: EventSender) {
             std::thread::sleep(AFTER_CHANGE);
         }
         let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
-        let Some(path) = desk::now().unwrap_or_default().into_iter().map(|s| s.path).find(|p| !p.is_empty()) else { return };
+        let Some(path) = current_wallpaper_path() else { return };
         let now = (path.clone(), std::fs::metadata(Path::new(&path)).and_then(|m| m.modified()).ok());
         if seen.as_ref() == Some(&now) {
             return;

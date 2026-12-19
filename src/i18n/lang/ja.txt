@@ -12,7 +12,6 @@
 7 days	7 日間
 A note before events	予定の前に通知
 A thin strip at the end of the dock	ドックの端にある細いバー
-AI	AI
 About this PC	バージョン情報
 Accent colour	アクセントカラー
 Accessibility	アクセシビリティ
@@ -26,7 +25,6 @@ Allow it in Windows Settings › Privacy & security › Notifications	Windows �
 Alt+Space	Alt+Space
 Always	常に
 Animation speed	アニメーションの速度
-Anime	アニメ
 App	アプリ
 Appearance	外観
 Apps listed in the Task Manager tab	タスク マネージャー タブに表示するアプリの数
@@ -58,11 +56,9 @@ Cancel	キャンセル
 Caps Lock	Caps Lock
 Cast	キャスト
 Change	変更
-Changing…	変更中…
 Check for updates	更新の確認
 Checking the link…	リンクを確認中…
 Choose files	ファイルを選択
-City	都市
 Clear	クリア
 Clear all	すべてクリア
 Clear all?	すべてクリア？
@@ -102,21 +98,16 @@ Copy the ICS link, then press Paste link.	ICS リンクをコピーして、[リ
 Copy the link, then press Paste link.	リンクをコピーして、[リンクを貼り付け] を押します。
 Copy “Secret address in iCal format”, then press Paste link.	「iCal 形式の非公開 URL」をコピーして、[リンクを貼り付け] を押します。
 Couldn't be opened	開けませんでした
-Couldn't keep a copy of your own wallpaper, so nothing was changed	元の壁紙のコピーを保存できなかったため、何も変更していません
-Couldn't save the picture	画像を保存できませんでした
-Couldn't save the picture: {}	画像を保存できませんでした：{}
 Counts an app's new notifications on its icon	アプリのアイコンに新しい通知の数を表示
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 DISK	ディスク
-Daily	毎日
 Data & about	データと情報
 Data folder	データ フォルダー
 Data usage	データ使用状況
 Date and time	日付と時刻
 Default apps	既定のアプリ
-Delete it?	削除しますか？
 Delete settings and history too	設定と履歴も削除する
 Disconnect	切断
 Display	ディスプレイ
@@ -154,7 +145,6 @@ Force end	強制終了
 Forest	フォレスト
 Found 1 event in {} ✓	{} で 1 件の予定が見つかりました ✓
 Found {} events in {} ✓	{1} で {0} 件の予定が見つかりました ✓
-From the section you switch "Daily" on for in the Wallpapers tab	壁紙タブで「毎日」をオンにしたカテゴリから
 GPU	GPU
 Game Mode	ゲーム モード
 Games and videos get the whole screen	ゲームや動画は画面全体に表示
@@ -162,8 +152,6 @@ Gap from edge	端からの間隔
 Gap from top	上端からの間隔
 General	全般
 Get LibreOffice	LibreOffice を入手
-Getting today's pictures…	今日の画像を取得中…
-Ghibli	ジブリ
 GitHub couldn't be asked	GitHub に問い合わせできませんでした
 Glass	ガラス
 Google Calendar, Outlook or Todoist, by their secret link	Google カレンダー、Outlook、Todoist を非公開リンクで追加
@@ -246,7 +234,6 @@ Microphone in use	マイク使用中
 Microphone is muted	マイクはミュート中
 Microphone mute	マイクのミュート
 Microphone on the dock	ドックのマイク
-Minimal	ミニマル
 Mirror Windows notifications in the island	Windows の通知をアイランドにも表示
 Mobile hotspot	モバイル ホットスポット
 Mobile hotspot isn't available on this connection	この接続ではモバイル ホットスポットを使用できません
@@ -266,15 +253,12 @@ Muted	ミュート
 Muted apps	ミュートしたアプリ
 NET	ネット
 Narrator	ナレーター
-Nature	自然
 Nearby sharing	近距離共有
 Needs Office or LibreOffice (free)	Office または LibreOffice（無料）が必要です
 Needs a password: opening Windows' Wi-Fi list	パスワードが必要です：Windows の Wi-Fi 一覧を開きます
 Network and internet	ネットワークとインターネット
-New note	新しいメモ
 New notifications drop down from the island	新しい通知がアイランドから表示されます
 New notifications from your apps show up here	アプリからの新しい通知がここに表示されます
-New wallpaper every day	毎日新しい壁紙
 Next to the original, which is unchanged	元のファイルの隣に保存（元のファイルはそのまま）
 Next: {}	次：{}
 Night light	夜間モード
@@ -282,7 +266,6 @@ Night light can't be changed on this Windows build	この Windows ビルドで�
 No Wi-Fi adapter	Wi-Fi アダプターがありません
 No lyrics for this track	この曲の歌詞はありません
 No matches	一致する項目はありません
-No more fit	いっぱいです
 No networks found	ネットワークが見つかりません
 No output device	出力デバイスがありません
 No paired devices	ペアリングされたデバイスはありません
@@ -303,7 +286,6 @@ Not set up	未設定
 Not supported on this Windows build	この Windows ビルドではサポートされていません
 Not there now	元の場所にありません
 Notch	ノッチ
-Notes	メモ
 Nothing came out of that file	変換後のファイルが生成されませんでした
 Nothing copied yet	まだ何もコピーしていません
 Nothing counted here yet	スクリーン タイムはまだ記録されていません
@@ -356,11 +338,9 @@ Paste on click	クリックで貼り付け
 Pause notch	ノッチを一時停止
 Paused	一時停止中
 Permission wasn't given	許可されませんでした
-Photos	写真
 Pick an area or a window, from any app	どのアプリからでも範囲やウィンドウを選択
 Pin to taskbar	タスクバーにピン留めする
 Pinned items are always kept	ピン留めした項目は常に保持されます
-PixelPerch Settings	PixelPerch の設定
 PixelPerch Setup	PixelPerch セットアップ
 PixelPerch is removed	PixelPerch を削除しました
 PixelPerch is running	PixelPerch は実行中です
@@ -399,8 +379,6 @@ Right	右
 Rose	ローズ
 Same as Windows	Windows と同じ
 Saved as {}	{} として保存しました
-Saved just now	たった今保存しました
-Saved {} ago	{}前に保存しました
 Say Yes when Windows asks	Windows から確認されたら [はい] を選んでください
 Screen	画面
 Screen time	スクリーン タイム
@@ -439,7 +417,6 @@ Solid when closed	閉じたときは不透明
 Some files are still in use: {}	一部のファイルはまだ使用中です：{}
 Sound	サウンド
 Sound output	サウンド出力
-Space	宇宙
 Space between an island dock and the screen edge	アイランド型ドックと画面端の間隔
 Speakers	スピーカー
 Start	スタート
@@ -480,7 +457,6 @@ The dock sits in the middle of this edge	ドックはこの端の中央に配置
 The last ones show here	最近のスクリーンショットがここに表示されます
 The link didn't answer: check the internet connection, or copy it again.	リンクから応答がありません。インターネット接続を確認するか、もう一度コピーしてください。
 The notch already shows the time when nothing is playing	何も再生していないときは、ノッチに時刻が表示されます
-The picture service didn't answer	画像サービスから応答がありません
 The shelf is full	シェルフがいっぱいです
 The update couldn't be put in place. Nothing has changed.	更新を適用できませんでした。何も変更されていません。
 The update is being fetched again	更新を再取得しています
@@ -494,7 +470,6 @@ Then go to another folder or app and drag them out again	その後、別のフ�
 There is no room for the pictures	画像を保存する空き容量がありません
 There is no room to work in	一時フォルダーを作成できませんでした
 There is no update	更新はありません
-There is no wallpaper of your own to go back to	戻せる元の壁紙がありません
 These never pop up	これらのアプリの通知はアイランドにポップアップしません
 Thin line	細い線
 Thin line thickness	細い線の太さ
@@ -512,14 +487,12 @@ To drag out again anywhere	どこにでもドラッグして取り出せます
 To {}  ·  {}%	{} に変換  ·  {}%
 Today	今日
 Today {} to {}	今日 {}～{}
-Today's	今日の
 Tomorrow	明日
 Tools	ツール
 Top	上
 Touchpad	タッチパッド
 Town or city	市区町村
 Troubleshoot	トラブルシューティング
-Try again	再試行
 Try another word, or another tab	別の言葉か、別のタブで試してください
 Turn auto-hide off	自動的に隠すをオフ
 Turn auto-hide on	自動的に隠すをオン
@@ -549,7 +522,6 @@ Volume	音量
 Volume mixer	音量ミキサー
 Wait for this one first	この処理が終わるまでお待ちください
 Wallpaper	壁紙
-Wallpapers	壁紙
 Weather	天気
 What drops down from the island	アイランドから表示するもの
 What the closed island shows	閉じたアイランドに表示するもの
@@ -578,7 +550,6 @@ Windows couldn't switch the display mode	Windows で表示モードを切り替�
 Windows didn't allow it just now	今は Windows に許可されませんでした
 Windows didn't change the mobile hotspot	Windows でモバイル ホットスポットを変更できませんでした
 Windows didn't take the certificate	Windows に証明書が受け入れられませんでした
-Windows didn't take the picture	Windows に画像が受け入れられませんでした
 Windows didn't turn {} on	Windows で {} をオンにできませんでした
 Windows has no support for this file's format	Windows はこのファイル形式をサポートしていません
 Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows で Bluetooth デバイスが見つかりません。Windows の Bluetooth ページでも検索が続く場合は、Windows で問題を調べることができます。
@@ -592,14 +563,12 @@ Windows' search isn't running, so files are left out	Windows Search が実行さ
 With Auto-hide on	自動的に隠すがオンのとき
 With more than one screen	複数の画面があるとき
 Working on it…	処理中…
-Write something down…	何か書き留めましょう…
 W{}	第 {} 週
 Yesterday	昨日
 You're all caught up	すべて確認済みです
 Your calendars	カレンダー
 Your info	ユーザーの情報
 Your {} minute timer	{} 分のタイマー
-Yours	自分の
 admin	管理者
 min	分
 not on this PC yet	この PC にはまだありません
@@ -683,33 +652,16 @@ Their copies stay out of the history	これらのアプリからコピーした�
 None. Use the button on a clipboard item to skip its app.	なし。クリップボードの項目にあるボタンで、コピー元のアプリを除外できます。
 Ready to paste; each one is saved in your Screenshots folder too	すぐに貼り付け可能。スクリーンショット フォルダーにも保存されます
 Without it, right-click the island for Settings and Quit	オフのときは、アイランドを右クリックして設定と終了
-AI apps on this PC, a website, or any program	この PC の AI アプリ、Web サイト、または任意のプログラム
-Add a task, e.g. Pay rent friday	タスクを追加 (例: 家賃を払う 18:00)
-Add your own	自分で追加
 Apps show up here once they play something.	何かを再生するとアプリがここに表示されます。
-Assistants	アシスタント
 Automatic	自動
-Click one to show or hide it in the AI tab	アシスタントをクリックすると AI タブでの表示と非表示が切り替わります
-Click to add	クリックして追加
-It is in the AI tab already.	このアシスタントはすでに AI タブにあります。
-Looking for apps on this PC…	この PC のアプリを探しています…
-No AI apps found on this PC.	この PC に AI アプリは見つかりませんでした。
-Nothing to do	やることはありません
-Or copy a website's link or a program's path, then press Paste link.	または Web サイトのリンクかプログラムのパスをコピーして「リンクを貼り付け」を押してください。
 Player to follow	優先するプレーヤー
-The AI tab is full: hide one to add another.	AI タブがいっぱいです。追加するには、別のアシスタントを非表示にしてください。
-The clipboard has no link or program path.	クリップボードにリンクやプログラムのパスがありません。
 The one playing	再生中のアプリ
-Website	Web サイト
 When several apps have music, the island shows this one	複数のアプリで音楽を再生しているときに、アイランドに表示するプレーヤーを選びます
-Which assistants the AI tab shows	AI タブに表示するアシスタント
 Pop up when Windows' banners are off	Windows の通知バナーがオフでもポップアップを表示
 Turn off an app's banners in Windows to see it only here	通知をアイランドだけに表示するには、Windows でそのアプリの通知バナーをオフにします
 Support PixelPerch	PixelPerch を支援
 Start on the dock	ドックにスタート
 Off: the Windows key still opens Start	オフ: Windows キーでスタートは引き続き開きます
-Todo	ToDo
-{} done	完了 {} 件
 Clock while music plays	音楽再生中も時計を表示
 On the closed island, between the cover and the bars	閉じたアイランドのジャケットとバーの間に表示
 Disconnected	切断されました
@@ -724,3 +676,6 @@ From the top	上から
 Icons on a side dock	サイドのDockのアイコン
 Start at the top and add below, or centred along the side	上から並べて下に追加、またはサイドに沿って中央に配置
 Player doesn't report progress	プレーヤーが再生位置を報告していません
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Apps	Apps
+Kortex Settings	Kortex Settings

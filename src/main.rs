@@ -4,13 +4,12 @@
 
 #[macro_use]
 mod i18n;
-mod ai;
+mod apps;
 mod app;
 mod autostart;
 mod calendar;
 mod clipboard;
 mod controls;
-mod notes;
 mod notifications;
 mod config;
 mod events;
@@ -34,7 +33,6 @@ mod render;
 mod screentime;
 mod search;
 mod taskmgr;
-mod todo;
 mod tools;
 mod ui;
 mod update;
@@ -90,7 +88,7 @@ fn run() -> Result<()> {
     }
     let settings = args.iter().any(|a| a == "--settings");
     unsafe {
-        let mutex = CreateMutexW(None, true, w!("Local\\PixelPerch.Personal.SingleInstance"))?;
+        let mutex = CreateMutexW(None, true, w!("Local\\Kortex.Personal.SingleInstance"))?;
         if GetLastError() == ERROR_ALREADY_EXISTS {
             if let Ok(existing) = FindWindowW(window::overlay::CLASS_NAME, None) {
                 let _ = PostMessageW(Some(existing), events::WM_APP_SHOW, WPARAM(settings as usize), LPARAM(0));
