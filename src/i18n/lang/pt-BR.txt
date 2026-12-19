@@ -679,3 +679,20 @@ Player doesn't report progress	O player não informa o progresso
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
 Apps	Apps
 Kortex Settings	Kortex Settings
+Action failed	Action failed
+Done	Done
+Download failed	Download failed
+Downloaded	Downloaded
+Downloading	Downloading
+Downloading FFmpeg, yt-dlp, ExifTool in background	Downloading FFmpeg, yt-dlp, ExifTool in background
+Global drag wheel	Global drag wheel
+Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel	Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel
+Install tools	Install tools
+Installing tools	Installing tools
+Merge PDF	Merge PDF
+Read QR	Read QR
+Split PDF	Split PDF
+Strip Meta	Strip Meta
+Tool install failed	Tool install failed
+Tools ready	Tools ready
+Zip	Zip

@@ -55,6 +55,8 @@ pub fn endings() -> impl Iterator<Item = &'static str> {
 pub enum To {
     Png,
     Jpg,
+    JpgSmall,
+    Webp,
     Pdf,
     Bmp,
     Tiff,
@@ -79,6 +81,8 @@ impl To {
         match self {
             To::Png => "PNG",
             To::Jpg => "JPG",
+            To::JpgSmall => "JPG (Small)",
+            To::Webp => "WebP",
             To::Pdf => "PDF",
             To::Bmp => "BMP",
             To::Tiff => "TIFF",
@@ -100,7 +104,8 @@ impl To {
     pub fn ending(self) -> &'static str {
         match self {
             To::Png => "png",
-            To::Jpg => "jpg",
+            To::Jpg | To::JpgSmall => "jpg",
+            To::Webp => "webp",
             To::Pdf => "pdf",
             To::Bmp => "bmp",
             To::Tiff => "tiff",
@@ -148,7 +153,7 @@ pub fn together(files: &[String]) -> Option<(Kind, Vec<String>)> {
 /// already have.
 pub fn offers(kind: Kind, files: &[String], engine: Option<Engine>) -> Vec<To> {
     let all: &[To] = match kind {
-        Kind::Picture => &[To::Png, To::Jpg, To::Pdf, To::Tiff, To::Bmp],
+        Kind::Picture => &[To::Png, To::Jpg, To::JpgSmall, To::Webp, To::Pdf, To::Tiff, To::Bmp],
         Kind::Sound => &[To::Mp3, To::M4a, To::Wav, To::Flac],
         Kind::Video => &[To::Mp4, To::Mp4Small, To::Mp3, To::Wav],
         // LibreOffice takes a PDF's text for drawings.
@@ -163,7 +168,7 @@ pub fn offers(kind: Kind, files: &[String], engine: Option<Engine>) -> Vec<To> {
     let same = |to: To, file: &str| match ending_of(file).as_str() {
         "jpeg" | "jfif" => to == To::Jpg,
         "tif" => to == To::Tiff,
-        e => to != To::Mp4Small && e == to.ending(),
+        e => !matches!(to, To::Mp4Small | To::JpgSmall) && e == to.ending(),
     };
     all.iter().copied().filter(|to| !files.iter().all(|f| same(*to, f))).collect()
 }
@@ -339,11 +344,37 @@ fn make(files: &[String], kind: Kind, to: To, stop: &AtomicBool, progress: &(dyn
     }
     let part = Unfinished::begin(dir, &format!("{stem}.{}", to.ending())).map_err(|e| cannot(NO_ROOM, e))?;
     match kind {
+        Kind::Picture if matches!(to, To::Webp | To::JpgSmall) => {
+            ffmpeg_picture(Path::new(&files[0]), &part.0, to)?;
+        }
         Kind::Picture => std::fs::write(&part.0, picture_bytes(files, to, stop, progress)?).map_err(|e| cannot(NO_ROOM, e))?,
         _ => media::convert(first, &part.0, to, stop, progress)?,
     }
     let done = part.finish(dir, &stem, to.ending()).map_err(|e| cannot(NO_ROOM, e))?;
     Ok(done.to_string_lossy().into_owned())
+}
+
+/// Converts/compresses a picture via FFmpeg (`WebP` or compressed `JPG`).
+fn ffmpeg_picture(src: &Path, dst: &Path, to: To) -> Result<(), String> {
+    let ff = super::toolchain::find(super::toolchain::ToolKind::Ffmpeg)
+        .ok_or("FFmpeg is required for WebP / Small JPG (install from Tools)")?;
+    let mut cmd = std::process::Command::new(ff);
+    cmd.args(["-y", "-i", &src.to_string_lossy()]);
+    match to {
+        To::Webp => {
+            cmd.args(["-f", "webp", "-quality", "85"]);
+        }
+        To::JpgSmall => {
+            cmd.args(["-f", "image2", "-q:v", "8"]);
+        }
+        _ => {}
+    }
+    cmd.arg(dst);
+    let out = cmd.output().map_err(|e| format!("FFmpeg failed: {e}"))?;
+    if !out.status.success() {
+        return Err(format!("FFmpeg error: {}", String::from_utf8_lossy(&out.stderr)));
+    }
+    Ok(())
 }
 
 /// How a job went.

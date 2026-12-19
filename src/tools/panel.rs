@@ -9,7 +9,7 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use super::capture::{self, SHOWN};
 use super::convert::{self, Kind, Outcome, To};
 use super::documents::{self, Engine};
-use super::{News, choose, libre};
+use super::{News, archive, choose, libre, metadata, pdf, qr, toolchain};
 use crate::config::Rgba;
 use crate::controls::system;
 use crate::events::AppEvent;
@@ -61,6 +61,12 @@ pub enum ToolAction {
     Clear,
     /// Where to get LibreOffice.
     GetLibre,
+    MergePdf,
+    SplitPdf,
+    ReadQr,
+    StripMeta,
+    Zip,
+    InstallTools,
 }
 
 /// Where the converter is.
@@ -237,8 +243,19 @@ impl ToolsPanel {
                 let mid = TextStyle { align: Align::Center, ..soft };
                 p.text(trouble.unwrap_or(tr("Drop pictures, videos or documents here")), line(34.0), &mid);
                 let label = tr("Choose files");
-                let w = fit(p, label, 124.0).min(foot.w);
-                button(p, RectF { x: foot.x + (foot.w - w) / 2.0, w, ..foot }, None, label, ToolAction::Choose, hits);
+                let missing_tools = !toolchain::status().all_ready() && !toolchain::is_installing();
+                if missing_tools {
+                    let w1 = fit(p, label, 110.0).min((foot.w - GAP) * 0.55);
+                    let lbl2 = tr("Install tools");
+                    let w2 = fit(p, lbl2, 100.0).min(foot.w - w1 - GAP);
+                    let total = w1 + GAP + w2;
+                    let sx = foot.x + (foot.w - total) / 2.0;
+                    button(p, RectF { x: sx, w: w1, ..foot }, None, label, ToolAction::Choose, hits);
+                    button(p, RectF { x: sx + w1 + GAP, w: w2, ..foot }, None, lbl2, ToolAction::InstallTools, hits);
+                } else {
+                    let w = fit(p, label, 124.0).min(foot.w);
+                    button(p, RectF { x: foot.x + (foot.w - w) / 2.0, w, ..foot }, None, label, ToolAction::Choose, hits);
+                }
             }
             Work::Ready { kind, files } => {
                 corner(p, r, GLYPH_CLOSE, 11.0, ToolAction::Clear, hits);
@@ -253,7 +270,23 @@ impl ToolsPanel {
                 p.text(trouble.unwrap_or(hint), line(20.0), &soft);
                 let (mut x, mut y) = (inner.x, inner.y + 46.0);
                 let offers = convert::offers(*kind, files, self.engine).into_iter().map(|to| (to.label(), ToolAction::Convert(to)));
-                for (label, action) in offers.chain(missing.then_some((tr("Get LibreOffice"), ToolAction::GetLibre))) {
+                let mut extras: Vec<(&str, ToolAction)> = Vec::new();
+                if missing {
+                    extras.push((tr("Get LibreOffice"), ToolAction::GetLibre));
+                }
+                if *kind == Kind::Pdf && files.len() > 1 {
+                    extras.push((tr("Merge PDF"), ToolAction::MergePdf));
+                } else if *kind == Kind::Pdf && files.len() == 1 {
+                    extras.push((tr("Split PDF"), ToolAction::SplitPdf));
+                }
+                if *kind == Kind::Picture && files.len() == 1 {
+                    extras.push((tr("Read QR"), ToolAction::ReadQr));
+                }
+                if files.len() == 1 {
+                    extras.push((tr("Strip Meta"), ToolAction::StripMeta));
+                }
+                extras.push((tr("Zip"), ToolAction::Zip));
+                for (label, action) in offers.chain(extras) {
                     let w = p.text_width(label, &name).ceil() + 2.0 * CHIP_PAD;
                     if x + w > inner.x + inner.w {
                         (x, y) = (inner.x, y + CHIP_H + 6.0);
@@ -384,6 +417,80 @@ impl Panel for ToolsPanel {
                 }
             }
             ToolAction::GetLibre => system::open(libre::SITE),
+            ToolAction::InstallTools => {
+                toolchain::install_missing(ctx.tx.clone());
+                self.popups.push(PopupKind::Note {
+                    glyph: GLYPH_FILES,
+                    title: tr("Installing tools").into(),
+                    detail: tr("Downloading FFmpeg, yt-dlp, ExifTool in background").into(),
+                });
+            }
+            ToolAction::MergePdf => {
+                if let Work::Ready { files, .. } = &self.work {
+                    let paths: Vec<PathBuf> = files.iter().map(PathBuf::from).collect();
+                    let tx = ctx.tx.clone();
+                    crate::net::spawn("merge-pdf", move || {
+                        let res = paths
+                            .first()
+                            .and_then(|p| p.parent().map(|d| convert::free_name(d, "merged", "pdf", Path::exists)))
+                            .ok_or_else(|| "No parent directory".to_string())
+                            .and_then(|out| pdf::merge(&paths, &out).map(|()| format!("Saved {}", file_name(&out.to_string_lossy()))));
+                        tx.send(AppEvent::Tool(News::ActionDone(res)));
+                    });
+                }
+            }
+            ToolAction::SplitPdf => {
+                if let Work::Ready { files, .. } = &self.work
+                    && let Some(first) = files.first()
+                {
+                    let p = PathBuf::from(first);
+                    let tx = ctx.tx.clone();
+                    crate::net::spawn("split-pdf", move || {
+                        let res = p
+                            .parent()
+                            .ok_or_else(|| "No parent directory".to_string())
+                            .and_then(|d| {
+                                let out_dir = d.join(format!("{}_pages", p.file_stem().and_then(|s| s.to_str()).unwrap_or("pdf")));
+                                pdf::split_pages(&p, &out_dir).map(|v| format!("Split into {} pages", v.len()))
+                            });
+                        tx.send(AppEvent::Tool(News::ActionDone(res)));
+                    });
+                }
+            }
+            ToolAction::ReadQr => {
+                if let Work::Ready { files, .. } = &self.work
+                    && let Some(first) = files.first()
+                {
+                    let p = PathBuf::from(first);
+                    let tx = ctx.tx.clone();
+                    crate::net::spawn("read-qr", move || {
+                        let res = qr::decode_file(&p);
+                        tx.send(AppEvent::Tool(News::ActionDone(res)));
+                    });
+                }
+            }
+            ToolAction::StripMeta => {
+                if let Work::Ready { files, .. } = &self.work
+                    && let Some(first) = files.first()
+                {
+                    let p = PathBuf::from(first);
+                    let tx = ctx.tx.clone();
+                    crate::net::spawn("strip-meta", move || {
+                        let res = metadata::strip_metadata(&p).map(|out| format!("Clean copy: {}", file_name(&out.to_string_lossy())));
+                        tx.send(AppEvent::Tool(News::ActionDone(res)));
+                    });
+                }
+            }
+            ToolAction::Zip => {
+                if let Work::Ready { files, .. } = &self.work {
+                    let paths: Vec<PathBuf> = files.iter().map(PathBuf::from).collect();
+                    let tx = ctx.tx.clone();
+                    crate::net::spawn("zip-files", move || {
+                        let res = archive::compress_zip(&paths).map(|out| format!("Created {}", file_name(&out.to_string_lossy())));
+                        tx.send(AppEvent::Tool(News::ActionDone(res)));
+                    });
+                }
+            }
             ToolAction::Clear => {
                 self.work = Work::Empty;
                 self.trouble = None;
@@ -413,6 +520,30 @@ impl Panel for ToolsPanel {
             }
             News::Progress { job, part } => self.on_progress(*job, *part),
             News::Converted { job, outcome } => self.on_converted(*job, outcome),
+            News::ToolchainDone(res) => {
+                let (glyph, title, detail) = match res {
+                    Ok(msg) => (GLYPH_DONE, tr("Tools ready"), msg.clone()),
+                    Err(err) => (GLYPH_TROUBLE, tr("Tool install failed"), err.clone()),
+                };
+                self.popups.push(PopupKind::Note { glyph, title: title.into(), detail });
+                true
+            }
+            News::WebDownload(res) => {
+                let (glyph, title, detail) = match res {
+                    Ok(path) => (GLYPH_DONE, tr("Downloaded"), file_name(&path.to_string_lossy())),
+                    Err(err) => (GLYPH_TROUBLE, tr("Download failed"), err.clone()),
+                };
+                self.popups.push(PopupKind::Note { glyph, title: title.into(), detail });
+                true
+            }
+            News::ActionDone(res) => {
+                let (glyph, title, detail) = match res {
+                    Ok(msg) => (GLYPH_DONE, tr("Done"), msg.clone()),
+                    Err(err) => (GLYPH_TROUBLE, tr("Action failed"), err.clone()),
+                };
+                self.popups.push(PopupKind::Note { glyph, title: title.into(), detail });
+                true
+            }
         }
     }
 

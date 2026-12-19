@@ -679,3 +679,20 @@ Player doesn't report progress	Oynatıcı ilerleme bilgisi bildirmiyor
 Add apps (.exe/.lnk) or web links with + App / + Link	+ App / + Link ile uygulama (.exe/.lnk) veya web bağlantısı ekleyin
 Apps	Uygulamalar
 Kortex Settings	Kortex Ayarları
+Action failed	İşlem başarısız
+Done	Tamamlandı
+Download failed	İndirme başarısız
+Downloaded	İndirildi
+Downloading	İndiriliyor
+Downloading FFmpeg, yt-dlp, ExifTool in background	FFmpeg, yt-dlp, ExifTool arka planda indiriliyor
+Global drag wheel	Genel sürükleme çarkı
+Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel	Dosyaları sürüklerken Shift, Ctrl veya Alt basılı tutarak çarkı açın
+Install tools	Araçları kur
+Installing tools	Araçlar kuruluyor
+Merge PDF	PDF Birleştir
+Read QR	QR Oku
+Split PDF	PDF Böl
+Strip Meta	Metadata Sil
+Tool install failed	Araç kurulumu başarısız
+Tools ready	Araçlar hazır
+Zip	Ziple

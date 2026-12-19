@@ -483,6 +483,7 @@ pub fn pages() -> Vec<Page> {
                     ),
                     row(k!("Copy screenshots"), k!("Ready to paste; each one is saved in your Screenshots folder too"), toggle("screenshots", "copy", |c| c.screenshots.copy)),
                     row(k!("Preview files with Space"), k!("In Explorer and on the desktop; arrow keys go on, Space or Esc closes"), toggle("preview", "enabled", |c| c.preview.enabled)).apart(),
+                    row(k!("Global drag wheel"), k!("Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel"), toggle("wheel", "enabled", |c| c.wheel.enabled)),
                     row(
                         k!("Temperature"),
                         k!("For the weather in the Widgets tab"),

@@ -37,6 +37,7 @@ mod tools;
 mod ui;
 mod update;
 mod wallpaper;
+mod wheel;
 mod widgets;
 mod window;
 

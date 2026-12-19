@@ -217,6 +217,7 @@ pub struct App {
     refused: Refused,
     preview: Option<Preview>,
     picker: Option<Picker>,
+    wheel: Option<crate::wheel::hook::WheelMonitor>,
     /// The screenshot waiting for the island to close is of the whole screen.
     shot_whole: bool,
     /// The calendar was opened for want of music, not picked.
@@ -460,7 +461,7 @@ impl App {
         let mut app = App {
             cfg: ConfigHolder { current: cfg },
             config_text: read_config_text(),
-            tx,
+            tx: tx.clone(),
             rx,
             dev,
             visual,
@@ -516,6 +517,7 @@ impl App {
             refused: Refused::default(),
             preview: None,
             picker: None,
+            wheel: crate::wheel::hook::WheelMonitor::new(tx.clone()),
             shot_whole: false,
             stood_in: false,
             tray,
@@ -619,6 +621,7 @@ impl App {
             let key = match job {
                 Job::Search if has(PanelId::Search) => self.cfg.current.search.key,
                 Job::Screenshot if has(PanelId::Tools) => self.cfg.current.screenshots.key,
+                Job::WebDownload if !self.paused && self.presence != Presence::Hidden => self.cfg.current.webdl.key,
                 _ => Default::default(),
             };
             if !self.hotkeys.set(hwnd, job, key) {
@@ -708,7 +711,12 @@ impl App {
                 log::debug(&format!("screenshot not kept: {e}"));
                 self.note(tools::panel::GLYPH_TROUBLE, tr("No screenshot"), tr("It couldn't be saved"));
             }
-            News::Shots(_) | News::Progress { .. } | News::Converted { .. } => {}
+            News::Shots(_)
+            | News::Progress { .. }
+            | News::Converted { .. }
+            | News::ToolchainDone(_)
+            | News::WebDownload(_)
+            | News::ActionDone(_) => {}
         }
     }
 
@@ -2199,6 +2207,11 @@ impl App {
                 match Job::from_id(wparam.0) {
                     Some(Job::Search) if self.picker.is_none() => self.toggle_search(),
                     Some(Job::Screenshot) => self.take_shot(false),
+                    Some(Job::WebDownload) if !self.paused && self.presence != Presence::Hidden => {
+                        let text = crate::clipboard::watch::read_text(self.hwnd()).unwrap_or_default();
+                        self.note(tools::panel::GLYPH_SHOT, tr("Downloading"), &text);
+                        tools::webdl::download_from_text(&text, self.tx.clone());
+                    }
                     _ => {}
                 }
                 Some(LRESULT(0))
@@ -2341,6 +2354,9 @@ impl App {
             }
             WM_TIMER if wparam.0 == TIMER_POLL => {
                 self.on_poll();
+                if let Some(w) = &self.wheel {
+                    w.tick(self.cfg.current.wheel.enabled, self.paused || self.presence == Presence::Hidden);
+                }
                 Some(LRESULT(0))
             }
             WM_TIMER if wparam.0 == TIMER_POPUP => {

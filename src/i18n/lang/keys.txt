@@ -8,6 +8,7 @@ A thin strip at the end of the dock
 About this PC
 Accent colour
 Accessibility
+Action failed
 Activation
 Add a reminder, e.g. Meeting 15:30
 Add a time, like 6pm or tomorrow
@@ -115,7 +116,12 @@ Desktop PCs only
 Disconnect
 Disconnected
 Display
+Done
 Down and up beside the icon, every second
+Download failed
+Downloaded
+Downloading
+Downloading FFmpeg, yt-dlp, ExifTool in background
 Drag all
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
 Drive {}
@@ -167,6 +173,7 @@ General
 Get LibreOffice
 GitHub couldn't be asked
 Glass
+Global drag wheel
 Google Calendar, Outlook or Todoist, by their secret link
 Graphite
 Hang from the edge like the notch, or float above it
@@ -179,6 +186,7 @@ Hidden on screen and encrypted for your Windows account
 Hide in fullscreen
 Hide the dock
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
+Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel
 Hold it down and drag
 How fast the dock moves
 How large the app icons are
@@ -196,8 +204,10 @@ In Explorer and on the desktop; arrow keys go on, Space or Esc closes
 In {} days
 Install
 Install and restart
+Install tools
 Install update
 Installed apps
+Installing tools
 Installing. Windows asks for your permission for notifications…
 Installing…
 Into Word it needs Office or LibreOffice
@@ -251,6 +261,7 @@ Make them… (one PDF for all)
 Maximised and snapped windows stop below it
 Measuring…
 Memory
+Merge PDF
 Microphone
 Microphone in use
 Microphone is muted
@@ -404,6 +415,7 @@ Quick settings button
 Quit
 RAM
 Rain
+Read QR
 Ready to paste; each one is saved in your Screenshots folder too
 Recent
 Recovery
@@ -464,6 +476,7 @@ Sound on the dock
 Sound output
 Space between an island dock and the screen edge
 Speakers
+Split PDF
 Start
 Start at the top and add below, or centred along the side
 Start button
@@ -476,6 +489,7 @@ Sticky keys
 Sticky keys aren't available
 Stopped; the rest wasn't converted
 Storage
+Strip Meta
 Sunset
 Support PixelPerch
 Synced lyrics
@@ -542,7 +556,9 @@ To {}  ·  {}%
 Today
 Today {} to {}
 Tomorrow
+Tool install failed
 Tools
+Tools ready
 Top
 Touchpad
 Town or city
@@ -638,6 +654,7 @@ You're all caught up
 Your calendars
 Your info
 Your {} minute timer
+Zip
 admin
 min
 not on this PC yet

@@ -795,6 +795,32 @@ impl Default for ScreenshotsCfg {
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
+pub struct WebDlCfg {
+    /// Downloads a copied media link (`Ctrl+Shift+D`).
+    pub key: Hotkey,
+}
+
+impl Default for WebDlCfg {
+    fn default() -> Self {
+        Self { key: Hotkey::parse("ctrl+shift+d").unwrap_or_default() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct WheelCfg {
+    /// Shows the radial wheel while dragging files with Shift / Ctrl / Alt.
+    pub enabled: bool,
+}
+
+impl Default for WheelCfg {
+    fn default() -> Self {
+        Self { enabled: true }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
 pub struct Config {
     pub general: General,
     pub island: IslandCfg,
@@ -815,6 +841,8 @@ pub struct Config {
     pub search: SearchCfg,
     pub preview: PreviewCfg,
     pub screenshots: ScreenshotsCfg,
+    pub webdl: WebDlCfg,
+    pub wheel: WheelCfg,
 }
 
 impl Default for Config {
@@ -837,6 +865,8 @@ impl Default for Config {
             search: SearchCfg::default(),
             preview: PreviewCfg::default(),
             screenshots: ScreenshotsCfg::default(),
+            webdl: WebDlCfg::default(),
+            wheel: WheelCfg::default(),
         };
         c.add_builtin_themes();
         c
