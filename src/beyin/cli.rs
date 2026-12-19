@@ -61,12 +61,16 @@ fn beyin_script(vault: &str) -> Result<PathBuf, String> {
     Ok(script)
 }
 
-fn run_python(args: &[&str]) -> Result<String, String> {
-    let out = Command::new("python")
-        .args(args)
-        .creation_flags(CREATE_NO_WINDOW)
-        .output()
-        .map_err(|e| format!("Failed to run python: {e}"))?;
+fn run_python(args: &[&str], cwd: Option<&str>) -> Result<String, String> {
+    let mut cmd = Command::new("python");
+    cmd.args(args)
+        .env("PYTHONUTF8", "1")
+        .env("PYTHONIOENCODING", "utf-8")
+        .creation_flags(CREATE_NO_WINDOW);
+    if let Some(dir) = cwd {
+        cmd.current_dir(dir);
+    }
+    let out = cmd.output().map_err(|e| format!("Failed to run python: {e}"))?;
     let stdout = String::from_utf8_lossy(&out.stdout).to_string();
     let stderr = String::from_utf8_lossy(&out.stderr).to_string();
     if !out.status.success() && stdout.trim().is_empty() {
@@ -146,7 +150,7 @@ pub fn slugify(title: &str) -> String {
 pub fn doctor(vault: &str) -> Result<DoctorSummary, String> {
     let script = beyin_script(vault)?;
     let s = script.to_string_lossy();
-    let raw = run_python(&[&s, "--vault", vault, "doctor", "--json"])?;
+    let raw = run_python(&[&s, "--vault", vault, "doctor", "--json"], None)?;
     parse_doctor_json(&raw)
 }
 
@@ -157,14 +161,14 @@ pub fn search(vault: &str, query: &str) -> Result<Vec<SearchHit>, String> {
     }
     let script = beyin_script(vault)?;
     let s = script.to_string_lossy();
-    let raw = run_python(&[&s, "--vault", vault, "context", q, "--compact-json"])?;
+    let raw = run_python(&[&s, "--vault", vault, "context", q, "--compact-json"], None)?;
     parse_context_json(&raw)
 }
 
 pub fn recap(vault: &str) -> Result<Vec<ReceiptItem>, String> {
     let script = beyin_script(vault)?;
     let s = script.to_string_lossy();
-    let raw = run_python(&[&s, "--vault", vault, "recap", "--json"])?;
+    let raw = run_python(&[&s, "--vault", vault, "recap", "--json"], None)?;
     parse_recap_json(&raw)
 }
 
@@ -175,14 +179,14 @@ pub fn capture(vault: &str, text: &str) -> Result<String, String> {
     }
     let script = beyin_script(vault)?;
     let s = script.to_string_lossy();
-    let _raw = run_python(&[&s, "yakala", "ekle", t, "--json"])?;
+    let _raw = run_python(&[&s, "yakala", "ekle", t, "--json"], Some(vault))?;
     Ok(format!("Captured: {}", t.chars().take(48).collect::<String>()))
 }
 
 pub fn sync(vault: &str) -> Result<String, String> {
     let script = beyin_script(vault)?;
     let s = script.to_string_lossy();
-    let _raw = run_python(&[&s, "--vault", vault, "sync", "--json"])?;
+    let _raw = run_python(&[&s, "--vault", vault, "sync", "--json"], None)?;
     Ok("Beyin vault synced".into())
 }
 
@@ -211,7 +215,7 @@ pub fn create_task(vault: &str, title: &str) -> Result<String, String> {
     std::fs::write(&tmp, spec.to_string()).map_err(|e| e.to_string())?;
     let s = script.to_string_lossy();
     let tmp_s = tmp.to_string_lossy().to_string();
-    let res = run_python(&[&s, "--vault", vault, "task-create", "--file", &tmp_s, "--json"]);
+    let res = run_python(&[&s, "--vault", vault, "task-create", "--file", &tmp_s, "--json"], None);
     let _ = std::fs::remove_file(&tmp);
     res.map(|_| format!("Task created: {}", t.chars().take(40).collect::<String>()))
 }
@@ -220,6 +224,8 @@ pub fn open_web_ui(vault: &str) {
     if let Ok(script) = beyin_script(vault) {
         let _ = Command::new("python")
             .args([script.to_string_lossy().as_ref(), "--vault", vault, "web", "ac"])
+            .env("PYTHONUTF8", "1")
+            .env("PYTHONIOENCODING", "utf-8")
             .creation_flags(CREATE_NO_WINDOW)
             .spawn();
     }

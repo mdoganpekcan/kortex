@@ -46,6 +46,7 @@ struct OrgState {
     pages: Vec<PageEntry>,
     selected: usize,
     tx: EventSender,
+    rt: Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)>,
 }
 
 thread_local! {
@@ -76,6 +77,7 @@ pub fn open(path: &Path, tx: EventSender) {
                 pages,
                 selected: 0,
                 tx,
+                rt: None,
             });
         });
 
@@ -213,16 +215,8 @@ fn save_org(st: &OrgState) {
     st.tx.send(AppEvent::Tool(News::ActionDone(res)));
 }
 
-fn paint_org(hwnd: HWND) {
-    let Ok(dev) = RenderDevice::new() else { return };
-    let mut rc = RECT::default();
-    unsafe {
-        if GetClientRect(hwnd, &mut rc).is_err() {
-            return;
-        }
-    }
-    let w = (rc.right - rc.left).max(1) as u32;
-    let h = (rc.bottom - rc.top).max(1) as u32;
+fn create_org_rt(hwnd: HWND, w: u32, h: u32) -> Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)> {
+    let dev = RenderDevice::new().ok()?;
     let props = D2D1_RENDER_TARGET_PROPERTIES {
         r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
         pixelFormat: D2D1_PIXEL_FORMAT { format: DXGI_FORMAT_B8G8R8A8_UNORM, alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED },
@@ -236,13 +230,27 @@ fn paint_org(hwnd: HWND) {
         pixelSize: D2D_SIZE_U { width: w, height: h },
         presentOptions: D2D1_PRESENT_OPTIONS_NONE,
     };
-    let Ok(rt): windows::core::Result<ID2D1HwndRenderTarget> = (unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }) else {
-        return;
-    };
+    let rt: ID2D1HwndRenderTarget = unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }.ok()?;
+    Some((dev, rt, w, h))
+}
 
-    ACTIVE.with_borrow(|slot| {
-        let Some(st) = slot.as_ref() else { return };
-        unsafe {
+fn paint_org(hwnd: HWND) {
+    let mut rc = RECT::default();
+    unsafe {
+        if GetClientRect(hwnd, &mut rc).is_err() {
+            return;
+        }
+    }
+    let w = (rc.right - rc.left).max(1) as u32;
+    let h = (rc.bottom - rc.top).max(1) as u32;
+
+    ACTIVE.with_borrow_mut(|slot| {
+        let Some(st) = slot.as_mut() else { return };
+        if st.rt.as_ref().is_none_or(|(_, _, rw, rh)| *rw != w || *rh != h) {
+            st.rt = create_org_rt(hwnd, w, h);
+        }
+        let Some((dev, rt, _, _)) = st.rt.as_ref() else { return };
+        let end_res = unsafe {
             rt.BeginDraw();
             rt.Clear(Some(&D2D1_COLOR_F { r: 0.08, g: 0.09, b: 0.11, a: 1.0 }));
             if let Ok(bar_b) = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.14, g: 0.16, b: 0.20, a: 1.0 }, None)
@@ -282,7 +290,10 @@ fn paint_org(hwnd: HWND) {
                     rt.DrawText(&tw, &fmt, &D2D_RECT_F { top: ry + 6.0, ..rr }, if is_sel { &dark_b } else { &txt_b }, Default::default(), Default::default());
                 }
             }
-            let _ = rt.EndDraw(None, None);
+            rt.EndDraw(None, None)
+        };
+        if end_res.is_err() {
+            st.rt = None;
         }
     });
 }

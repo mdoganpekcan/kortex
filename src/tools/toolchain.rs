@@ -141,6 +141,22 @@ fn find_file_recursive(root: &Path, name: &str) -> Option<PathBuf> {
     None
 }
 
+fn find_dir_recursive(root: &Path, name: &str) -> Option<PathBuf> {
+    let entries = std::fs::read_dir(root).ok()?;
+    for entry in entries.flatten() {
+        let p = entry.path();
+        if p.is_dir() {
+            if p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(name)) {
+                return Some(p);
+            }
+            if let Some(found) = find_dir_recursive(&p, name) {
+                return Some(found);
+            }
+        }
+    }
+    None
+}
+
 /// Downloads missing tools into `data/tools/` in a background thread.
 pub fn install_missing(tx: EventSender) {
     if INSTALLING.swap(true, Ordering::SeqCst) {
@@ -221,15 +237,10 @@ fn install_exiftool(net: &Net, dir: &Path) -> Result<(), String> {
     tar_extract(&zip_path, &stage)?;
     if let Some(exe) = find_file_recursive(&stage, "exiftool(-k).exe").or_else(|| find_file_recursive(&stage, "exiftool.exe")) {
         std::fs::copy(exe, dir.join("exiftool.exe")).map_err(|e| e.to_string())?;
-        if let Some(files_dir) = find_file_recursive(&stage, "exiftool_files").or_else(|| {
-            std::fs::read_dir(&stage).ok()?.flatten().map(|e| e.path()).find(|p| p.is_dir())
-        }) {
-            let sub = files_dir.join("exiftool_files");
-            if sub.is_dir() {
-                let target_sub = dir.join("exiftool_files");
-                let _ = std::fs::remove_dir_all(&target_sub);
-                let _ = copy_dir_all(&sub, &target_sub);
-            }
+        if let Some(sub) = find_dir_recursive(&stage, "exiftool_files") {
+            let target_sub = dir.join("exiftool_files");
+            let _ = std::fs::remove_dir_all(&target_sub);
+            let _ = copy_dir_all(&sub, &target_sub);
         }
     }
     let _ = std::fs::remove_dir_all(&stage);

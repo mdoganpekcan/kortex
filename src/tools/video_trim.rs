@@ -19,7 +19,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, GetClientRect, RegisterClassW, SW_SHOWNORMAL, ShowWindow,
     WM_DESTROY, WM_ERASEBKGND, WM_KEYDOWN, WM_LBUTTONDOWN, WM_PAINT, WNDCLASSW, WS_OVERLAPPEDWINDOW, WS_VISIBLE,
 };
-use windows::core::{PCWSTR, Result, w};
+use windows::core::{PCWSTR, w};
 
 use super::News;
 use super::convert::free_name;
@@ -108,6 +108,7 @@ struct TrimData {
     path: PathBuf,
     tx: EventSender,
     range: TrimRange,
+    rt: Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)>,
 }
 
 thread_local! {
@@ -146,7 +147,7 @@ pub fn open(path: &Path, tx: EventSender) {
             return;
         };
         ACTIVE.with_borrow_mut(|slot| {
-            *slot = Some(TrimData { path, tx, range: TrimRange::new(duration) });
+            *slot = Some(TrimData { path, tx, range: TrimRange::new(duration), rt: None });
         });
         let _ = ShowWindow(hwnd, SW_SHOWNORMAL);
         let _ = windows::Win32::Graphics::Gdi::InvalidateRect(Some(hwnd), None, false);
@@ -268,16 +269,8 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
     }
 }
 
-fn paint_trim(hwnd: HWND) {
-    let Ok(dev) = RenderDevice::new() else { return };
-    let mut rc = windows::Win32::Foundation::RECT::default();
-    unsafe {
-        if GetClientRect(hwnd, &mut rc).is_err() {
-            return;
-        }
-    }
-    let w = (rc.right - rc.left).max(1) as u32;
-    let h = (rc.bottom - rc.top).max(1) as u32;
+fn create_trim_rt(hwnd: HWND, w: u32, h: u32) -> Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)> {
+    let dev = RenderDevice::new().ok()?;
     let props = D2D1_RENDER_TARGET_PROPERTIES {
         r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
         pixelFormat: D2D1_PIXEL_FORMAT { format: DXGI_FORMAT_B8G8R8A8_UNORM, alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED },
@@ -291,13 +284,27 @@ fn paint_trim(hwnd: HWND) {
         pixelSize: D2D_SIZE_U { width: w, height: h },
         presentOptions: D2D1_PRESENT_OPTIONS_NONE,
     };
-    let Ok(rt): Result<ID2D1HwndRenderTarget> = (unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }) else {
-        return;
-    };
+    let rt: ID2D1HwndRenderTarget = unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }.ok()?;
+    Some((dev, rt, w, h))
+}
 
-    ACTIVE.with_borrow(|slot| {
-        let Some(d) = slot.as_ref() else { return };
-        unsafe {
+fn paint_trim(hwnd: HWND) {
+    let mut rc = windows::Win32::Foundation::RECT::default();
+    unsafe {
+        if GetClientRect(hwnd, &mut rc).is_err() {
+            return;
+        }
+    }
+    let w = (rc.right - rc.left).max(1) as u32;
+    let h = (rc.bottom - rc.top).max(1) as u32;
+
+    ACTIVE.with_borrow_mut(|slot| {
+        let Some(d) = slot.as_mut() else { return };
+        if d.rt.as_ref().is_none_or(|(_, _, rw, rh)| *rw != w || *rh != h) {
+            d.rt = create_trim_rt(hwnd, w, h);
+        }
+        let Some((dev, rt, _, _)) = d.rt.as_ref() else { return };
+        let end_res = unsafe {
             rt.BeginDraw();
             rt.Clear(Some(&D2D1_COLOR_F { r: 0.09, g: 0.10, b: 0.12, a: 1.0 }));
             if let Ok(bg_b) = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.18, g: 0.20, b: 0.24, a: 1.0 }, None)
@@ -342,7 +349,10 @@ fn paint_trim(hwnd: HWND) {
                     rt.DrawText(&lw, &fmt, &D2D_RECT_F { top: r.top + 8.0, ..r }, &txt_b, Default::default(), Default::default());
                 }
             }
-            let _ = rt.EndDraw(None, None);
+            rt.EndDraw(None, None)
+        };
+        if end_res.is_err() {
+            d.rt = None;
         }
     });
 }

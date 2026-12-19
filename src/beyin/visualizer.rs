@@ -16,7 +16,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, GetClientRect, RegisterClassW, SW_SHOWNORMAL, ShowWindow,
     WM_DESTROY, WM_ERASEBKGND, WM_KEYDOWN, WM_LBUTTONDOWN, WM_MOUSEWHEEL, WM_PAINT, WNDCLASSW, WS_OVERLAPPEDWINDOW, WS_VISIBLE,
 };
-use windows::core::{PCWSTR, Result, w};
+use windows::core::{PCWSTR, w};
 
 use super::News;
 use super::cli::{self, DoctorSummary, ReceiptItem, VaultSnapshot};
@@ -46,6 +46,7 @@ struct VizState {
     doctor: Option<DoctorSummary>,
     receipts: Vec<ReceiptItem>,
     snapshot: VaultSnapshot,
+    rt: Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)>,
 }
 
 thread_local! {
@@ -84,6 +85,7 @@ pub fn open(vault: String, tx: EventSender, doctor: Option<DoctorSummary>, recei
                 doctor,
                 receipts,
                 snapshot,
+                rt: None,
             });
         });
         let _ = ShowWindow(hwnd, SW_SHOWNORMAL);
@@ -169,16 +171,8 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
     }
 }
 
-fn paint_viz(hwnd: HWND) {
-    let Ok(dev) = RenderDevice::new() else { return };
-    let mut rc = windows::Win32::Foundation::RECT::default();
-    unsafe {
-        if GetClientRect(hwnd, &mut rc).is_err() {
-            return;
-        }
-    }
-    let w = (rc.right - rc.left).max(1) as u32;
-    let h = (rc.bottom - rc.top).max(1) as u32;
+fn create_viz_rt(hwnd: HWND, w: u32, h: u32) -> Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)> {
+    let dev = RenderDevice::new().ok()?;
     let props = D2D1_RENDER_TARGET_PROPERTIES {
         r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
         pixelFormat: D2D1_PIXEL_FORMAT { format: DXGI_FORMAT_B8G8R8A8_UNORM, alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED },
@@ -192,13 +186,27 @@ fn paint_viz(hwnd: HWND) {
         pixelSize: D2D_SIZE_U { width: w, height: h },
         presentOptions: D2D1_PRESENT_OPTIONS_NONE,
     };
-    let Ok(rt): Result<ID2D1HwndRenderTarget> = (unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }) else {
-        return;
-    };
+    let rt: ID2D1HwndRenderTarget = unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }.ok()?;
+    Some((dev, rt, w, h))
+}
 
-    VIZ.with_borrow(|slot| {
-        let Some(st) = slot.as_ref() else { return };
-        unsafe {
+fn paint_viz(hwnd: HWND) {
+    let mut rc = windows::Win32::Foundation::RECT::default();
+    unsafe {
+        if GetClientRect(hwnd, &mut rc).is_err() {
+            return;
+        }
+    }
+    let w = (rc.right - rc.left).max(1) as u32;
+    let h = (rc.bottom - rc.top).max(1) as u32;
+
+    VIZ.with_borrow_mut(|slot| {
+        let Some(st) = slot.as_mut() else { return };
+        if st.rt.as_ref().is_none_or(|(_, _, rw, rh)| *rw != w || *rh != h) {
+            st.rt = create_viz_rt(hwnd, w, h);
+        }
+        let Some((dev, rt, _, _)) = st.rt.as_ref() else { return };
+        let end_res = unsafe {
             rt.BeginDraw();
             rt.Clear(Some(&D2D1_COLOR_F { r: 0.08, g: 0.09, b: 0.11, a: 1.0 }));
             if let Ok(side_b) = rt.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.11, g: 0.12, b: 0.15, a: 1.0 }, None)
@@ -304,7 +312,10 @@ fn paint_viz(hwnd: HWND) {
                     rt.DrawText(&bw, &body_fmt, &content_r, &sub_b, Default::default(), Default::default());
                 }
             }
-            let _ = rt.EndDraw(None, None);
+            rt.EndDraw(None, None)
+        };
+        if end_res.is_err() {
+            st.rt = None;
         }
     });
 }

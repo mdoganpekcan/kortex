@@ -20,12 +20,11 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WM_DESTROY, WM_ERASEBKGND, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_PAINT, WNDCLASSW,
     WS_OVERLAPPEDWINDOW, WS_VISIBLE,
 };
-use windows::core::{PCWSTR, Result, w};
+use windows::core::{PCWSTR, w};
 
 use super::News;
 use super::convert::free_name;
 use crate::events::{AppEvent, EventSender};
-use crate::log;
 use crate::render::device::RenderDevice;
 use crate::render::image::decode_pixels;
 use crate::render::picture;
@@ -208,6 +207,7 @@ struct WindowData {
     state: EditorState,
     drag_start: Option<(i32, i32)>,
     drag_cur: Option<(i32, i32)>,
+    rt: Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)>,
 }
 
 thread_local! {
@@ -263,6 +263,7 @@ pub fn open(path: &Path, tx: EventSender) {
                 state: EditorState::new(w, h),
                 drag_start: None,
                 drag_cur: None,
+                rt: None,
             });
         });
         let _ = ShowWindow(hwnd, SW_SHOWNORMAL);
@@ -437,19 +438,8 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
     }
 }
 
-fn paint_editor(hwnd: HWND) {
-    let Ok(dev) = RenderDevice::new() else {
-        log::debug("image_editor: RenderDevice unavailable");
-        return;
-    };
-    let mut rc = windows::Win32::Foundation::RECT::default();
-    unsafe {
-        if GetClientRect(hwnd, &mut rc).is_err() {
-            return;
-        }
-    }
-    let w = (rc.right - rc.left).max(1) as u32;
-    let h = (rc.bottom - rc.top).max(1) as u32;
+fn create_editor_rt(hwnd: HWND, w: u32, h: u32) -> Option<(RenderDevice, ID2D1HwndRenderTarget, u32, u32)> {
+    let dev = RenderDevice::new().ok()?;
     let props = D2D1_RENDER_TARGET_PROPERTIES {
         r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
         pixelFormat: D2D1_PIXEL_FORMAT { format: DXGI_FORMAT_B8G8R8A8_UNORM, alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED },
@@ -463,14 +453,28 @@ fn paint_editor(hwnd: HWND) {
         pixelSize: D2D_SIZE_U { width: w, height: h },
         presentOptions: D2D1_PRESENT_OPTIONS_NONE,
     };
-    let Ok(rt): Result<ID2D1HwndRenderTarget> = (unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }) else {
-        return;
-    };
+    let rt: ID2D1HwndRenderTarget = unsafe { dev.d2d_factory.CreateHwndRenderTarget(&props, &hwnd_props) }.ok()?;
+    Some((dev, rt, w, h))
+}
 
-    ACTIVE.with_borrow(|slot| {
-        let Some(d) = slot.as_ref() else { return };
+fn paint_editor(hwnd: HWND) {
+    let mut rc = windows::Win32::Foundation::RECT::default();
+    unsafe {
+        if GetClientRect(hwnd, &mut rc).is_err() {
+            return;
+        }
+    }
+    let w = (rc.right - rc.left).max(1) as u32;
+    let h = (rc.bottom - rc.top).max(1) as u32;
+
+    ACTIVE.with_borrow_mut(|slot| {
+        let Some(d) = slot.as_mut() else { return };
+        if d.rt.as_ref().is_none_or(|(_, _, rw, rh)| *rw != w || *rh != h) {
+            d.rt = create_editor_rt(hwnd, w, h);
+        }
+        let Some((dev, rt, _, _)) = d.rt.as_ref() else { return };
         let (pw, ph, preview_bgra) = d.state.apply_to_bgra(&d.bgra);
-        unsafe {
+        let end_res = unsafe {
             rt.BeginDraw();
             rt.Clear(Some(&D2D1_COLOR_F { r: 0.09, g: 0.10, b: 0.12, a: 1.0 }));
 
@@ -516,7 +520,10 @@ fn paint_editor(hwnd: HWND) {
                     rt.DrawRectangle(&sel, &hi_b, 2.0, None);
                 }
             }
-            let _ = rt.EndDraw(None, None);
+            rt.EndDraw(None, None)
+        };
+        if end_res.is_err() {
+            d.rt = None;
         }
     });
 }

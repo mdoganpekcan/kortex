@@ -102,11 +102,24 @@ pub fn join_videos(inputs: &[PathBuf]) -> Result<PathBuf, String> {
     Ok(out)
 }
 
+fn free_dir(parent: &Path, stem: &str) -> PathBuf {
+    let first = parent.join(stem);
+    if !first.exists() {
+        return first;
+    }
+    for n in 2..=999 {
+        let cand = parent.join(format!("{stem} ({n})"));
+        if !cand.exists() {
+            return cand;
+        }
+    }
+    parent.join(format!("{stem}_{}", std::process::id()))
+}
+
 pub fn video_snapshots(input: &Path) -> Result<PathBuf, String> {
     let dir = input.parent().ok_or_else(|| "No parent folder".to_string())?;
     let stem = input.file_stem().and_then(|s| s.to_str()).unwrap_or("video");
-    let out_dir = convert::free_name(dir, &format!("{stem}_snapshots"), "dir", Path::exists)
-        .with_extension("");
+    let out_dir = free_dir(dir, &format!("{stem}_snapshots"));
     std::fs::create_dir_all(&out_dir).map_err(|e| format!("Could not create folder: {e}"))?;
     let pattern = out_dir.join("frame_%03d.png");
     run_ffmpeg(&[
@@ -126,7 +139,7 @@ pub fn split_video(input: &Path) -> Result<PathBuf, String> {
     let dir = input.parent().ok_or_else(|| "No parent folder".to_string())?;
     let stem = input.file_stem().and_then(|s| s.to_str()).unwrap_or("video");
     let ext = input.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
-    let out_dir = dir.join(format!("{stem}_parts"));
+    let out_dir = free_dir(dir, &format!("{stem}_parts"));
     std::fs::create_dir_all(&out_dir).map_err(|e| format!("Could not create folder: {e}"))?;
     let pattern = out_dir.join(format!("{stem}_%03d.{ext}"));
     run_ffmpeg(&[
@@ -271,5 +284,14 @@ mod tests {
 
         let wav = out_path(p, "_waveform", Some("mp4")).unwrap();
         assert_eq!(wav, PathBuf::from(r"C:\tmp\demo_nonexistent_kortex_waveform.mp4"));
+    }
+
+    #[test]
+    fn free_dir_avoids_existing_folders() {
+        let root = std::env::temp_dir().join(format!("kortex-freedir-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("snaps")).unwrap();
+        assert_eq!(free_dir(&root, "snaps"), root.join("snaps (2)"));
+        let _ = std::fs::remove_dir_all(&root);
     }
 }
