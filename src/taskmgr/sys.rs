@@ -11,7 +11,7 @@ use windows::Win32::Foundation::{
 use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIFactory1};
 use windows::Win32::NetworkManagement::IpHelper::{FreeMibTable, GetIfTable2, MIB_IF_TABLE2};
 use windows::Win32::NetworkManagement::Ndis::IfOperStatusUp;
-use windows::Win32::Storage::FileSystem::{GetFileVersionInfoSizeW, GetFileVersionInfoW, VerQueryValueW};
+use windows::Win32::Storage::FileSystem::{GetDiskFreeSpaceExW, GetFileVersionInfoSizeW, GetFileVersionInfoW, VerQueryValueW};
 use windows::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryW};
 use windows::Win32::System::Performance::{
     PDH_FMT_COUNTERVALUE, PDH_FMT_COUNTERVALUE_ITEM_W, PDH_FMT_DOUBLE, PDH_HCOUNTER, PDH_HQUERY, PDH_MORE_DATA,
@@ -246,15 +246,25 @@ pub fn nvidia_luid() -> Option<u32> {
     })
 }
 
+#[repr(C)]
+#[derive(Default)]
+struct NvmlMemory {
+    total: u64,
+    free: u64,
+    used: u64,
+}
+
 type NvmlFn0 = unsafe extern "C" fn() -> i32;
 type NvmlHandle = unsafe extern "C" fn(u32, *mut *mut c_void) -> i32;
 type NvmlTemp = unsafe extern "C" fn(*mut c_void, u32, *mut u32) -> i32;
+type NvmlMemInfo = unsafe extern "C" fn(*mut c_void, *mut NvmlMemory) -> i32;
 
-/// NVIDIA temperature through nvml.dll, loaded at runtime.
+/// NVIDIA temperature and VRAM through nvml.dll, loaded at runtime.
 pub struct Nvml {
     lib: HMODULE,
     device: *mut c_void,
     temp: NvmlTemp,
+    mem: Option<NvmlMemInfo>,
     shutdown: NvmlFn0,
 }
 
@@ -275,6 +285,7 @@ impl Nvml {
             let init: NvmlFn0 = std::mem::transmute(GetProcAddress(lib, s!("nvmlInit_v2"))?);
             let handle: NvmlHandle = std::mem::transmute(GetProcAddress(lib, s!("nvmlDeviceGetHandleByIndex_v2"))?);
             let temp: NvmlTemp = std::mem::transmute(GetProcAddress(lib, s!("nvmlDeviceGetTemperature"))?);
+            let mem: Option<NvmlMemInfo> = GetProcAddress(lib, s!("nvmlDeviceGetMemoryInfo")).map(|p| std::mem::transmute(p));
             let shutdown: NvmlFn0 = std::mem::transmute(GetProcAddress(lib, s!("nvmlShutdown"))?);
             if init() != 0 {
                 return None;
@@ -284,7 +295,7 @@ impl Nvml {
                 shutdown();
                 return None;
             }
-            Some(Nvml { lib, device, temp, shutdown })
+            Some(Nvml { lib, device, temp, mem, shutdown })
         }
     }
 
@@ -293,6 +304,53 @@ impl Nvml {
         let mut t = 0u32;
         (unsafe { (self.temp)(self.device, NVML_TEMPERATURE_GPU, &mut t) } == 0).then_some(t)
     }
+
+    /// (used, total) GPU VRAM in bytes.
+    pub fn memory(&self) -> Option<(u64, u64)> {
+        let f = self.mem?;
+        let mut m = NvmlMemory::default();
+        (unsafe { f(self.device, &mut m) } == 0 && m.total > 0).then_some((m.used, m.total))
+    }
+}
+
+/// Fallback NVIDIA query via `nvidia-smi` (util %, temp °C, used bytes, total bytes).
+pub fn nvidia_smi_fallback() -> Option<(f32, u32, u64, u64)> {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    let out = std::process::Command::new("nvidia-smi")
+        .args(["--query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .ok()?;
+    if !out.status.success() {
+        return None;
+    }
+    let line = String::from_utf8_lossy(&out.stdout);
+    let first = line.lines().next()?.trim();
+    let cols: Vec<&str> = first.split(',').map(str::trim).collect();
+    if cols.len() < 4 {
+        return None;
+    }
+    let util = cols[0].parse::<f32>().ok()?;
+    let temp = cols[1].parse::<u32>().ok()?;
+    let used_mib = cols[2].parse::<u64>().ok()?;
+    let total_mib = cols[3].parse::<u64>().ok()?;
+    Some((util, temp, used_mib * 1024 * 1024, total_mib * 1024 * 1024))
+}
+
+/// (used, total) bytes on the system drive (`C:\`).
+pub fn disk_space() -> Option<(u64, u64)> {
+    let (mut avail, mut total, mut free) = (0u64, 0u64, 0u64);
+    unsafe { GetDiskFreeSpaceExW(w!("C:\\"), Some(&mut avail), Some(&mut total), Some(&mut free)) }.ok()?;
+    (total > 0).then_some((total.saturating_sub(free), total))
+}
+
+/// TCP handshake latency in milliseconds to `1.1.1.1:443`.
+pub fn ping_ms() -> Option<u32> {
+    let addr = std::net::SocketAddr::from(([1, 1, 1, 1], 443));
+    let t0 = std::time::Instant::now();
+    std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_millis(800)).ok()?;
+    Some(t0.elapsed().as_millis().min(u32::MAX as u128) as u32)
 }
 
 impl Drop for Nvml {

@@ -5,29 +5,33 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RET
 use super::News;
 use super::cli::{self, DoctorSummary, ReceiptItem, SearchHit};
 use super::visualizer;
+use crate::ai_sessions::{AiSession, SessionStatus};
 use crate::config::Rgba;
 use crate::events::AppEvent;
 use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::net;
-use crate::panels::{Ctx, Panel, PanelId};
+use crate::panels::{Ctx, Panel, PanelId, StripIndicator};
 use crate::popups::PopupKind;
 use crate::ui::field::Field;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
 const BAR_H: f32 = 28.0;
-const GAP: f32 = 6.0;
-const BTN_W: f32 = 72.0;
+const GAP: f32 = 5.0;
 const TILE_ALPHA: u8 = 0x14;
 const GLYPH_DONE: char = '\u{E73E}';
 const GLYPH_ERR: char = '\u{E783}';
+const GLYPH_AI: char = '\u{E99A}';
+const C_BUSY: Rgba = Rgba(0x5C, 0xE0, 0x8A, 0xFF);
+const C_ERR: Rgba = Rgba(0xFF, 0x5C, 0x5C, 0xFF);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
     Capture,
     Search,
     Task,
+    Ai,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -47,6 +51,7 @@ pub struct BeyinPanel {
     doctor: Option<DoctorSummary>,
     receipts: Vec<ReceiptItem>,
     hits: Vec<SearchHit>,
+    sessions: Vec<AiSession>,
     status_line: String,
     popups: Vec<PopupKind>,
 }
@@ -66,6 +71,7 @@ impl BeyinPanel {
             doctor: None,
             receipts: Vec::new(),
             hits: Vec::new(),
+            sessions: Vec::new(),
             status_line: String::new(),
             popups: Vec::new(),
         }
@@ -118,6 +124,7 @@ impl BeyinPanel {
                 });
                 self.field.text.clear();
             }
+            Mode::Ai => {}
         }
     }
 }
@@ -145,26 +152,80 @@ impl Panel for BeyinPanel {
         let pill_bg = Rgba(theme.text.0, theme.text.1, theme.text.2, TILE_ALPHA);
         let btn_st = TextStyle { size: 11.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
 
-        // Row 1: Mode buttons + Sync + Visualizer + Web
+        // Row 1: Mode buttons + Sync + Visualizer + Web (sized to fit labels inside 528 DIP)
         let mut x = area.x;
-        for (label, m) in [(tr("Capture"), Mode::Capture), (tr("Search"), Mode::Search), (tr("Task"), Mode::Task)] {
-            let r = RectF { x, y: area.y, w: BTN_W, h: BAR_H };
+        let max_x = area.x + area.w;
+        for (label, m) in [
+            (tr("Capture"), Mode::Capture),
+            (tr("Search"), Mode::Search),
+            (tr("Task"), Mode::Task),
+            (tr("AI"), Mode::Ai),
+        ] {
+            let w = (p.text_width(label, &btn_st).ceil() + 18.0).clamp(42.0, 96.0);
+            if x + w > max_x {
+                break;
+            }
+            let r = RectF { x, y: area.y, w, h: BAR_H };
             p.round_rect(r, 8.0, if self.mode == m { theme.accent } else { pill_bg });
             p.text(label, r, &btn_st);
             hits.push(HitRegion { rect: r, action: Action::Beyin(BeyinAction::SetMode(m)), drag: false });
-            x += BTN_W + GAP;
+            x += w + GAP;
         }
 
-        for (label, act, w) in [
-            (tr("Sync"), BeyinAction::Sync, 58.0),
-            (tr("Visualizer"), BeyinAction::OpenVisualizer, 86.0),
-            ("Web", BeyinAction::OpenWeb, 50.0),
+        for (label, act) in [
+            (tr("Sync"), BeyinAction::Sync),
+            (tr("Visualizer"), BeyinAction::OpenVisualizer),
+            ("Web", BeyinAction::OpenWeb),
         ] {
+            let w = (p.text_width(label, &btn_st).ceil() + 16.0).clamp(44.0, 110.0);
+            if x + w > max_x {
+                break;
+            }
             let r = RectF { x, y: area.y, w, h: BAR_H };
             p.round_rect(r, 8.0, pill_bg);
             p.text(label, r, &btn_st);
             hits.push(HitRegion { rect: r, action: Action::Beyin(act), drag: false });
             x += w + GAP;
+        }
+
+        let soft = TextStyle { size: 11.5, color: theme.subtext, ..TextStyle::default() };
+        let bold = TextStyle { size: 11.5, weight: 600, color: theme.text, ..TextStyle::default() };
+
+        if self.mode == Mode::Ai {
+            let list_y = area.y + BAR_H + 10.0;
+            let list_h = (area.y + area.h - list_y).max(0.0);
+            if self.sessions.is_empty() {
+                p.text(tr("No active AI coding sessions in the last 3 hours"), RectF { x: area.x, y: list_y, w: area.w, h: list_h }, &soft);
+                return;
+            }
+            for (i, s) in self.sessions.iter().take(5).enumerate() {
+                let ry = list_y + i as f32 * 28.0;
+                if ry + 26.0 > area.y + area.h {
+                    break;
+                }
+                let r = RectF { x: area.x, y: ry, w: area.w, h: 24.0 };
+                p.round_rect(r, 6.0, pill_bg);
+                let (st_label, st_color) = match s.status {
+                    SessionStatus::Busy => (tr("Working"), C_BUSY),
+                    SessionStatus::Done => (tr("Done"), theme.accent),
+                    SessionStatus::Failed => (tr("Failed"), C_ERR),
+                    SessionStatus::Idle => (tr("Idle"), theme.subtext),
+                };
+                let pill_w = (p.text_width(st_label, &TextStyle { size: 10.0, weight: 600, ..TextStyle::default() }).ceil() + 14.0).max(52.0);
+                let badge_rect = RectF { x: r.x + r.w - pill_w - 4.0, y: r.y + 4.0, w: pill_w, h: r.h - 8.0 };
+                p.round_rect(badge_rect, 5.0, Rgba(st_color.0, st_color.1, st_color.2, 0x30));
+                p.text(st_label, badge_rect, &TextStyle { size: 10.0, weight: 600, color: st_color, align: Align::Center, ..TextStyle::default() });
+
+                let meta = match (&s.model, &s.last_tool) {
+                    (Some(m), Some(t)) => format!(" · {m} · {t}"),
+                    (Some(m), None) => format!(" · {m}"),
+                    (None, Some(t)) => format!(" · {t}"),
+                    (None, None) => String::new(),
+                };
+                let line = format!("[{}] {}{meta}", s.badge(), s.title);
+                p.text(&line, RectF { x: r.x + 8.0, y: r.y, w: (badge_rect.x - r.x - 14.0).max(40.0), h: r.h }, &bold);
+            }
+            return;
         }
 
         // Row 2: Input field
@@ -175,6 +236,7 @@ impl Panel for BeyinPanel {
             Mode::Capture => tr("Quick capture note or URL (Enter)"),
             Mode::Search => tr("Search Second Brain vault (Enter)"),
             Mode::Task => tr("Create new task in Beyin (Enter)"),
+            Mode::Ai => "",
         };
         self.field.draw(p, RectF { x: fbox.x + 10.0, y: fbox.y, w: fbox.w - 20.0, h: fbox.h }, hint, 12.5);
         hits.push(HitRegion { rect: fbox, action: Action::Beyin(BeyinAction::FocusInput), drag: false });
@@ -182,8 +244,6 @@ impl Panel for BeyinPanel {
         // Row 3+: Search hits or vault summary
         let list_y = fy + 40.0;
         let list_h = (area.y + area.h - list_y).max(0.0);
-        let soft = TextStyle { size: 11.5, color: theme.subtext, ..TextStyle::default() };
-        let bold = TextStyle { size: 12.0, weight: 600, color: theme.text, ..TextStyle::default() };
 
         if self.mode == Mode::Search && !self.hits.is_empty() {
             for (i, h) in self.hits.iter().take(4).enumerate() {
@@ -215,7 +275,11 @@ impl Panel for BeyinPanel {
         match act {
             BeyinAction::SetMode(m) => {
                 self.mode = *m;
-                self.field.focus(ctx.hwnd);
+                if *m == Mode::Ai {
+                    self.field.release();
+                } else {
+                    self.field.focus(ctx.hwnd);
+                }
                 true
             }
             BeyinAction::FocusInput => {
@@ -253,6 +317,10 @@ impl Panel for BeyinPanel {
     }
 
     fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
+        if let AppEvent::AiSessions(list) = e {
+            self.sessions = list.clone();
+            return true;
+        }
         let AppEvent::Beyin(news) = e else { return false };
         match news {
             News::Doctor(Ok(d)) => {
@@ -312,6 +380,15 @@ impl Panel for BeyinPanel {
             return true;
         }
         false
+    }
+
+    fn strip_indicator(&self) -> Option<StripIndicator> {
+        let busy = self.sessions.iter().filter(|s| s.status.is_busy()).count();
+        (busy > 0).then(|| StripIndicator {
+            glyph: GLYPH_AI,
+            color: C_BUSY,
+            badge: Some(format!("{busy}")),
+        })
     }
 
     fn take_popups(&mut self) -> Vec<PopupKind> {

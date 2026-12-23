@@ -4,7 +4,7 @@
 use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RETURN};
 
 use super::{
-    AppEntry, add_entry, launch, load_entries, move_entry, pick_app_dialog, remove_entry, save_entries,
+    AppEntry, EntryKind, add_entry, launch, load_entries, move_entry, parse_deck_input, pick_app_dialog, remove_entry, save_entries,
 };
 use crate::config::Rgba;
 use crate::events::AppEvent;
@@ -17,7 +17,7 @@ use crate::ui::painter::{Align, Painter, TextStyle};
 
 const BAR_H: f32 = 28.0;
 const BAR_GAP: f32 = 8.0;
-const BTN_W: f32 = 74.0;
+const BTN_W: f32 = 68.0;
 const BTN_GAP: f32 = 6.0;
 const COLUMNS: usize = 5;
 const GAP: f32 = 8.0;
@@ -30,19 +30,29 @@ const CTRL_SZ: f32 = 16.0;
 
 const GLYPH_APP: char = '\u{E71D}';
 const GLYPH_SITE: char = '\u{E774}';
+const GLYPH_KEYS: char = '\u{E765}';
+const GLYPH_CMD: char = '\u{E756}';
+const GLYPH_OBS: char = '\u{E714}';
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum InputMode {
+    Link,
+    Action,
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum AppsAction {
     Launch(usize),
     PickApp,
     ToggleLinkInput,
+    ToggleActionInput,
     Move(usize, isize),
     Remove(usize),
 }
 
 pub struct AppsPanel {
     entries: Vec<AppEntry>,
-    adding_link: bool,
+    input_mode: Option<InputMode>,
     url_field: Field,
     loaded: bool,
 }
@@ -57,7 +67,7 @@ impl AppsPanel {
     pub fn new() -> Self {
         Self {
             entries: Vec::new(),
-            adding_link: false,
+            input_mode: None,
             url_field: Field::default(),
             loaded: false,
         }
@@ -83,23 +93,33 @@ impl AppsPanel {
         }
     }
 
-    fn submit_link(&mut self) {
+    fn submit_input(&mut self) {
         let raw = self.url_field.text.trim().to_string();
         if !raw.is_empty() {
-            let target = if raw.contains("://") { raw } else { format!("https://{raw}") };
-            if add_entry(&mut self.entries, &target, None) {
-                save_entries(&self.entries);
+            match self.input_mode {
+                Some(InputMode::Link) => {
+                    let target = if raw.contains("://") { raw } else { format!("https://{raw}") };
+                    if add_entry(&mut self.entries, &target, None) {
+                        save_entries(&self.entries);
+                    }
+                }
+                Some(InputMode::Action) => {
+                    if let Some((name, target)) = parse_deck_input(&raw) {
+                        if add_entry(&mut self.entries, &target, name.as_deref()) {
+                            save_entries(&self.entries);
+                        }
+                    }
+                }
+                None => {}
             }
         }
-        self.url_field.text.clear();
-        self.url_field.release();
-        self.adding_link = false;
+        self.cancel_input();
     }
 
-    fn cancel_link(&mut self) {
+    fn cancel_input(&mut self) {
         self.url_field.text.clear();
         self.url_field.release();
-        self.adding_link = false;
+        self.input_mode = None;
     }
 }
 
@@ -111,19 +131,19 @@ impl Panel for AppsPanel {
     fn on_open(&mut self, ctx: &mut Ctx) {
         self.entries = load_entries();
         self.loaded = true;
-        if self.entries.iter().any(|e| !e.is_url()) {
+        if self.entries.iter().any(|e| e.kind() == EntryKind::App) {
             crate::ui::app_icons::start(ctx.tx.clone());
         }
     }
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
-        if self.adding_link {
-            self.cancel_link();
+        if self.input_mode.is_some() {
+            self.cancel_input();
         }
     }
 
     fn holds_open(&self) -> bool {
-        self.adding_link
+        self.input_mode.is_some()
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
@@ -133,27 +153,38 @@ impl Panel for AppsPanel {
         let ctrl_bg = Rgba(theme.text.0, theme.text.1, theme.text.2, CTRL_ALPHA);
         let btn_style = TextStyle { size: 11.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
 
-        // Top toolbar: + App | + Link | inline URL input when active
+        // Top toolbar: + App | + Link | + Action | inline input when active
         let app_btn = RectF { x: area.x, y: area.y, w: BTN_W, h: BAR_H };
         p.round_rect(app_btn, 8.0, pill_bg);
         p.text("+ App", app_btn, &btn_style);
         hits.push(HitRegion { rect: app_btn, action: Action::Apps(AppsAction::PickApp), drag: false });
 
         let link_btn = RectF { x: app_btn.x + BTN_W + BTN_GAP, y: area.y, w: BTN_W, h: BAR_H };
-        p.round_rect(link_btn, 8.0, if self.adding_link { theme.accent } else { pill_bg });
+        p.round_rect(link_btn, 8.0, if self.input_mode == Some(InputMode::Link) { theme.accent } else { pill_bg });
         p.text("+ Link", link_btn, &btn_style);
         hits.push(HitRegion { rect: link_btn, action: Action::Apps(AppsAction::ToggleLinkInput), drag: false });
 
-        if self.adding_link {
-            let fx = link_btn.x + BTN_W + BTN_GAP;
+        let act_label = tr("+ Action");
+        let act_w = (p.text_width(act_label, &btn_style).ceil() + 14.0).max(BTN_W);
+        let act_btn = RectF { x: link_btn.x + BTN_W + BTN_GAP, y: area.y, w: act_w, h: BAR_H };
+        p.round_rect(act_btn, 8.0, if self.input_mode == Some(InputMode::Action) { theme.accent } else { pill_bg });
+        p.text(act_label, act_btn, &btn_style);
+        hits.push(HitRegion { rect: act_btn, action: Action::Apps(AppsAction::ToggleActionInput), drag: false });
+
+        if let Some(mode) = self.input_mode {
+            let fx = act_btn.x + act_w + BTN_GAP;
             let fw = (area.x + area.w - fx).max(80.0);
             let field_box = RectF { x: fx, y: area.y, w: fw, h: BAR_H };
             p.round_rect(field_box, 8.0, pill_bg);
+            let hint = match mode {
+                InputMode::Link => "https://...",
+                InputMode::Action => "Name=keys:ctrl+shift+m | cmd:...",
+            };
             self.url_field.draw(
                 p,
                 RectF { x: fx + 8.0, y: area.y, w: (fw - 16.0).max(10.0), h: BAR_H },
-                "https://...",
-                12.0,
+                hint,
+                11.5,
             );
         }
 
@@ -189,13 +220,15 @@ impl Panel for AppsPanel {
 
             let logo_y = r.y + 14.0;
             let logo = RectF { x: r.x + (r.w - LOGO) / 2.0, y: logo_y, w: LOGO, h: LOGO };
-            if entry.is_url() {
-                p.icon(GLYPH_SITE, logo, 20.0, theme.text);
-            } else {
-                match crate::ui::app_icons::get(&entry.target) {
+            match entry.kind() {
+                EntryKind::Url => p.icon(GLYPH_SITE, logo, 20.0, theme.text),
+                EntryKind::Keys => p.icon(GLYPH_KEYS, logo, 20.0, theme.accent),
+                EntryKind::Cmd | EntryKind::Ps => p.icon(GLYPH_CMD, logo, 20.0, theme.accent),
+                EntryKind::Obs => p.icon(GLYPH_OBS, logo, 20.0, theme.accent),
+                EntryKind::App => match crate::ui::app_icons::get(&entry.target) {
                     Some(bmp) => p.scaled_image(&bmp, logo),
                     None => p.icon(GLYPH_APP, logo, 20.0, theme.subtext),
-                }
+                },
             }
 
             p.text(
@@ -241,10 +274,20 @@ impl Panel for AppsPanel {
                 false
             }
             AppsAction::ToggleLinkInput => {
-                if self.adding_link {
-                    self.cancel_link();
+                if self.input_mode == Some(InputMode::Link) {
+                    self.cancel_input();
                 } else {
-                    self.adding_link = true;
+                    self.input_mode = Some(InputMode::Link);
+                    self.url_field.text.clear();
+                    self.url_field.focus(ctx.hwnd);
+                }
+                true
+            }
+            AppsAction::ToggleActionInput => {
+                if self.input_mode == Some(InputMode::Action) {
+                    self.cancel_input();
+                } else {
+                    self.input_mode = Some(InputMode::Action);
                     self.url_field.text.clear();
                     self.url_field.focus(ctx.hwnd);
                 }
@@ -286,7 +329,7 @@ impl Panel for AppsPanel {
     }
 
     fn on_char(&mut self, c: char, _ctx: &mut Ctx) -> bool {
-        if !self.adding_link {
+        if self.input_mode.is_none() {
             return false;
         }
         self.url_field.type_char(c);
@@ -294,15 +337,15 @@ impl Panel for AppsPanel {
     }
 
     fn on_key(&mut self, key: VIRTUAL_KEY, _ctx: &mut Ctx) -> bool {
-        if !self.adding_link {
+        if self.input_mode.is_none() {
             return false;
         }
         if key == VK_RETURN {
-            self.submit_link();
+            self.submit_input();
             return true;
         }
         if key == VK_ESCAPE {
-            self.cancel_link();
+            self.cancel_input();
             return true;
         }
         false

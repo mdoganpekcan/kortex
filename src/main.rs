@@ -6,6 +6,8 @@
 mod i18n;
 mod apps;
 mod app;
+mod ai_sessions;
+mod automation;
 mod autostart;
 mod beyin;
 mod calendar;
@@ -38,6 +40,7 @@ mod tools;
 mod ui;
 mod update;
 mod wallpaper;
+mod webhook;
 mod wheel;
 mod widgets;
 mod window;

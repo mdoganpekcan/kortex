@@ -218,6 +218,7 @@ pub struct App {
     preview: Option<Preview>,
     picker: Option<Picker>,
     wheel: Option<crate::wheel::hook::WheelMonitor>,
+    automation: crate::automation::Engine,
     /// The screenshot waiting for the island to close is of the whole screen.
     shot_whole: bool,
     /// The calendar was opened for want of music, not picked.
@@ -519,6 +520,7 @@ impl App {
             preview: None,
             picker: None,
             wheel: crate::wheel::hook::WheelMonitor::new(tx.clone()),
+            automation: crate::automation::Engine::default(),
             shot_whole: false,
             stood_in: false,
             tray,
@@ -542,6 +544,12 @@ impl App {
         }
         app.apply_autostart();
         app.look_at_wallpaper(false);
+        if app.cfg.current.webhook.enabled {
+            crate::webhook::start(app.cfg.current.webhook.port, app.tx.clone());
+        }
+        if app.cfg.current.ai_sessions.enabled {
+            crate::ai_sessions::start_watcher(app.tx.clone(), app.cfg.current.ai_sessions.notify_on_done);
+        }
         match update::finish() {
             Some(Finished::New) => app.note(GLYPH_UPDATE, tr("Updated"), &trf("This is PixelPerch {}", &[&env!("CARGO_PKG_VERSION")])),
             Some(Finished::Not) => app.push_popup(PopupKind::Error(tr("The update couldn't be put in place. Nothing has changed.").into())),
@@ -1549,6 +1557,9 @@ impl App {
             AppEvent::WifiChanged { name, connected } if self.cfg.current.popups.wifi => {
                 self.push_popup(PopupKind::Wifi { name, connected });
             }
+            AppEvent::Notify { glyph, title, detail } => {
+                self.note(glyph, &title, &detail);
+            }
             AppEvent::Media(_)
             | AppEvent::Lyrics { .. }
             | AppEvent::Weather { .. }
@@ -1559,6 +1570,7 @@ impl App {
             | AppEvent::Search(_)
             | AppEvent::AppsPicked(_)
             | AppEvent::Beyin(_)
+            | AppEvent::AiSessions(_)
             | AppEvent::TaskSample(_)
             | AppEvent::ClipboardChanged
             | AppEvent::Notifications(_)
@@ -1746,7 +1758,8 @@ impl App {
     /// Foreground hooks run only when something depends on them.
     fn update_foreground_watch(&self) {
         let i = &self.cfg.current.island;
-        if i.hide_in_fullscreen || i.dodge != Dodge::Off || taskbar::enabled() {
+        let a = &self.cfg.current.automation;
+        if i.hide_in_fullscreen || i.dodge != Dodge::Off || taskbar::enabled() || (a.enabled && !a.rules.is_empty()) {
             foreground::start(self.hwnd());
         } else {
             foreground::stop();
@@ -1761,6 +1774,12 @@ impl App {
     }
 
     fn on_foreground(&mut self) {
+        if self.cfg.current.automation.enabled && !self.cfg.current.automation.rules.is_empty() {
+            let exe = crate::automation::foreground_exe();
+            if let Some(rule) = self.automation.check(exe, &self.cfg.current.automation) {
+                self.apply_automation_rule(&rule);
+            }
+        }
         let new = self.compute_presence();
         if new == self.presence {
             return;
@@ -1786,6 +1805,37 @@ impl App {
 
     /// Cursor poll: hover dwell opens the island; follows the cursor across
     /// monitors while closed; collapses if the cursor left without a leave event.
+    fn apply_automation_rule(&mut self, rule: &crate::config::AutomationRule) {
+        let mut applied = Vec::new();
+        if rule.volume.is_some() || rule.mute_mic.is_some() {
+            if let Ok(audio) = crate::controls::audio::Audio::new() {
+                if let Some(v) = rule.volume {
+                    let v = v.min(100);
+                    if audio.set_volume(v as f32 / 100.0).is_ok() {
+                        applied.push(format!("{v}%"));
+                    }
+                }
+                if let Some(m) = rule.mute_mic {
+                    if audio.set_mic_mute(m).is_ok() {
+                        applied.push(if m { "mic muted".into() } else { "mic on".into() });
+                    }
+                }
+            }
+        }
+        if let Some(theme_name) = &rule.theme {
+            if self.cfg.current.themes.contains_key(theme_name) && self.cfg.current.theme != *theme_name {
+                self.cfg.current.theme = theme_name.clone();
+                let t = self.cfg.current.active_theme().clone();
+                let _ = self.visual.set_theme(&t);
+                self.redraw();
+                applied.push(theme_name.clone());
+            }
+        }
+        if rule.notify && !applied.is_empty() {
+            self.note('\u{E945}', &rule.app, &applied.join(" · "));
+        }
+    }
+
     fn on_poll(&mut self) {
         let mut pt = POINT::default();
         if unsafe { GetCursorPos(&mut pt) }.is_err() {

@@ -239,6 +239,7 @@ impl TaskPanel {
 struct Tile<'a> {
     label: &'a str,
     value: String,
+    sub: Option<String>,
     points: Vec<f32>,
     color: Rgba,
 }
@@ -264,6 +265,10 @@ fn draw_tile(p: &mut Painter, r: RectF, t: &Tile) {
     p.text(&t.value, line, &TextStyle { size, ..value });
     let spark = RectF { x: r.x + 7.0, y: r.y + 24.0, w: r.w - 14.0, h: r.h - 29.0 };
     p.area_chart(&t.points, HISTORY, spark, t.color);
+    if let Some(sub) = &t.sub {
+        let sub_st = TextStyle { size: 9.0, weight: 600, color: theme.subtext, align: Align::Right, ..TextStyle::default() };
+        p.text(sub, RectF { x: r.x + 6.0, y: r.y + r.h - 14.0, w: r.w - 12.0, h: 12.0 }, &sub_st);
+    }
 }
 
 impl TaskPanel {
@@ -274,13 +279,21 @@ impl TaskPanel {
             (Some(g), None) => format!("{g:.0}%"),
             (None, _) => "—".into(),
         };
+        let gpu_sub = s.gpu_vram.map(|(used, total)| {
+            format!("{:.1}/{:.0} GB", used as f64 / (1024 * MIB) as f64, total as f64 / (1024 * MIB) as f64)
+        });
+        let disk_sub = s.disk_space.map(|(used, total)| {
+            let pct = if total > 0 { used * 100 / total } else { 0 };
+            format!("C: {pct}%")
+        });
+        let net_sub = s.ping_ms.map(|ms| format!("{ms} ms"));
         let mem_pct = if s.mem_total > 0 { s.mem_used * 100 / s.mem_total } else { 0 };
         [
-            Tile { label: tr("CPU"), value: format!("{:.0}%", s.cpu), points: h.cpu.points(100.0), color: accent },
-            Tile { label: tr("RAM"), value: format!("{mem_pct}%"), points: h.mem.points(100.0), color: C_MEM },
-            Tile { label: tr("GPU"), value: gpu, points: h.gpu.points(100.0), color: C_GPU },
-            Tile { label: tr("DISK"), value: fmt_rate(s.disk_bps), points: h.disk.points(RATE_FLOOR), color: C_DISK },
-            Tile { label: tr("NET"), value: fmt_rate(s.net_bps), points: h.net.points(RATE_FLOOR), color: C_NET },
+            Tile { label: tr("CPU"), value: format!("{:.0}%", s.cpu), sub: None, points: h.cpu.points(100.0), color: accent },
+            Tile { label: tr("RAM"), value: format!("{mem_pct}%"), sub: None, points: h.mem.points(100.0), color: C_MEM },
+            Tile { label: tr("GPU"), value: gpu, sub: gpu_sub, points: h.gpu.points(100.0), color: C_GPU },
+            Tile { label: tr("DISK"), value: fmt_rate(s.disk_bps), sub: disk_sub, points: h.disk.points(RATE_FLOOR), color: C_DISK },
+            Tile { label: tr("NET"), value: fmt_rate(s.net_bps), sub: net_sub, points: h.net.points(RATE_FLOOR), color: C_NET },
         ]
     }
 
@@ -618,7 +631,20 @@ mod tests {
             t.hist.disk.push(w(0.9, 3.0e6, 1.4e6));
             t.hist.net.push(w(0.6, 2.0e6, 0.9e6));
         }
-        t.sample = Some(SystemSample { cpu: 23.0, mem_used: 7500 * MIB, mem_total: 16384 * MIB, gpu: Some(17.0), gpu_temp_c: Some(51), disk_bps: 3 * MIB, net_bps: 2 * MIB, apps, reading: true });
+        t.sample = Some(SystemSample {
+            cpu: 23.0,
+            mem_used: 7500 * MIB,
+            mem_total: 16384 * MIB,
+            gpu: Some(17.0),
+            gpu_temp_c: Some(51),
+            gpu_vram: Some((4200 * MIB, 12288 * MIB)),
+            disk_bps: 3 * MIB,
+            disk_space: Some((256 * 1024 * MIB, 512 * 1024 * MIB)),
+            net_bps: 2 * MIB,
+            ping_ms: Some(14),
+            apps,
+            reading: true,
+        });
         shot::tab(PanelId::TaskMgr, |p, area, hits| {
             for (name, glyph, c) in [
                 ("Browser", '\u{E774}', Rgba(0x3B, 0x82, 0xF6, 0xFF)),

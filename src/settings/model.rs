@@ -277,6 +277,10 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Open after hovering"), k!("How long the pointer rests before it opens"), slider("island", "hover_delay_ms", 0.0, 1000.0, 50.0, " ms", |c| c.island.hover_delay_ms as f32)),
                 row(k!("Close after leaving"), "", slider("island", "collapse_delay_ms", 100.0, 1500.0, 50.0, " ms", |c| c.island.collapse_delay_ms as f32)),
                 row(k!("Popup time"), k!("How long volume, caps lock… popups stay"), slider("popups", "duration_ms", 800.0, 5000.0, 100.0, " ms", |c| c.popups.duration_ms as f32)),
+                row(k!("Local webhook"), k!("Accept notifications on 127.0.0.1:18765/notify"), toggle("webhook", "enabled", |c| c.webhook.enabled)).apart(),
+                row(k!("AI coding sessions"), k!("Watch Antigravity, Claude, Codex and Copilot"), toggle("ai_sessions", "enabled", |c| c.ai_sessions.enabled)),
+                row(k!("Notify when AI finishes"), k!("Show a popup when a busy session completes"), toggle("ai_sessions", "notify_on_done", |c| c.ai_sessions.notify_on_done)),
+                row(k!("Automation rules"), k!("Apply volume, mic or theme rules per app"), toggle("automation", "enabled", |c| c.automation.enabled)),
             ],
         },
         Page {
@@ -793,7 +797,7 @@ mod tests {
         // The theme cards stand alone; sizes and corners each have their own card.
         assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..11, 11..14, 14..16]);
         let behaviour = cards_of("Behaviour");
-        assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..3));
+        assert_eq!(behaviour, [0..3, 3..7]);
         assert_eq!(cards_of("Data & about"), [0..1, 1..2]);
         let tabs = cards_of("Tabs");
         assert_eq!(tabs[0], 0..PANELS.len(), "tabs on and off share the first card");

@@ -1,11 +1,4 @@
-# PixelPerch translations: עברית (Hebrew) (he)
-#
-# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
-# Keep every {} : a number or a name goes there. You may move it within the sentence,
-# or write {0}, {1}... to put the values in another order.
-# Lines starting with # are comments. Text with no line here shows in English.
-# Don't translate PixelPerch, Windows, or names of other products.
-# Terms follow Windows 11 in Hebrew. The island is "האי", the dock is "תחנת העגינה".
++ Action	+ פעולה
 +{} background	+{} ברקע
 +{} more	+{} נוספים
 0 min	0 דק'
@@ -13,12 +6,19 @@
 7 days	7 ימים
 A note before events	תזכורת לפני אירועים
 A thin strip at the end of the dock	פס דק בקצה תחנת העגינה
+AI	AI
+AI coding sessions	סשנים של קידוד AI
 About this PC	אודות
 Accent colour	צבע הדגשה
+Accept notifications on 127.0.0.1:18765/notify	קבלת התראות בכתובת 127.0.0.1:18765/notify
 Accessibility	נגישות
+Action failed	Action failed
+Actions	פעולות
 Activation	הפעלה
+Add BG	הוסף רקע
 Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
 Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
+Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
 Airplane mode	מצב טיסה
 All	הכול
 All apps	כל היישומים
@@ -27,26 +27,35 @@ Allow it in Windows Settings › Privacy & security › Notifications	אפשר �
 Alt+Space	Alt+רווח
 Always	תמיד
 Animation speed	מהירות הנפשה
+Annotate	הוסף הערה
 App	יישום
 Appearance	מראה
+Apply volume, mic or theme rules per app	החלת כללי עוצמה, מיקרופון או ערכת נושא לכל אפליקציה
+Apps	Apps
 Apps listed in the Task Manager tab	היישומים שמוצגים בכרטיסיית מנהל המשימות
 Apps not kept	יישומים שלא נשמרים
 Apps on each screen	יישומים בכל מסך
 Apps show up here once they play something.	יישומים יופיעו כאן כשהם ינגנו משהו.
 Apps, Windows settings and your files, by name	יישומים, הגדרות Windows והקבצים שלך, לפי שם
 Area	אזור
+Arrow	חץ
 Auto	אוטומטי
 Auto-hide	הסתרה אוטומטית
 Automatic	אוטומטי
+Automation rules	כללי אוטומציה
 Background	רקע
 Battery opens	לחיצה על הסוללה פותחת
 Behaviour	התנהגות
+Beyin	Beyin
+Beyin error	Beyin error
 Black	שחור
+Bleep	צפצוף
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth והתקנים
 Bluetooth devices	התקני Bluetooth
 Bluetooth devices disconnecting	ניתוק התקני Bluetooth
 Bluetooth is off	Bluetooth כבוי
+Blur	טשטוש
 Bottom	למטה
 Brightness	בהירות
 Brightness can't be changed on this screen	לא ניתן לשנות את הבהירות במסך זה
@@ -59,8 +68,12 @@ Camera	מצלמה
 Can't be read	לא ניתן לקרוא
 Cancel	ביטול
 Caps Lock	Caps Lock
+Capture	Capture
 Cast	העברה
+Catppuccin	Catppuccin
+Centred	ממורכז
 Change	שנה
+Channels	ערוצים
 Check for updates	בדוק אם יש עדכונים
 Checking the link…	בודק את הקישור…
 Choose files	בחר קבצים
@@ -77,6 +90,7 @@ Clipboard history, screenshots and wallpapers	היסטוריית לוח ההעת
 Clipboard settings	הגדרות לוח ההעתקה
 Clock	שעון
 Clock on the dock	שעון בתחנת העגינה
+Clock size	גודל השעון
 Clock while music plays	שעון בזמן נגינת מוזיקה
 Close	סגור
 Close after leaving	סגירה אחרי יציאה
@@ -84,43 +98,65 @@ Close all windows	סגור את כל החלונות
 Close window	סגור חלון
 Closed corners	פינות במצב סגור
 Closed height	גובה במצב סגור
-Clock size	גודל השעון
 Closed width	רוחב במצב סגור
 Closing…	סוגר…
 Cloudy	מעונן
+Collage	קולאז'
 Color filters	מסנני צבע
 Colors	צבעים
 Colours of the island	צבעי האי
+Compress	דחוס
 Connect	התחבר
 Connected	מחובר
 Connected, secured	מחובר, מאובטח
+Connecting to Avenox Beyin vault...	Connecting to Avenox Beyin vault...
 Convert	המר
 Convert files	המרת קבצים
 Converted	הומר
 Copied, and kept in the Tools tab	הועתק ונשמר בכרטיסיית הכלים
 Copy	העתק
+Copy Path	העתק נתיב
+Copy To	העתק אל
 Copy screenshots	העתק צילומי מסך
 Copy text, links, pictures or files and they show up here	העתק טקסט, קישורים, תמונות או קבצים והם יופיעו כאן
 Copy the ICS link, then press Paste link.	העתק את קישור ה-ICS ולאחר מכן לחץ על "הדבק קישור".
 Copy the link, then press Paste link.	העתק את הקישור ולאחר מכן לחץ על "הדבק קישור".
 Copy “Secret address in iCal format”, then press Paste link.	העתק את "כתובת סודית בפורמט iCal" ולאחר מכן לחץ על "הדבק קישור".
+Coral	אלמוג
 Couldn't be opened	לא ניתן היה לפתוח
 Counts an app's new notifications on its icon	סופר את ההודעות החדשות של יישום על הסמל שלו
+Cream Light	קרם בהיר
+Create PDF	צור PDF
+Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
+Crop	חתוך
+Crop Video	חתוך וידאו
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+רווח
+Cyan	ציאן
 DISK	דיסק
 Data & about	נתונים ואודות
 Data folder	תיקיית הנתונים
 Data usage	שימוש בנתונים
 Date and time	תאריך ושעה
 Default apps	יישומי ברירת מחדל
+Delete	מחק
 Delete settings and history too	מחק גם הגדרות והיסטוריה
 Desktop PCs only	למחשבים שולחניים בלבד
 Disconnect	התנתק
 Disconnected	מנותק
 Display	תצוגה
+Dock accent colour	צבע הדגשה של המעגן
+Dock opacity	אטימות המעגן
+Dock theme	ערכת נושא למעגן
+Done	Done
+Down	למטה
 Down and up beside the icon, every second	הורדה והעלאה ליד הסמל, בכל שנייה
+Download failed	Download failed
+Downloaded	Downloaded
+Downloading	Downloading
+Downloading FFmpeg, yt-dlp, ExifTool in background	Downloading FFmpeg, yt-dlp, ExifTool in background
+Dracula	Dracula
 Drag all	גרור הכול
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	גרור על אזור או לחץ על חלון  ·  Enter מצלם הכול  ·  Esc
 Drive {}	כונן {}
@@ -130,6 +166,9 @@ Drop files here	שחרר קבצים כאן
 Drop pictures, videos or documents here	שחרר כאן תמונות, סרטונים או מסמכים
 Duplicate	שכפל
 Dynamic Island and dock	אי דינמי ותחנת עגינה
+Edit Image	Edit Image
+Edit Photo	ערוך תמונה
+Emerald	אזמרגד
 Empty pill	גלולה ריקה
 End	סיים
 End task	סיים משימה
@@ -138,11 +177,14 @@ Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter פותח  · 
 Events from the calendars you use	אירועים מלוחות השנה שבהם אתה משתמש
 Every screen	כל המסכים
 Extend	הרחב
+Extract	חלץ
+Failed	נכשל
 Fetched from LRCLIB using only the song title and artist	מתקבלות מ-LRCLIB לפי שם השיר והאמן בלבד
 File shelf	מדף קבצים
 Files	קבצים
 Find an app	חפש יישום
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	מצא את "Calendar Subscription URL" (או את "Project calendar feed" של פרויקט).
+Fine-tune the drag wheel size on top of monitor DPI	כוונון עדין של גודל הגלגל מעבר ל-DPI של הצג
 Fit	מותאם
 Fitted to its apps, or along the whole edge like Windows' taskbar	לפי היישומים, או לאורך כל הקצה כמו ב-Windows
 Floating	צף
@@ -160,6 +202,7 @@ Forest	יער
 Found 1 event in {} ✓	נמצא אירוע אחד ב-{} ✓
 Found {} events in {} ✓	נמצאו {} אירועים ב-{} ✓
 Frequent	תכופים
+From the top	מלמעלה
 Full over maximised windows	מלא מעל חלונות מוגדלים
 Full width	רוחב מלא
 GPU	GPU
@@ -171,8 +214,11 @@ General	כללי
 Get LibreOffice	הורד את LibreOffice
 GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
 Glass	זכוכית
+Global drag wheel	Global drag wheel
+Gold	זהב
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
 Graphite	גרפיט
+Gruvbox	Gruvbox
 Hang from the edge like the notch, or float above it	תלויה מהקצה כמו האי, או צפה מעליו
 Hanging	תלוי
 Hanging joins the top edge like a laptop notch	תלוי מתחבר לקצה העליון כמו מגרעת במסך של מחשב נייד
@@ -183,6 +229,7 @@ Hidden on screen and encrypted for your Windows account	מוסתרים במסך 
 Hide in fullscreen	הסתר במסך מלא
 Hide the dock	הסתר את תחנת העגינה
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	מסתיר את שורת המשימות של Windows. לחיצה ימנית על תחנת העגינה מציגה אותה.
+Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel	Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel
 Hold it down and drag	החזק לחוץ וגרור
 How fast the dock moves	באיזו מהירות תחנת העגינה זזה
 How large the app icons are	גודל סמלי היישומים
@@ -194,13 +241,17 @@ How thick the line is over maximised windows	עובי הקו מעל חלונות
 Icon size	גודל סמלים
 Icon zoom	הגדלת סמלים
 Icons grow under the pointer	סמלים גדלים מתחת למצביע
+Icons on a side dock	סמלים בדוק צדדי
+Idle	לא פעיל
 Images	תמונות
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	בסייר הקבצים ובשולחן העבודה; מקשי החצים עוברים הלאה, רווח או Esc סוגרים
 In {} days	בעוד {} ימים
 Install	התקן
 Install and restart	התקן והפעל מחדש
+Install tools	Install tools
 Install update	התקן עדכון
 Installed apps	יישומים מותקנים
+Installing tools	Installing tools
 Installing. Windows asks for your permission for notifications…	מתקין. Windows מבקש את הרשאתך להודעות…
 Installing…	מתקין…
 Into Word it needs Office or LibreOffice	להמרה ל-Word נדרש Office או LibreOffice
@@ -217,6 +268,7 @@ Items to keep	פריטים לשמירה
 Its level; a click opens the volume, the wheel over it turns it	העוצמה; לחיצה פותחת את עוצמת הקול, גלגלת העכבר מעליו משנה אותה
 Its settings and history are gone too.	גם ההגדרות וההיסטוריה שלו נמחקו.
 Its settings are kept for the next time.	ההגדרות שלו נשמרות לפעם הבאה.
+Join Videos	חבר סרטונים
 Keep on the shelf	שמור על המדף
 Keep password copies	שמור העתקות של סיסמאות
 Keep pill	השאר גלולה
@@ -224,6 +276,9 @@ Keep room for the island	שמור מקום לאי
 Keep what you copy	שמור את מה שאתה מעתיק
 Kept in the Tools tab	נשמר בכרטיסיית הכלים
 Keyboard language	שפת המקלדת
+Kortex Settings	Kortex Settings
+Kortex's controls on the island, or Windows' quick settings	הפקדים של Kortex באי או ההגדרות המהירות של Windows
+Kortex's own dock	המעגן של Kortex
 Language	שפה
 Language and region	שפה ואזור
 Last: {}	אחרון: {}
@@ -238,6 +293,7 @@ Line on Show desktop	קו ב"הצג את שולחן העבודה"
 Links	קישורים
 Live captions	כתוביות חיות
 Loading controls…	טוען פקדים…
+Local webhook	Webhook מקומי
 Location	מיקום
 Lock screen	מסך נעילה
 Look for updates	חפש עדכונים
@@ -253,6 +309,8 @@ Make them… (one PDF for all)	המר ל… (PDF אחד לכולם)
 Maximised and snapped windows stop below it	חלונות מוגדלים ומוצמדים נעצרים מתחתיו
 Measuring…	מודד…
 Memory	זיכרון
+Merge PDF	Merge PDF
+Metadata	מטא-נתונים
 Microphone	מיקרופון
 Microphone in use	המיקרופון בשימוש
 Microphone is muted	המיקרופון מושתק
@@ -272,12 +330,15 @@ More files	קבצים נוספים
 Mostly clear	בהיר ברובו
 Mouse	עכבר
 Move	העבר
+Move To	העבר אל
 Multitasking	ריבוי משימות
 Music	מוזיקה
+Mute Audio	השתק שמע
 Muted	מושתק
 Muted apps	יישומים מושתקים
 NET	רשת
 Narrator	קריין
+Nashi Gold	זהב Nashi
 Nearby sharing	שיתוף בקרבת מקום
 Needs Office or LibreOffice (free)	נדרש Office או LibreOffice (חינמי)
 Needs a password: opening Windows' Wi-Fi list	נדרשת סיסמה: פותח את רשימת ה-Wi-Fi של Windows
@@ -292,6 +353,7 @@ Next: {}	הבא: {}
 Night light	אור לילה
 Night light can't be changed on this Windows build	לא ניתן לשנות את אור הלילה בגרסת Windows זו
 No Wi-Fi adapter	אין מתאם Wi-Fi
+No active AI coding sessions in the last 3 hours	אין סשנים פעילים של קידוד AI ב-3 השעות האחרונות
 No app is playing sound	אף יישום לא משמיע קול
 No app matches	אין יישום מתאים
 No lyrics for this track	אין מילים לשיר הזה
@@ -305,7 +367,9 @@ No sound device	אין התקן קול
 No wireless displays found	לא נמצאו צגים אלחוטיים
 None. Use the bell-off button on a notification to mute its app.	אין. השתמש בלחצן הפעמון המושתק בהודעה כדי להשתיק את היישום שלה.
 None. Use the button on a clipboard item to skip its app.	אין. השתמש בלחצן שבפריט בלוח ההעתקה כדי לדלג על היישום שלו.
+Nord	Nord
 Normal	רגיל
+Normalize	נרמל
 Not adjustable on this screen	לא ניתן לכוונן במסך זה
 Not all converted	לא הכול הומר
 Not available	לא זמין
@@ -318,6 +382,7 @@ Not set up	לא הוגדר
 Not supported on this Windows build	לא נתמך בגרסת Windows זו
 Not there now	לא נמצא כרגע
 Notch	מגרעת
+Notes	פתקים
 Nothing came out of that file	לא התקבל דבר מהקובץ
 Nothing copied yet	עדיין לא הועתק דבר
 Nothing counted here yet	עדיין לא נספר כאן דבר
@@ -331,9 +396,11 @@ Notifications in the island	הודעות באי
 Notifications need your permission	ההודעות זקוקות להרשאתך
 Notifications: not set up yet: see the Notifications tab	הודעות: עדיין לא הוגדרו: ראה את כרטיסיית ההודעות
 Notifications: set up	הודעות: הוגדרו
+Notify when AI finishes	התראה כשה-AI מסיים
 Ocean	אוקיינוס
 Of the words in the island, the dock and Settings	של המילים באי, בתחנת העגינה ובהגדרות
 Off	כבוי
+Off: classic Nashi Gold; On: uses your island's accent colour	כבוי: זהב Nashi קלאסי; מופעל: משתמש בצבע ההדגשה של האי
 Off: nothing is counted. It never leaves your PC.	כבוי: שום דבר לא נספר. המידע לעולם לא יוצא מהמחשב שלך.
 Off: the Windows key still opens Start	כבוי: מקש Windows ממשיך לפתוח את התחל
 Office couldn't be started	לא ניתן היה להפעיל את Office
@@ -351,6 +418,7 @@ Only that screen's	רק של אותו מסך
 Opacity	אטימות
 Open	פתח
 Open Google Calendar's settings with the button below.	פתח את ההגדרות של Google Calendar באמצעות הלחצן שלמטה.
+Open Kortex when you sign in	פתח את Kortex בעת הכניסה
 Open Outlook's shared calendar settings with the button below.	פתח את הגדרות לוחות השנה המשותפים של Outlook באמצעות הלחצן שלמטה.
 Open Todoist's integration settings with the button below.	פתח את הגדרות השילוב של Todoist באמצעות הלחצן שלמטה.
 Open after hovering	פתיחה אחרי ריחוף
@@ -363,7 +431,10 @@ Open width	רוחב במצב פתוח
 Open {}	פתח את {}
 Opens Windows' search	פותח את החיפוש של Windows
 Opens the Search tab from any app	פותח את כרטיסיית החיפוש מכל יישום
+Organize	ארגן
 Over maximised windows	מעל חלונות מוגדלים
+Override the selected theme's highlight colour	מחליף את צבע ההדגשה של ערכת הנושא הנבחרת
+Overview	סקירה
 PC screen only	מסך המחשב בלבד
 Paired	מותאם
 Partly cloudy	מעונן חלקית
@@ -383,6 +454,7 @@ PixelPerch is still in use: {}	PixelPerch עדיין בשימוש: {}
 PixelPerch is still running and couldn't be closed: {}	PixelPerch עדיין פועל ולא ניתן היה לסגור אותו: {}
 PixelPerch isn't in that folder any more	PixelPerch כבר לא נמצא בתיקייה זו
 PixelPerch needs Windows 11.	PixelPerch דורש Windows 11.
+Player doesn't report progress	הנגן אינו מדווח על התקדמות
 Player to follow	נגן למעקב
 Pop up when Windows' banners are off	הצג גם כשהבאנרים של Windows כבויים
 Popup time	משך החלון הקופץ
@@ -397,14 +469,19 @@ Project page	דף הפרויקט
 Push the pointer against the edge to bring the dock back	דחוף את המצביע אל הקצה כדי להחזיר את תחנת העגינה
 Quick	מהיר
 Quick Controls	פקדים מהירים
+Quick capture note or URL (Enter)	Quick capture note or URL (Enter)
 Quick settings	הגדרות מהירות
 Quick settings button	לחצן ההגדרות המהירות
 Quit	יציאה
 RAM	RAM
 Rain	גשם
+Read QR	Read QR
 Ready to paste; each one is saved in your Screenshots folder too	מוכן להדבקה; כל אחד נשמר גם בתיקיית צילומי המסך שלך
+Receipts	קבלות
 Recent	אחרונים
 Recovery	שחזור
+Rect	מלבן
+Redact	צנזר
 Reminder	תזכורת
 Remote Desktop	שולחן עבודה מרוחק
 Remove	הסר
@@ -415,7 +492,10 @@ Rest the pointer on the island at the top of the screen to open it. It starts wi
 Restart	הפעל מחדש
 Right	ימין
 Rose	ורד
+Rotate 90°	סובב 90°
 Same as Windows	כמו ב-Windows
+Same as island	זהה לאי
+Save Copy	שמור עותק
 Saved as {}	נשמר בשם {}
 Say Yes when Windows asks	לחץ "כן" כש-Windows ישאל
 Screen	מסך
@@ -427,19 +507,27 @@ Screenshot key	מקש צילום מסך
 Screenshot taken	צילום המסך בוצע
 Scroll over the dock to turn the volume	גלול מעל תחנת העגינה כדי לשנות את עוצמת הקול
 Search	חיפוש
+Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
 Search key	מקש חיפוש
 Search on the dock	חיפוש בתחנת העגינה
 Search the web for “{}”	חפש באינטרנט את "{}"
 Second screen only	מסך שני בלבד
 Secured	מאובטח
+Separate colour theme for the bottom dock	ערכת צבעים נפרדת למעגן התחתון
+Separate highlight colour for the dock	צבע הדגשה נפרד למעגן
+Separate transparency for the dock	שקיפות נפרדת למעגן
+Set In (I)	התחלה (I)
+Set Out (O)	סיום (O)
 Set up	הגדר
 Setting up	מגדיר
 Settings	הגדרות
 Settings and clipboard history live here	ההגדרות והיסטוריית לוח ההעתקה נשמרות כאן
 Settings error	שגיאה בהגדרות
 Shape	צורה
+Share	שתף
 Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows
+Show a popup when a busy session completes	הצג חלון קופץ כשסשן פעיל מסתיים
 Show desktop	הצג את שולחן העבודה
 Show hidden icons	הצג סמלים מוסתרים
 Show it	הצג
@@ -452,7 +540,9 @@ Shows when it's muted or in use; a click opens its settings	מוצג כשהוא 
 Shrink to a thin line so it never covers tabs	התכווץ לקו דק כדי לא להסתיר כרטיסיות
 Side	צד
 Sign-in options	אפשרויות כניסה
+Silver	כסף
 Size	גודל
+Snapshots	תמונות מסך
 Snow	שלג
 Solid when closed	אטום במצב סגור
 Some files are still in use: {}	חלק מהקבצים עדיין בשימוש: {}
@@ -462,7 +552,11 @@ Sound on the dock	קול בתחנת העגינה
 Sound output	פלט קול
 Space between an island dock and the screen edge	המרווח בין תחנת עגינה צפה לקצה המסך
 Speakers	רמקולים
+Speed	מהירות
+Split	פצל
+Split PDF	Split PDF
 Start	התחל
+Start at the top and add below, or centred along the side	להתחיל מלמעלה ולהוסיף מתחת, או למרכז לאורך הצד
 Start button	לחצן התחל
 Start on the dock	התחל בתחנת העגינה
 Start settings	הגדרות התחל
@@ -473,10 +567,12 @@ Sticky keys	מקשים דביקים
 Sticky keys aren't available	מקשים דביקים אינם זמינים
 Stopped; the rest wasn't converted	נעצר; השאר לא הומר
 Storage	אחסון
+Strip Meta	Strip Meta
 Sunset	שקיעה
-Support PixelPerch	תמוך ב-PixelPerch
+Sync	Sync
 Synced lyrics	מילים מסונכרנות
 Tabs	כרטיסיות
+Task	Task
 Task Manager	מנהל המשימות
 Task Manager order	סדר במנהל המשימות
 Task Manager rows	שורות במנהל המשימות
@@ -484,6 +580,7 @@ Taskbar	שורת המשימות
 Taskbar settings	הגדרות שורת המשימות
 Tasks	משימות
 Temperature	טמפרטורה
+Terminal	מסוף
 Text	טקסט
 Text size	גודל טקסט
 That PDF can't be read	לא ניתן לקרוא את קובץ ה-PDF
@@ -513,6 +610,7 @@ The weather service didn't answer	שירות מזג האוויר לא הגיב
 The window couldn't be opened.	לא ניתן היה לפתוח את החלון.
 Their copies stay out of the history	ההעתקות שלהם לא נשמרות בהיסטוריה
 Theme	ערכת נושא
+Theme default	ברירת מחדל של הערכה
 Theme, shape and size of the island	ערכת הנושא, הצורה והגודל של האי
 Themes	ערכות נושא
 Themes without an accent of their own use it, and follow when it changes	ערכות נושא ללא צבע הדגשה משלהן משתמשות בו, ומשתנות כשהוא משתנה
@@ -534,16 +632,24 @@ This needs Microsoft Office or LibreOffice	לשם כך נדרש Microsoft Office
 Thunderstorm	סופת רעמים
 Time's up	הזמן נגמר
 Timer	טיימר
+To Shelf	למדף
 To drag out again anywhere	כדי לגרור החוצה שוב לכל מקום
 To {}  ·  {}%	ל-{}  ·  {}%
 Today	היום
 Today {} to {}	היום {} עד {}
+Tokyo Night	Tokyo Night
 Tomorrow	מחר
+Tool install failed	Tool install failed
 Tools	כלים
+Tools ready	Tools ready
 Top	למעלה
 Touchpad	משטח מגע
 Town or city	יישוב או עיר
 Tray icons	סמלים במגש המערכת
+Trim	חתוך
+Trim & Save	חתוך ושמור
+Trim Audio	חתוך שמע
+Trim Video	Trim Video
 Troubleshoot	פתרון בעיות
 Try another word, or another tab	נסה מילה אחרת, או כרטיסייה אחרת
 Turn auto-hide off	בטל הסתרה אוטומטית
@@ -555,20 +661,24 @@ Type your town to see it here	הקלד את שם היישוב שלך כדי לר
 Typing	הקלדה
 Under the record: the apps' icons, without their names	מתחת לתקליט: סמלי היישומים, ללא שמותיהם
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	תחת "Publish a calendar", בחר לוח שנה ואת "Can view all details", ולאחר מכן Publish.
+Undo	בטל
 Unknown title	כותרת לא ידועה
 Unpin from taskbar	בטל הצמדה משורת המשימות
 Unread badges	סימוני הודעות שלא נקראו
 Until {}	עד {}
 Untitled window	חלון ללא כותרת
+Up	למעלה
 Up to 8 calendars can be followed.	ניתן לעקוב אחר עד 8 לוחות שנה.
 Update	עדכן
 Update ready	העדכון מוכן
 Updated	עודכן
 Updates	עדכונים
 Updates come from the Microsoft Store	העדכונים מגיעים מ-Microsoft Store
+Use Kortex's taskbar	השתמש בשורת המשימות של Kortex
 VPN	VPN
 Version {}	גרסה {}
 Violet	סגול
+Visualizer	Visualizer
 Voice access	גישה קולית
 Volume	עוצמת קול
 Volume mixer	מערבל עוצמת קול
@@ -577,11 +687,14 @@ Volume with the wheel	עוצמת קול עם הגלגלת
 Volume, Wi-Fi and more in one click	עוצמת קול, Wi-Fi ועוד בלחיצה אחת
 Wait for this one first	המתן קודם לזה
 Wallpaper	תמונת רקע
+Watch Antigravity, Claude, Codex and Copilot	מעקב אחר Antigravity, Claude, Codex ו-Copilot
 Weather	מזג אוויר
 What drops down from the island	מה יורד מהאי
 What the closed island shows	מה האי הסגור מציג
 What you copy, kept for later	מה שאתה מעתיק, שמור לאחר כך
 Whatever you start shows up here	כל מה שתפעיל יופיע כאן
+Wheel follows island accent	הגלגל עוקב אחר הדגשת האי
+Wheel size	גודל הגלגל
 When a network connects or disconnects	כשרשת מתחברת או מתנתקת
 When nothing is playing	כששום דבר לא מתנגן
 When several apps have music, the island shows this one	כשכמה יישומים מנגנים מוזיקה, האי מציג את זה
@@ -627,6 +740,7 @@ With Auto-hide on	כשההסתרה האוטומטית מופעלת
 With more than one screen	עם יותר ממסך אחד
 Without it, right-click the island for Settings and Quit	בלעדיו, לחץ לחיצה ימנית על האי עבור הגדרות ויציאה
 Without it, the strip lights up only under the pointer	בלעדיו, הפס מואר רק מתחת למצביע
+Working	עובד
 Working on it…	עובד על זה…
 W{}	שבוע {}
 Yesterday	אתמול
@@ -634,6 +748,7 @@ You're all caught up	אין הודעות חדשות
 Your calendars	לוחות השנה שלך
 Your info	המידע שלך
 Your {} minute timer	הטיימר שלך ל-{} דקות
+Zip	Zip
 admin	מנהל
 min	דק'
 not on this PC yet	עדיין לא במחשב זה
@@ -668,113 +783,3 @@ under 1 min	פחות מדקה
 {}d	{} ימ'
 {}h	{} שע'
 {}m	{} דק'
-Centred	ממורכז
-From the top	מלמעלה
-Icons on a side dock	סמלים בדוק צדדי
-Start at the top and add below, or centred along the side	להתחיל מלמעלה ולהוסיף מתחת, או למרכז לאורך הצד
-Player doesn't report progress	הנגן אינו מדווח על התקדמות
-Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
-Apps	Apps
-Kortex Settings	Kortex Settings
-Action failed	Action failed
-Done	Done
-Download failed	Download failed
-Downloaded	Downloaded
-Downloading	Downloading
-Downloading FFmpeg, yt-dlp, ExifTool in background	Downloading FFmpeg, yt-dlp, ExifTool in background
-Global drag wheel	Global drag wheel
-Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel	Hold Shift, Ctrl, or Alt while dragging files to open the radial wheel
-Install tools	Install tools
-Installing tools	Installing tools
-Merge PDF	Merge PDF
-Read QR	Read QR
-Split PDF	Split PDF
-Strip Meta	Strip Meta
-Tool install failed	Tool install failed
-Tools ready	Tools ready
-Zip	Zip
-Edit Image	Edit Image
-Trim Video	Trim Video
-Beyin	Beyin
-Beyin error	Beyin error
-Capture	Capture
-Connecting to Avenox Beyin vault...	Connecting to Avenox Beyin vault...
-Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
-Quick capture note or URL (Enter)	Quick capture note or URL (Enter)
-Search Second Brain vault (Enter)	Search Second Brain vault (Enter)
-Sync	Sync
-Task	Task
-Visualizer	Visualizer
-Actions	פעולות
-Add BG	הוסף רקע
-Annotate	הוסף הערה
-Arrow	חץ
-Bleep	צפצוף
-Blur	טשטוש
-Channels	ערוצים
-Collage	קולאז'
-Compress	דחוס
-Copy Path	העתק נתיב
-Copy To	העתק אל
-Create PDF	צור PDF
-Crop	חתוך
-Crop Video	חתוך וידאו
-Delete	מחק
-Down	למטה
-Edit Photo	ערוך תמונה
-Extract	חלץ
-Join Videos	חבר סרטונים
-Metadata	מטא-נתונים
-Move To	העבר אל
-Mute Audio	השתק שמע
-Normalize	נרמל
-Notes	פתקים
-Organize	ארגן
-Overview	סקירה
-Receipts	קבלות
-Rect	מלבן
-Redact	צנזר
-Rotate 90°	סובב 90°
-Save Copy	שמור עותק
-Set In (I)	התחלה (I)
-Set Out (O)	סיום (O)
-Share	שתף
-Snapshots	תמונות מסך
-Speed	מהירות
-Split	פצל
-Terminal	מסוף
-To Shelf	למדף
-Trim	חתוך
-Trim & Save	חתוך ושמור
-Trim Audio	חתוך שמע
-Undo	בטל
-Up	למעלה
-Catppuccin	Catppuccin
-Coral	אלמוג
-Cream Light	קרם בהיר
-Cyan	ציאן
-Dock accent colour	צבע הדגשה של המעגן
-Dock opacity	אטימות המעגן
-Dock theme	ערכת נושא למעגן
-Dracula	Dracula
-Emerald	אזמרגד
-Fine-tune the drag wheel size on top of monitor DPI	כוונון עדין של גודל הגלגל מעבר ל-DPI של הצג
-Gold	זהב
-Gruvbox	Gruvbox
-Kortex's controls on the island, or Windows' quick settings	הפקדים של Kortex באי או ההגדרות המהירות של Windows
-Kortex's own dock	המעגן של Kortex
-Nashi Gold	זהב Nashi
-Nord	Nord
-Off: classic Nashi Gold; On: uses your island's accent colour	כבוי: זהב Nashi קלאסי; מופעל: משתמש בצבע ההדגשה של האי
-Open Kortex when you sign in	פתח את Kortex בעת הכניסה
-Override the selected theme's highlight colour	מחליף את צבע ההדגשה של ערכת הנושא הנבחרת
-Same as island	זהה לאי
-Separate colour theme for the bottom dock	ערכת צבעים נפרדת למעגן התחתון
-Separate highlight colour for the dock	צבע הדגשה נפרד למעגן
-Separate transparency for the dock	שקיפות נפרדת למעגן
-Silver	כסף
-Theme default	ברירת מחדל של הערכה
-Tokyo Night	Tokyo Night
-Use Kortex's taskbar	השתמש בשורת המשימות של Kortex
-Wheel follows island accent	הגלגל עוקב אחר הדגשת האי
-Wheel size	גודל הגלגל

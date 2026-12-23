@@ -104,6 +104,10 @@ pub enum AppEvent {
     AppsPicked(Vec<String>),
     /// Events from the Avenox Beyin V3 background tasks.
     Beyin(crate::beyin::News),
+    /// Live AI coding session updates (Antigravity / Claude / Codex / Copilot).
+    AiSessions(Vec<crate::ai_sessions::AiSession>),
+    /// Generic Dynamic Island notification popup (webhook, AI completion, automation).
+    Notify { glyph: char, title: String, detail: String },
     Shelf(crate::shelf::News),
     /// Take a screenshot once the island is out of the way: of the whole
     /// screen, or of what is picked.

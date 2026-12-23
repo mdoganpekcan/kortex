@@ -888,6 +888,64 @@ impl Default for BeyinCfg {
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
+pub struct WebhookCfg {
+    /// Listen on 127.0.0.1:<port> for local /notify requests.
+    pub enabled: bool,
+    pub port: u16,
+}
+
+impl Default for WebhookCfg {
+    fn default() -> Self {
+        Self { enabled: true, port: 18765 }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct AiSessionsCfg {
+    /// Watch local Antigravity / Claude / Codex / Copilot session transcripts.
+    pub enabled: bool,
+    /// Show a Dynamic Island popup when a busy AI session finishes or fails.
+    pub notify_on_done: bool,
+}
+
+impl Default for AiSessionsCfg {
+    fn default() -> Self {
+        Self { enabled: true, notify_on_done: true }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct AutomationRule {
+    /// Process executable name (e.g. "cs2.exe" or "obs64").
+    pub app: String,
+    /// Optional master volume (0..=100).
+    pub volume: Option<u8>,
+    /// Optional microphone mute state.
+    pub mute_mic: Option<bool>,
+    /// Optional island theme name (e.g. "nashi", "black", "tokyo").
+    pub theme: Option<String>,
+    /// Show a Dynamic Island notification when this rule triggers.
+    pub notify: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct AutomationCfg {
+    /// React to foreground window changes using `rules`.
+    pub enabled: bool,
+    pub rules: Vec<AutomationRule>,
+}
+
+impl Default for AutomationCfg {
+    fn default() -> Self {
+        Self { enabled: true, rules: Vec::new() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
 pub struct Config {
     pub general: General,
     pub island: IslandCfg,
@@ -911,6 +969,9 @@ pub struct Config {
     pub webdl: WebDlCfg,
     pub wheel: WheelCfg,
     pub beyin: BeyinCfg,
+    pub webhook: WebhookCfg,
+    pub ai_sessions: AiSessionsCfg,
+    pub automation: AutomationCfg,
 }
 
 impl Default for Config {
@@ -936,6 +997,9 @@ impl Default for Config {
             webdl: WebDlCfg::default(),
             wheel: WheelCfg::default(),
             beyin: BeyinCfg::default(),
+            webhook: WebhookCfg::default(),
+            ai_sessions: AiSessionsCfg::default(),
+            automation: AutomationCfg::default(),
         };
         c.add_builtin_themes();
         c

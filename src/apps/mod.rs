@@ -3,8 +3,11 @@
 
 pub mod panel;
 
+use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoTaskMemFree};
@@ -21,6 +24,17 @@ use crate::taskbar::pins::{invoke_item, valid_app_id};
 
 const MAX_NAME: usize = 24;
 const APPS_FOLDER: &str = r"shell:AppsFolder\";
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EntryKind {
+    App,
+    Url,
+    Keys,
+    Cmd,
+    Ps,
+    Obs,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AppEntry {
@@ -29,9 +43,95 @@ pub struct AppEntry {
 }
 
 impl AppEntry {
-    pub fn is_url(&self) -> bool {
-        is_url(&self.target)
+    pub fn kind(&self) -> EntryKind {
+        target_kind(&self.target)
     }
+
+    pub fn is_url(&self) -> bool {
+        self.kind() == EntryKind::Url
+    }
+}
+
+pub fn target_kind(target: &str) -> EntryKind {
+    let t = target.trim();
+    let lower = t.to_ascii_lowercase();
+    if is_url(t) {
+        EntryKind::Url
+    } else if lower.starts_with("keys:") {
+        EntryKind::Keys
+    } else if lower.starts_with("cmd:") {
+        EntryKind::Cmd
+    } else if lower.starts_with("ps:") {
+        EntryKind::Ps
+    } else if lower.starts_with("obs:") {
+        EntryKind::Obs
+    } else {
+        EntryKind::App
+    }
+}
+
+/// Parses optional `Name=target` shorthand used in the Control Deck input bar.
+pub fn parse_deck_input(raw: &str) -> Option<(Option<String>, String)> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    if let Some((name, target)) = trimmed.split_once('=') {
+        let t = target.trim();
+        let n = name.trim();
+        if !n.is_empty() && !t.is_empty() && !name.contains("://") && !name.contains(':') {
+            return Some((Some(n.to_string()), t.to_string()));
+        }
+    }
+    Some((None, trimmed.to_string()))
+}
+
+/// Parses a shortcut string like `"ctrl+shift+m"` or `"f13"` into Win32 virtual key codes.
+pub fn parse_key_combo(spec: &str) -> Option<Vec<u16>> {
+    let mut keys = Vec::new();
+    for raw in spec.split('+').map(str::trim).filter(|s| !s.is_empty()) {
+        let k = raw.to_ascii_lowercase();
+        let vk: u16 = match k.as_str() {
+            "ctrl" | "control" => 0x11,
+            "shift" => 0x10,
+            "alt" | "menu" => 0x12,
+            "win" | "super" | "meta" => 0x5B,
+            "enter" | "return" => 0x0D,
+            "esc" | "escape" => 0x1B,
+            "space" => 0x20,
+            "tab" => 0x09,
+            "backspace" | "bksp" => 0x08,
+            "delete" | "del" => 0x2E,
+            "up" => 0x26,
+            "down" => 0x28,
+            "left" => 0x25,
+            "right" => 0x27,
+            "mute" => 0xAD,
+            "voldown" => 0xAE,
+            "volup" => 0xAF,
+            "next" => 0xB0,
+            "prev" => 0xB1,
+            "stop" => 0xB2,
+            "play" | "pause" | "playpause" => 0xB3,
+            s if s.len() == 1 => {
+                let b = s.as_bytes()[0];
+                if b.is_ascii_lowercase() {
+                    b.to_ascii_uppercase() as u16
+                } else if b.is_ascii_digit() {
+                    b as u16
+                } else {
+                    return None;
+                }
+            }
+            s if s.starts_with('f') => {
+                let n: u16 = s[1..].parse().ok()?;
+                if (1..=24).contains(&n) { 0x6F + n } else { return None }
+            }
+            _ => return None,
+        };
+        keys.push(vk);
+    }
+    (!keys.is_empty()).then_some(keys)
 }
 
 pub fn file_path() -> PathBuf {
@@ -72,7 +172,18 @@ pub fn is_local_app(target: &str) -> bool {
 }
 
 pub fn is_valid_target(target: &str) -> bool {
-    is_url(target) || is_local_app(target)
+    let t = target.trim();
+    let lower = t.to_ascii_lowercase();
+    if let Some(spec) = lower.strip_prefix("keys:") {
+        return parse_key_combo(spec).is_some();
+    }
+    if let Some(rest) = t.get(4..).filter(|_| lower.starts_with("cmd:") || lower.starts_with("obs:")) {
+        return !rest.trim().is_empty();
+    }
+    if let Some(rest) = t.get(3..).filter(|_| lower.starts_with("ps:")) {
+        return !rest.trim().is_empty();
+    }
+    is_url(t) || is_local_app(t)
 }
 
 fn site_host(url: &str) -> Option<&str> {
@@ -86,9 +197,23 @@ fn site_host(url: &str) -> Option<&str> {
     ok.then_some(host)
 }
 
-/// Derives a short display label from a URL host or local file stem.
+/// Derives a short display label from a URL host, Control Deck action, or local file stem.
 pub fn derive_name(target: &str) -> String {
     let t = target.trim();
+    let lower = t.to_ascii_lowercase();
+    if let Some(rest) = t.get(5..).filter(|_| lower.starts_with("keys:")) {
+        return rest.trim().chars().take(MAX_NAME).collect();
+    }
+    if let Some(rest) = t.get(4..).filter(|_| lower.starts_with("cmd:")) {
+        return rest.trim().split_whitespace().next().unwrap_or("CMD").chars().take(MAX_NAME).collect();
+    }
+    if let Some(rest) = t.get(3..).filter(|_| lower.starts_with("ps:")) {
+        return rest.trim().split_whitespace().next().unwrap_or("PS").chars().take(MAX_NAME).collect();
+    }
+    if let Some(rest) = t.get(4..).filter(|_| lower.starts_with("obs:")) {
+        let label = format!("OBS {}", rest.trim());
+        return label.chars().take(MAX_NAME).collect();
+    }
     if is_url(t) {
         if let Some(host) = site_host(t) {
             let labels: Vec<&str> = host.split('.').collect();
@@ -144,14 +269,56 @@ pub fn move_entry(entries: &mut Vec<AppEntry>, index: usize, delta: isize) -> bo
 }
 
 pub fn launch(target: &str) {
-    if is_url(target) {
-        system::open(target);
-    } else if target.starts_with(APPS_FOLDER) {
-        if !invoke_item(target) {
+    let t = target.trim();
+    let lower = t.to_ascii_lowercase();
+    if is_url(t) {
+        system::open(t);
+    } else if lower.starts_with("keys:") {
+        if let Some(vks) = parse_key_combo(&t[5..]) {
+            // Wait briefly so the island closes and focus returns to the target window.
+            let _ = std::thread::Builder::new().name("deck-keys".into()).spawn(move || {
+                std::thread::sleep(Duration::from_millis(120));
+                system::send_keys(&vks);
+            });
+        }
+    } else if lower.starts_with("cmd:") {
+        let script = t[4..].trim().to_string();
+        if !script.is_empty() {
+            let _ = Command::new("cmd.exe").args(["/C", &script]).creation_flags(CREATE_NO_WINDOW).spawn();
+        }
+    } else if lower.starts_with("ps:") {
+        let script = t[3..].trim().to_string();
+        if !script.is_empty() {
+            let _ = Command::new("powershell.exe")
+                .args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", &script])
+                .creation_flags(CREATE_NO_WINDOW)
+                .spawn();
+        }
+    } else if lower.starts_with("obs:") {
+        let rest = t[4..].trim();
+        let rest_lower = rest.to_ascii_lowercase();
+        if rest_lower.starts_with("keys:") {
+            if let Some(vks) = parse_key_combo(&rest[5..]) {
+                let _ = std::thread::Builder::new().name("deck-obs-keys".into()).spawn(move || {
+                    std::thread::sleep(Duration::from_millis(120));
+                    system::send_keys(&vks);
+                });
+            }
+        } else {
+            let args: &[&str] = match rest_lower.as_str() {
+                "record" => &["recording", "toggle"],
+                "stream" => &["streaming", "toggle"],
+                "replay" => &["replay", "save"],
+                other => &[other],
+            };
+            let _ = Command::new("obs-cmd").args(args).creation_flags(CREATE_NO_WINDOW).spawn();
+        }
+    } else if t.starts_with(APPS_FOLDER) {
+        if !invoke_item(t) {
             log::debug("apps: shell app launch failed");
         }
-    } else if is_local_app(target) {
-        system::open(target);
+    } else if is_local_app(t) {
+        system::open(t);
     }
 }
 
@@ -242,6 +409,35 @@ mod tests {
         assert!(remove_entry(&mut list, 0));
         assert_eq!(list.len(), 1);
         assert_eq!(list[0].name, "One");
+    }
+
+    #[test]
+    fn parses_deck_actions_and_key_combos() {
+        assert_eq!(parse_key_combo("ctrl+shift+m"), Some(vec![0x11, 0x10, b'M' as u16]));
+        assert_eq!(parse_key_combo("f13"), Some(vec![0x7C]));
+        assert_eq!(parse_key_combo("playpause"), Some(vec![0xB3]));
+        assert_eq!(parse_key_combo("bogus"), None);
+
+        assert!(is_valid_target("keys:ctrl+shift+m"));
+        assert!(!is_valid_target("keys:invalid"));
+        assert!(is_valid_target("cmd:notepad"));
+        assert!(is_valid_target("ps:Get-Date"));
+        assert!(is_valid_target("obs:record"));
+        assert!(!is_valid_target("cmd:   "));
+
+        assert_eq!(target_kind("keys:ctrl+c"), EntryKind::Keys);
+        assert_eq!(target_kind("cmd:echo hi"), EntryKind::Cmd);
+        assert_eq!(target_kind("ps:1+1"), EntryKind::Ps);
+        assert_eq!(target_kind("obs:stream"), EntryKind::Obs);
+
+        assert_eq!(
+            parse_deck_input("Mute=keys:ctrl+shift+m"),
+            Some((Some("Mute".into()), "keys:ctrl+shift+m".into()))
+        );
+        assert_eq!(
+            parse_deck_input("https://github.com/a?b=1"),
+            Some((None, "https://github.com/a?b=1".into()))
+        );
     }
 
     #[test]

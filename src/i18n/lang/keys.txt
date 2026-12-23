@@ -1,3 +1,4 @@
++ Action
 +{} background
 +{} more
 0 min
@@ -5,8 +6,11 @@
 7 days
 A note before events
 A thin strip at the end of the dock
+AI
+AI coding sessions
 About this PC
 Accent colour
+Accept notifications on 127.0.0.1:18765/notify
 Accessibility
 Action failed
 Actions
@@ -26,6 +30,7 @@ Animation speed
 Annotate
 App
 Appearance
+Apply volume, mic or theme rules per app
 Apps
 Apps listed in the Task Manager tab
 Apps not kept
@@ -37,6 +42,7 @@ Arrow
 Auto
 Auto-hide
 Automatic
+Automation rules
 Background
 Battery opens
 Behaviour
@@ -172,6 +178,7 @@ Events from the calendars you use
 Every screen
 Extend
 Extract
+Failed
 Fetched from LRCLIB using only the song title and artist
 File shelf
 Files
@@ -235,6 +242,7 @@ Icon size
 Icon zoom
 Icons grow under the pointer
 Icons on a side dock
+Idle
 Images
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes
 In {} days
@@ -285,6 +293,7 @@ Line on Show desktop
 Links
 Live captions
 Loading controls…
+Local webhook
 Location
 Lock screen
 Look for updates
@@ -344,6 +353,7 @@ Next: {}
 Night light
 Night light can't be changed on this Windows build
 No Wi-Fi adapter
+No active AI coding sessions in the last 3 hours
 No app is playing sound
 No app matches
 No lyrics for this track
@@ -386,6 +396,7 @@ Notifications in the island
 Notifications need your permission
 Notifications: not set up yet: see the Notifications tab
 Notifications: set up
+Notify when AI finishes
 Ocean
 Of the words in the island, the dock and Settings
 Off
@@ -516,6 +527,7 @@ Shape
 Share
 Show Windows taskbar
 Show Windows' taskbar
+Show a popup when a busy session completes
 Show desktop
 Show hidden icons
 Show it
@@ -557,7 +569,6 @@ Stopped; the rest wasn't converted
 Storage
 Strip Meta
 Sunset
-Support PixelPerch
 Sync
 Synced lyrics
 Tabs
@@ -676,6 +687,7 @@ Volume with the wheel
 Volume, Wi-Fi and more in one click
 Wait for this one first
 Wallpaper
+Watch Antigravity, Claude, Codex and Copilot
 Weather
 What drops down from the island
 What the closed island shows
@@ -728,6 +740,7 @@ With Auto-hide on
 With more than one screen
 Without it, right-click the island for Settings and Quit
 Without it, the strip lights up only under the pointer
+Working
 Working on it…
 W{}
 Yesterday

@@ -21,8 +21,11 @@ pub struct SystemSample {
     pub mem_total: u64,
     pub gpu: Option<f32>,
     pub gpu_temp_c: Option<u32>,
+    pub gpu_vram: Option<(u64, u64)>,
     pub disk_bps: u64,
+    pub disk_space: Option<(u64, u64)>,
     pub net_bps: u64,
+    pub ping_ms: Option<u32>,
     pub apps: Vec<AppRow>,
     /// A new timed reading; false for rows sent again after a sort or a
     /// search, which must not move the graphs (#39).
@@ -102,6 +105,10 @@ struct State {
     prev_net: u64,
     prev_at: Instant,
     cpus: u32,
+    tick: u64,
+    cached_disk: Option<(u64, u64)>,
+    cached_ping: Option<u32>,
+    cached_smi: Option<(f32, u32, u64, u64)>,
     last: SystemSample,
     all_rows: Vec<AppRow>,
 }
@@ -123,6 +130,10 @@ impl State {
             prev_net: 0,
             prev_at: Instant::now(),
             cpus: std::thread::available_parallelism().map_or(1, |n| n.get() as u32),
+            tick: 0,
+            cached_disk: None,
+            cached_ping: None,
+            cached_smi: None,
             last: SystemSample::default(),
             all_rows: Vec::new(),
         }
@@ -162,9 +173,28 @@ impl State {
         let net_bps = (net.saturating_sub(self.prev_net) as f64 / secs) as u64;
         self.prev_net = net;
 
-        let (gpu, gpu_temp_c, disk_bps) = self.gpu_and_disk();
+        let (gpu, gpu_temp_c, gpu_vram, disk_bps) = self.gpu_and_disk();
+        let refresh_slow = self.tick % 3 == 0;
+        if refresh_slow {
+            self.cached_disk = sys::disk_space();
+            self.cached_ping = sys::ping_ms();
+        }
+        self.tick = self.tick.wrapping_add(1);
         let (mem_used, mem_total) = sys::memory();
-        self.last = SystemSample { cpu, mem_used, mem_total, gpu, gpu_temp_c, disk_bps, net_bps, apps: Vec::new(), reading: false };
+        self.last = SystemSample {
+            cpu,
+            mem_used,
+            mem_total,
+            gpu,
+            gpu_temp_c,
+            gpu_vram,
+            disk_bps,
+            disk_space: self.cached_disk,
+            net_bps,
+            ping_ms: self.cached_ping,
+            apps: Vec::new(),
+            reading: false,
+        };
         SystemSample { reading: true, ..self.resend() }
     }
 
@@ -185,12 +215,12 @@ impl State {
         SystemSample { apps: rows, ..self.last.clone() }
     }
 
-    fn gpu_and_disk(&mut self) -> (Option<f32>, Option<u32>, u64) {
-        let Some(pdh) = &self.pdh else { return (None, None, 0) };
+    fn gpu_and_disk(&mut self) -> (Option<f32>, Option<u32>, Option<(u64, u64)>, u64) {
+        let Some(pdh) = &self.pdh else { return (None, None, None, 0) };
         pdh.collect();
         let inst = pdh.gpu_instances();
         let disk = pdh.disk_bps();
-        let gpu = super::calc::gpu_percent(&inst);
+        let mut gpu = super::calc::gpu_percent(&inst);
         // Only ask NVML while the NVIDIA GPU is already awake: querying a
         // sleeping laptop dGPU would wake it and cost battery.
         let awake = self.nvidia.is_some_and(|luid| super::calc::luid_busy(&inst, luid));
@@ -198,7 +228,18 @@ impl State {
             self.nvml = Nvml::load();
             self.nvml_failed = self.nvml.is_none();
         }
-        let temp = if awake { self.nvml.as_ref().and_then(Nvml::temperature) } else { None };
-        (gpu, temp, disk)
+        let mut temp = if awake { self.nvml.as_ref().and_then(Nvml::temperature) } else { None };
+        let mut vram = if awake { self.nvml.as_ref().and_then(Nvml::memory) } else { None };
+        if awake && self.nvml.is_none() {
+            if self.tick % 3 == 0 {
+                self.cached_smi = sys::nvidia_smi_fallback();
+            }
+            if let Some((u, t, used, total)) = self.cached_smi {
+                gpu = gpu.or(Some(u));
+                temp = temp.or(Some(t));
+                vram = vram.or(Some((used, total)));
+            }
+        }
+        (gpu, temp, vram, disk)
     }
 }
