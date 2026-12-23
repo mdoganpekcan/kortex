@@ -106,6 +106,8 @@ pub enum AppEvent {
     Beyin(crate::beyin::News),
     /// Live AI coding session updates (Antigravity / Claude / Codex / Copilot).
     AiSessions(Vec<crate::ai_sessions::AiSession>),
+    /// Antigravity quota remaining percentages and reset timestamps.
+    AiQuotas(Vec<crate::ai_sessions::QuotaBucket>),
     /// Generic Dynamic Island notification popup (webhook, AI completion, automation).
     Notify { glyph: char, title: String, detail: String },
     Shelf(crate::shelf::News),

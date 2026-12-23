@@ -1571,6 +1571,7 @@ impl App {
             | AppEvent::AppsPicked(_)
             | AppEvent::Beyin(_)
             | AppEvent::AiSessions(_)
+            | AppEvent::AiQuotas(_)
             | AppEvent::TaskSample(_)
             | AppEvent::ClipboardChanged
             | AppEvent::Notifications(_)

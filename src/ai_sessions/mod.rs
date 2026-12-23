@@ -6,7 +6,9 @@
 use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::{Read, Seek, SeekFrom};
+use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde_json::Value;
@@ -14,6 +16,9 @@ use serde_json::Value;
 use crate::events::{AppEvent, EventSender};
 
 const POLL_SECS: u64 = 4;
+const QUOTA_OK_TICKS: u64 = 30; // 120 seconds
+const QUOTA_FAIL_TICKS: u64 = 225; // 15 minutes
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const MAX_AGE_SECS: u64 = 3 * 3600;
 const AGY_BUSY_AGE_SECS: u64 = 180;
 const OTHER_BUSY_AGE_SECS: u64 = 20;
@@ -565,12 +570,210 @@ fn collect_copilot(dir: &Path, cutoff: u64, now: u64, out: &mut Vec<AiSession>) 
     }
 }
 
-/// Spawns a lightweight background watcher that polls local AI session files every 4 seconds.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct QuotaBucket {
+    /// Short label e.g. "Gemini 5h", "Gemini 7d", "Claude/GPT 5h", "Claude/GPT 7d".
+    pub label: String,
+    /// Remaining quota percentage (0..=100).
+    pub remaining_pct: u8,
+    /// Optional UTC Unix timestamp when this bucket resets (epoch/1970 ignored).
+    pub reset_unix: Option<i64>,
+}
+
+/// Formats a reset countdown relative to `now_unix` (e.g. `"3h 34m"`, `"5d 17h"`, `"12m"`).
+pub fn format_reset_in(reset_unix: i64, now_unix: i64) -> Option<String> {
+    let diff = reset_unix - now_unix;
+    if diff <= 0 {
+        return None;
+    }
+    if diff >= 86_400 {
+        Some(format!("{}d {}h", diff / 86_400, (diff % 86_400) / 3600))
+    } else if diff >= 3600 {
+        Some(format!("{}h {}m", diff / 3600, (diff % 3600) / 60))
+    } else {
+        Some(format!("{}m", (diff / 60).max(1)))
+    }
+}
+
+/// Parses an `agy --version` string (e.g. `"1.5.19"` or `"v1.5.22"`) into `(major, minor, patch)`.
+pub fn parse_agy_version(text: &str) -> Option<(u32, u32, u32)> {
+    let clean = text.trim().trim_start_matches('v').trim_start_matches('V');
+    let first = clean.split_whitespace().next()?;
+    let mut parts = first.split('.');
+    let major = parts.next()?.parse().ok()?;
+    let minor = parts.next()?.parse().ok()?;
+    let patch = parts.next().unwrap_or("0").split(|c: char| !c.is_ascii_digit()).next()?.parse().ok()?;
+    Some((major, minor, patch))
+}
+
+fn find_agy_cli() -> Option<PathBuf> {
+    if let Some(home) = home_dir() {
+        let p = home.join(".gemini").join("bin").join("agy.exe");
+        if p.is_file() {
+            return Some(p);
+        }
+    }
+    if let Some(local) = std::env::var_os("LOCALAPPDATA") {
+        let p = PathBuf::from(local).join("agy").join("bin").join("agy.exe");
+        if p.is_file() {
+            return Some(p);
+        }
+    }
+    if let Some(paths) = std::env::var_os("PATH") {
+        for dir in std::env::split_paths(&paths) {
+            let p = dir.join("agy.exe");
+            if p.is_file() {
+                return Some(p);
+            }
+        }
+    }
+    None
+}
+
+/// Parses the JSON output of `agy -p /usage --output-format json` or `agy usage --json`.
+pub fn parse_agy_usage_json(json: &str) -> Option<Vec<QuotaBucket>> {
+    let trimmed = json.trim();
+    if trimmed.is_empty() || trimmed.len() > 1 << 20 || !trimmed.starts_with('{') {
+        return None;
+    }
+    let root: Value = serde_json::from_str(trimmed).ok()?;
+    if root.get("status").and_then(Value::as_str) != Some("SUCCESS") {
+        return None;
+    }
+    let cmd = root.get("command")?;
+    if cmd.get("name").and_then(Value::as_str) != Some("usage") {
+        return None;
+    }
+    let groups = cmd
+        .get("data")
+        .and_then(|d| d.get("groups"))
+        .or_else(|| root.get("response").and_then(|r| r.get("groups")))
+        .or_else(|| root.get("groups"))
+        .and_then(Value::as_array)?;
+
+    let mut entries: Vec<(u8, u8, QuotaBucket)> = Vec::new();
+    for g in groups {
+        let group_name = g
+            .get("displayName")
+            .or_else(|| g.get("name"))
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .trim();
+        let lower = group_name.to_ascii_lowercase();
+        let (group_prefix, group_rank) = if lower.contains("gemini") {
+            ("Gemini", 0u8)
+        } else if lower.contains("claude") || lower.contains("gpt") {
+            ("Claude/GPT", 1u8)
+        } else {
+            (group_name, 2u8)
+        };
+
+        let Some(buckets) = g.get("buckets").and_then(Value::as_array) else {
+            continue;
+        };
+        for b in buckets {
+            if b.get("disabled").and_then(Value::as_bool) == Some(true) {
+                continue;
+            }
+            let rem = b
+                .get("remaining")
+                .and_then(|r| r.get("remainingFraction"))
+                .or_else(|| b.get("remainingFraction"))
+                .or_else(|| b.get("remaining_fraction"))
+                .and_then(Value::as_f64);
+            let Some(rem) = rem.filter(|&r| (0.0..=1.0).contains(&r)) else {
+                continue;
+            };
+            let remaining_pct = (rem * 100.0).round().clamp(0.0, 100.0) as u8;
+
+            let bucket_id = b
+                .get("bucketId")
+                .or_else(|| b.get("id"))
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            let window = b.get("window").and_then(Value::as_str).unwrap_or("");
+            let id_lower = bucket_id.to_ascii_lowercase();
+            let (suffix, win_rank) = if window == "5h" || id_lower.contains("5h") {
+                ("5h", 0u8)
+            } else if window == "weekly" || id_lower.contains("weekly") {
+                ("7d", 1u8)
+            } else {
+                (
+                    b.get("displayName")
+                        .or_else(|| b.get("name"))
+                        .and_then(Value::as_str)
+                        .unwrap_or(bucket_id),
+                    2u8,
+                )
+            };
+            let label = if group_prefix.is_empty() {
+                suffix.to_string()
+            } else {
+                format!("{group_prefix} {suffix}")
+            };
+
+            let reset_unix = b
+                .get("reset_time")
+                .or_else(|| b.get("resetTime"))
+                .and_then(Value::as_str)
+                .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
+                .map(|dt| dt.timestamp())
+                .filter(|&ts| ts > 86_400);
+
+            entries.push((group_rank, win_rank, QuotaBucket { label, remaining_pct, reset_unix }));
+        }
+    }
+
+    entries.sort_by_key(|(gr, wr, _)| (*gr, *wr));
+    let out: Vec<QuotaBucket> = entries.into_iter().map(|(_, _, b)| b).collect();
+    (!out.is_empty()).then_some(out)
+}
+
+/// Queries the local `agy` CLI for Antigravity usage quotas (zero network API keys needed).
+pub fn fetch_agy_quotas() -> Option<Vec<QuotaBucket>> {
+    let agy = find_agy_cli()?;
+    let ver_out = Command::new(&agy)
+        .arg("--version")
+        .env("AGY_CLI_DISABLE_AUTO_UPDATE", "true")
+        .env("BROWSER", "false")
+        .stdin(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .ok()?;
+    if !ver_out.status.success() {
+        return None;
+    }
+    let ver = parse_agy_version(&String::from_utf8_lossy(&ver_out.stdout))?;
+    if ver < (1, 1, 11) {
+        return None;
+    }
+    let mut cmd = Command::new(&agy);
+    if ver >= (1, 5, 22) {
+        cmd.args(["usage", "--json"]);
+    } else {
+        cmd.args(["-p", "/usage", "--output-format", "json", "--print-timeout", "15s"]);
+    }
+    let out = cmd
+        .env("AGY_CLI_DISABLE_AUTO_UPDATE", "true")
+        .env("BROWSER", "false")
+        .stdin(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .ok()?;
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    parse_agy_usage_json(&stdout)
+}
+
+/// Spawns a lightweight background watcher that polls local AI session files every 4 seconds
+/// and refreshes Antigravity quotas every 2 minutes (or every 15 minutes after a failure).
 pub fn start_watcher(tx: EventSender, notify_on_done: bool) {
     let spawned = std::thread::Builder::new().name("kortex-ai-watch".into()).spawn(move || {
         let mut last: Vec<AiSession> = Vec::new();
+        let mut last_quotas: Option<Vec<QuotaBucket>> = None;
         let mut busy: HashMap<String, String> = HashMap::new();
         let mut first = true;
+        let mut tick: u64 = 0;
+        let mut next_quota_tick: u64 = 0;
         loop {
             let current = scan_sessions();
             if !first && notify_on_done {
@@ -601,7 +804,22 @@ pub fn start_watcher(tx: EventSender, notify_on_done: bool) {
                 last = current.clone();
                 tx.send(AppEvent::AiSessions(current));
             }
+            if tick >= next_quota_tick {
+                match fetch_agy_quotas() {
+                    Some(q) => {
+                        if last_quotas.as_ref() != Some(&q) {
+                            last_quotas = Some(q.clone());
+                            tx.send(AppEvent::AiQuotas(q));
+                        }
+                        next_quota_tick = tick.saturating_add(QUOTA_OK_TICKS);
+                    }
+                    None => {
+                        next_quota_tick = tick.saturating_add(QUOTA_FAIL_TICKS);
+                    }
+                }
+            }
             first = false;
+            tick = tick.saturating_add(1);
             std::thread::sleep(Duration::from_secs(POLL_SECS));
         }
     });
@@ -702,5 +920,44 @@ mod tests {
         let (arch, title) = parse_pbtxt_annotation("title: \"check archived:true\" meta { archived: true }");
         assert!(!arch);
         assert_eq!(title.as_deref(), Some("check archived:true"));
+    }
+
+    #[test]
+    fn parses_agy_usage_json_and_version_and_countdown() {
+        assert_eq!(parse_agy_version("1.5.19"), Some((1, 5, 19)));
+        assert_eq!(parse_agy_version("v1.5.22\n"), Some((1, 5, 22)));
+        assert_eq!(parse_agy_version("bad"), None);
+
+        let sample = r#"{
+            "status":"SUCCESS",
+            "command":{"name":"usage","data":{"groups":[
+                {"name":"Claude and GPT models","buckets":[
+                    {"id":"3p-weekly","window":"weekly","remaining_fraction":1,"reset_time":"1970-01-01T00:00:00Z"},
+                    {"id":"3p-5h","window":"5h","remaining_fraction":0.92,"reset_time":"2026-12-24T01:00:00Z"},
+                    {"id":"disabled-b","window":"5h","remaining_fraction":0.5,"disabled":true}
+                ]},
+                {"name":"Gemini Models","buckets":[
+                    {"id":"gemini-weekly","window":"weekly","remaining_fraction":0.8462,"reset_time":"2026-12-29T14:21:59Z"},
+                    {"id":"gemini-5h","window":"5h","remaining_fraction":0.4478,"reset_time":"2026-12-24T00:35:54Z"}
+                ]}
+            ]}}
+        }"#;
+        let q = parse_agy_usage_json(sample).expect("parsed quotas");
+        assert_eq!(q.len(), 4);
+        assert_eq!(q[0].label, "Gemini 5h");
+        assert_eq!(q[0].remaining_pct, 45);
+        assert!(q[0].reset_unix.is_some());
+        assert_eq!(q[1].label, "Gemini 7d");
+        assert_eq!(q[1].remaining_pct, 85);
+        assert_eq!(q[2].label, "Claude/GPT 5h");
+        assert_eq!(q[2].remaining_pct, 92);
+        assert_eq!(q[3].label, "Claude/GPT 7d");
+        assert_eq!(q[3].remaining_pct, 100);
+        assert_eq!(q[3].reset_unix, None);
+
+        assert_eq!(format_reset_in(10_000, 10_000), None);
+        assert_eq!(format_reset_in(10_720, 10_000).as_deref(), Some("12m"));
+        assert_eq!(format_reset_in(22_840, 10_000).as_deref(), Some("3h 34m"));
+        assert_eq!(format_reset_in(10_000 + 5 * 86_400 + 17 * 3600, 10_000).as_deref(), Some("5d 17h"));
     }
 }

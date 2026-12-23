@@ -5,7 +5,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RET
 use super::News;
 use super::cli::{self, DoctorSummary, ReceiptItem, SearchHit};
 use super::visualizer;
-use crate::ai_sessions::{AiSession, SessionStatus};
+use crate::ai_sessions::{self, AiSession, QuotaBucket, SessionStatus};
 use crate::config::Rgba;
 use crate::events::AppEvent;
 use crate::i18n::tr;
@@ -24,7 +24,9 @@ const GLYPH_DONE: char = '\u{E73E}';
 const GLYPH_ERR: char = '\u{E783}';
 const GLYPH_AI: char = '\u{E99A}';
 const C_BUSY: Rgba = Rgba(0x5C, 0xE0, 0x8A, 0xFF);
+const C_WARN: Rgba = Rgba(0xFF, 0xB8, 0x4D, 0xFF);
 const C_ERR: Rgba = Rgba(0xFF, 0x5C, 0x5C, 0xFF);
+const QUOTA_H: f32 = 38.0;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
@@ -42,6 +44,7 @@ pub enum BeyinAction {
     OpenVisualizer,
     OpenWeb,
     OpenHit(usize),
+    RefreshQuotas,
 }
 
 pub struct BeyinPanel {
@@ -52,6 +55,7 @@ pub struct BeyinPanel {
     receipts: Vec<ReceiptItem>,
     hits: Vec<SearchHit>,
     sessions: Vec<AiSession>,
+    quotas: Vec<QuotaBucket>,
     status_line: String,
     popups: Vec<PopupKind>,
 }
@@ -72,6 +76,7 @@ impl BeyinPanel {
             receipts: Vec::new(),
             hits: Vec::new(),
             sessions: Vec::new(),
+            quotas: Vec::new(),
             status_line: String::new(),
             popups: Vec::new(),
         }
@@ -192,13 +197,61 @@ impl Panel for BeyinPanel {
         let bold = TextStyle { size: 11.5, weight: 600, color: theme.text, ..TextStyle::default() };
 
         if self.mode == Mode::Ai {
-            let list_y = area.y + BAR_H + 10.0;
+            let mut list_y = area.y + BAR_H + 10.0;
+            let max_rows = if self.quotas.is_empty() { 5 } else { 4 };
+
+            if !self.quotas.is_empty() {
+                let qy = area.y + BAR_H + 8.0;
+                let shown = self.quotas.len().min(4);
+                let qgap = 6.0;
+                let qw = (area.w - qgap * (shown - 1) as f32) / shown as f32;
+                let now_ts = chrono::Utc::now().timestamp();
+                let bar_bg = Rgba(theme.text.0, theme.text.1, theme.text.2, 0x22);
+                let strip = RectF { x: area.x, y: qy, w: area.w, h: QUOTA_H };
+                hits.push(HitRegion { rect: strip, action: Action::Beyin(BeyinAction::RefreshQuotas), drag: false });
+
+                for (i, q) in self.quotas.iter().take(4).enumerate() {
+                    let rx = area.x + i as f32 * (qw + qgap);
+                    let card = RectF { x: rx, y: qy, w: qw, h: QUOTA_H };
+                    p.round_rect(card, 7.0, pill_bg);
+                    let col = if q.remaining_pct > 50 {
+                        C_BUSY
+                    } else if q.remaining_pct > 20 {
+                        C_WARN
+                    } else {
+                        C_ERR
+                    };
+                    let lbl_st = TextStyle { size: 9.0, weight: 600, color: theme.subtext, ..TextStyle::default() };
+                    let pct_st = TextStyle { size: 10.0, weight: 700, color: col, align: Align::Right, ..TextStyle::default() };
+                    let top_r = RectF { x: rx + 7.0, y: qy + 3.0, w: qw - 14.0, h: 13.0 };
+                    p.text(&q.label, top_r, &lbl_st);
+                    p.text(&format!("{}%", q.remaining_pct), top_r, &pct_st);
+
+                    let bar = RectF { x: rx + 7.0, y: qy + 19.0, w: (qw - 14.0).max(8.0), h: 4.0 };
+                    p.round_rect(bar, 2.0, bar_bg);
+                    let fill_w = (bar.w * q.remaining_pct as f32 / 100.0).max(if q.remaining_pct > 0 { 2.0 } else { 0.0 });
+                    if fill_w > 0.0 {
+                        p.round_rect(RectF { w: fill_w, ..bar }, 2.0, col);
+                    }
+
+                    let reset_txt = q
+                        .reset_unix
+                        .and_then(|ts| ai_sessions::format_reset_in(ts, now_ts))
+                        .unwrap_or_else(|| if q.remaining_pct >= 100 { "100%".into() } else { String::new() });
+                    if !reset_txt.is_empty() {
+                        let rst_st = TextStyle { size: 8.5, color: theme.subtext, align: Align::Right, ..TextStyle::default() };
+                        p.text(&reset_txt, RectF { x: rx + 7.0, y: qy + 24.0, w: qw - 14.0, h: 11.0 }, &rst_st);
+                    }
+                }
+                list_y = qy + QUOTA_H + 8.0;
+            }
+
             let list_h = (area.y + area.h - list_y).max(0.0);
             if self.sessions.is_empty() {
                 p.text(tr("No active AI coding sessions in the last 3 hours"), RectF { x: area.x, y: list_y, w: area.w, h: list_h }, &soft);
                 return;
             }
-            for (i, s) in self.sessions.iter().take(5).enumerate() {
+            for (i, s) in self.sessions.iter().take(max_rows).enumerate() {
                 let ry = list_y + i as f32 * 28.0;
                 if ry + 26.0 > area.y + area.h {
                     break;
@@ -313,12 +366,25 @@ impl Panel for BeyinPanel {
                 }
                 false
             }
+            BeyinAction::RefreshQuotas => {
+                let tx = ctx.tx.clone();
+                net::spawn("agy-quota-refresh", move || {
+                    if let Some(q) = ai_sessions::fetch_agy_quotas() {
+                        tx.send(AppEvent::AiQuotas(q));
+                    }
+                });
+                false
+            }
         }
     }
 
     fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
         if let AppEvent::AiSessions(list) = e {
             self.sessions = list.clone();
+            return true;
+        }
+        if let AppEvent::AiQuotas(q) = e {
+            self.quotas = q.clone();
             return true;
         }
         let AppEvent::Beyin(news) = e else { return false };
