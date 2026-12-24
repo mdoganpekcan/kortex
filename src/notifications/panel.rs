@@ -99,6 +99,25 @@ fn card_at(cards: &[Card], x: f32, y: f32) -> Option<Card> {
     cards.iter().copied().find(|c| c.seen.contains(x, y) && !card_buttons(c.whole).iter().any(|b| b.contains(x, y)))
 }
 
+/// Clips scrolled notification item hit regions vertically to `list` bounds so a
+/// partially scrolled card never steals clicks from the header (e.g. Clear all).
+fn clip_list_hits(hits: &mut Vec<HitRegion>, list: RectF) {
+    let bottom = list.y + list.h;
+    hits.retain_mut(|h| {
+        if !matches!(h.action, Action::Notif(NotifAction::Open(_) | NotifAction::Dismiss(_) | NotifAction::Mute(_))) {
+            return true;
+        }
+        let top = h.rect.y.max(list.y);
+        let end = (h.rect.y + h.rect.h).min(bottom);
+        if end <= top {
+            return false;
+        }
+        h.rect.y = top;
+        h.rect.h = end - top;
+        true
+    });
+}
+
 /// A card's mute and close buttons, at its top right.
 fn card_buttons(r: RectF) -> [RectF; 2] {
     let at = |from_right: f32| RectF { x: r.x + r.w - from_right, y: r.y + 4.0, w: 26.0, h: 26.0 };
@@ -330,9 +349,8 @@ impl Panel for NotifPanel {
             }
         }
         p.pop_clip();
-        // Rows scrolled out of view must not take clicks.
-        hits.retain(|h| !matches!(h.action, Action::Notif(NotifAction::Open(_) | NotifAction::Dismiss(_) | NotifAction::Mute(_)))
-            || (h.rect.y + h.rect.h > list.y && h.rect.y < list.y + list.h));
+        // Rows scrolled past the list edge must not take clicks over the header.
+        clip_list_hits(hits, list);
     }
 
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
@@ -517,6 +535,22 @@ mod tests {
         let (a, b) = (n(1, "A"), n(2, "A"));
         let g = vec![("A".to_string(), vec![&a, &b])];
         assert_eq!(list_height(&g), GROUP_H + 2.0 * (ITEM_H + GAP));
+    }
+
+    #[test]
+    fn scrolled_card_hits_are_clipped_below_clear_all_button() {
+        let list = RectF { x: 0.0, y: 32.0, w: 500.0, h: 160.0 };
+        let clear = RectF { x: 400.0, y: 0.0, w: 96.0, h: 24.0 };
+        let mut hits = vec![
+            HitRegion { rect: clear, action: Action::Notif(NotifAction::DismissAll), drag: false },
+            HitRegion { rect: RectF { x: 0.0, y: 4.0, w: 500.0, h: 54.0 }, action: Action::Notif(NotifAction::Open(1)), drag: false },
+            HitRegion { rect: RectF { x: 440.0, y: 8.0, w: 26.0, h: 26.0 }, action: Action::Notif(NotifAction::Mute(1)), drag: false },
+            HitRegion { rect: RectF { x: 0.0, y: -60.0, w: 500.0, h: 54.0 }, action: Action::Notif(NotifAction::Open(2)), drag: false },
+        ];
+        clip_list_hits(&mut hits, list);
+        assert_eq!(crate::ui::hit::hit_test(&hits, 450.0, 12.0).map(|h| &h.action), Some(&Action::Notif(NotifAction::DismissAll)));
+        assert_eq!(crate::ui::hit::hit_test(&hits, 200.0, 40.0).map(|h| &h.action), Some(&Action::Notif(NotifAction::Open(1))));
+        assert!(!hits.iter().any(|h| h.action == Action::Notif(NotifAction::Open(2))));
     }
 
     #[test]
