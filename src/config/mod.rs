@@ -885,7 +885,7 @@ pub struct BeyinCfg {
 
 impl Default for BeyinCfg {
     fn default() -> Self {
-        Self { vault: r"C:\Users\velcr\Documents\MY_AGENTS\agybeynim".into() }
+        Self { vault: String::new() }
     }
 }
 
