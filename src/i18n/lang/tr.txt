@@ -290,6 +290,13 @@ Keep what you copy	Kopyaladıklarınızı saklayın
 Kept in the Tools tab	Araçlar sekmesinde saklandı
 Keyboard language	Klavye dili
 Kortex Settings	Kortex Ayarları
+Kortex Setup	Kortex Kurulumu
+Kortex is removed	Kortex kaldırıldı
+Kortex is running	Kortex çalışıyor
+Kortex is still in use: {}	Kortex hâlâ kullanımda: {}
+Kortex is still running and couldn't be closed: {}	Kortex hâlâ çalışıyor ve kapatılamadı: {}
+Kortex isn't in that folder any more	Kortex artık o klasörde değil
+Kortex needs Windows 11.	Kortex için Windows 11 gerekir.
 Kortex's controls on the island, or Windows' quick settings	Adadaki Kortex denetimlerini veya Windows hızlı ayarlarını açar
 Kortex's own dock	Kortex'in kendi alt barı
 Language	Dil
@@ -429,7 +436,7 @@ One moment	Bir saniye
 One-shot	Tek atış
 One-shot command bar or short RAM chat history	Tek atışlık komut veya RAM'de kısa sohbet geçmişi
 Only icons on the buttons	Düğmelerde yalnızca simgeler
-Only read: PixelPerch never changes your calendar.	Salt okunur: PixelPerch takviminizi asla değiştirmez.
+Only read: Kortex never changes your calendar.	Salt okunur: Kortex takviminizi asla değiştirmez.
 Only that screen's	Yalnızca o ekrandakiler
 Opacity	Opaklık
 Open	Aç
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	Herhangi bir uygulamadan bir alan veya pe
 Pin to taskbar	Görev çubuğuna sabitle
 Pinned	Sabitlenenler
 Pinned items are always kept	Sabitlenen öğeler her zaman saklanır
-PixelPerch Setup	PixelPerch Kurulumu
-PixelPerch is removed	PixelPerch kaldırıldı
-PixelPerch is running	PixelPerch çalışıyor
-PixelPerch is still in use: {}	PixelPerch hâlâ kullanımda: {}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch hâlâ çalışıyor ve kapatılamadı: {}
-PixelPerch isn't in that folder any more	PixelPerch artık o klasörde değil
-PixelPerch needs Windows 11.	PixelPerch için Windows 11 gerekir.
 Player doesn't report progress	Oynatıcı ilerleme bilgisi bildirmiyor
 Player to follow	İzlenecek oynatıcı
 Pop up when Windows' banners are off	Windows bildirim bantları kapalıyken de göster
@@ -483,7 +483,6 @@ Preview files with Space	Space ile dosya önizleme
 Printers and scanners	Yazıcılar ve tarayıcılar
 Privacy and security	Gizlilik ve güvenlik
 Project	Yansıt
-Project page	Proje sayfası
 Push the pointer against the edge to bring the dock back	Dock'u geri getirmek için işaretçiyi kenara doğru itin
 Quick	Hızlı
 Quick Controls	Hızlı Denetimler
@@ -503,8 +502,8 @@ Redact	Sansürle
 Reminder	Anımsatıcı
 Remote Desktop	Uzak Masaüstü
 Remove	Kaldır
-Remove PixelPerch	PixelPerch'ü kaldır
-Remove PixelPerch from this PC?	PixelPerch bu bilgisayardan kaldırılsın mı?
+Remove Kortex	Kortex'ü kaldır
+Remove Kortex from this PC?	Kortex bu bilgisayardan kaldırılsın mı?
 Removing. Windows may ask for your permission…	Kaldırılıyor. Windows izninizi isteyebilir…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Açmak için işaretçiyi ekranın üstündeki adanın üzerinde bekletin. Windows ile başlar; bu ve diğer her şey Ayarlar'dadır.
 Restart	Yeniden başlat
@@ -646,7 +645,7 @@ This file can't be made into that format	Bu dosya o biçime dönüştürülemez
 This file can't be read: {}	Bu dosya okunamıyor: {}
 This file couldn't be converted	Bu dosya dönüştürülemedi
 This file isn't whole ({} names)	Bu dosya eksik ({} ad)
-This is PixelPerch {}	Bu, PixelPerch {}
+This is Kortex {}	Bu, Kortex {}
 This is the newest	En yeni sürümü kullanıyorsunuz
 This needs Microsoft Office or LibreOffice	Bunun için Microsoft Office veya LibreOffice gerekir
 Thunderstorm	Gök gürültülü fırtına
@@ -719,7 +718,7 @@ Wheel size	Çark boyutu
 When a network connects or disconnects	Bir ağa bağlanıldığında veya bağlantı kesildiğinde
 When nothing is playing	Hiçbir şey çalmıyorken
 When several apps have music, the island shows this one	Birden çok uygulamada müzik varken ada bunu gösterir
-Where PixelPerch goes	PixelPerch yükleme konumu
+Where Kortex goes	Kortex yükleme konumu
 Where things are kept, and the version	Verilerin saklandığı yer ve sürüm
 Which monitor shows the island	Adanın gösterileceği monitör
 Which tabs the open island has, and their keys	Açık adadaki sekmeler ve tuşları
@@ -734,7 +733,7 @@ Windows Security	Windows Güvenliği
 Windows Update	Windows Update
 Windows accent colour	Windows vurgu rengi
 Windows asks for your permission once	Windows izninizi bir kez ister
-Windows asks once; PixelPerch then restarts	Windows bir kez sorar; ardından PixelPerch yeniden başlar
+Windows asks once; Kortex then restarts	Windows bir kez sorar; ardından Kortex yeniden başlar
 Windows behind don't show through; music colours still do	Arkadaki pencereler görünmez; müzik renkleri yine görünür
 Windows blue	Windows mavisi
 Windows can't read that picture	Windows bu resmi okuyamıyor

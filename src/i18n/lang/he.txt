@@ -290,6 +290,13 @@ Keep what you copy	שמור את מה שאתה מעתיק
 Kept in the Tools tab	נשמר בכרטיסיית הכלים
 Keyboard language	שפת המקלדת
 Kortex Settings	Kortex Settings
+Kortex Setup	התקנת Kortex
+Kortex is removed	Kortex הוסר
+Kortex is running	Kortex פועל
+Kortex is still in use: {}	Kortex עדיין בשימוש: {}
+Kortex is still running and couldn't be closed: {}	Kortex עדיין פועל ולא ניתן היה לסגור אותו: {}
+Kortex isn't in that folder any more	Kortex כבר לא נמצא בתיקייה זו
+Kortex needs Windows 11.	Kortex דורש Windows 11.
 Kortex's controls on the island, or Windows' quick settings	הפקדים של Kortex באי או ההגדרות המהירות של Windows
 Kortex's own dock	המעגן של Kortex
 Language	שפה
@@ -429,7 +436,7 @@ One moment	רגע אחד
 One-shot	חד-פעמי
 One-shot command bar or short RAM chat history	שורת פקודה חד-פעמית או היסטוריית צ'אט קצרה בזיכרון
 Only icons on the buttons	סמלים בלבד על הלחצנים
-Only read: PixelPerch never changes your calendar.	קריאה בלבד: PixelPerch לעולם לא משנה את לוח השנה שלך.
+Only read: Kortex never changes your calendar.	קריאה בלבד: Kortex לעולם לא משנה את לוח השנה שלך.
 Only that screen's	רק של אותו מסך
 Opacity	אטימות
 Open	פתח
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	בחר אזור או חלון, מכל י�
 Pin to taskbar	הצמד לשורת המשימות
 Pinned	מוצמד
 Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
-PixelPerch Setup	התקנת PixelPerch
-PixelPerch is removed	PixelPerch הוסר
-PixelPerch is running	PixelPerch פועל
-PixelPerch is still in use: {}	PixelPerch עדיין בשימוש: {}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch עדיין פועל ולא ניתן היה לסגור אותו: {}
-PixelPerch isn't in that folder any more	PixelPerch כבר לא נמצא בתיקייה זו
-PixelPerch needs Windows 11.	PixelPerch דורש Windows 11.
 Player doesn't report progress	הנגן אינו מדווח על התקדמות
 Player to follow	נגן למעקב
 Pop up when Windows' banners are off	הצג גם כשהבאנרים של Windows כבויים
@@ -483,7 +483,6 @@ Preview files with Space	תצוגה מקדימה של קבצים עם רווח
 Printers and scanners	מדפסות וסורקים
 Privacy and security	פרטיות ואבטחה
 Project	הקרנה
-Project page	דף הפרויקט
 Push the pointer against the edge to bring the dock back	דחוף את המצביע אל הקצה כדי להחזיר את תחנת העגינה
 Quick	מהיר
 Quick Controls	פקדים מהירים
@@ -503,8 +502,8 @@ Redact	צנזר
 Reminder	תזכורת
 Remote Desktop	שולחן עבודה מרוחק
 Remove	הסר
-Remove PixelPerch	הסר את PixelPerch
-Remove PixelPerch from this PC?	להסיר את PixelPerch ממחשב זה?
+Remove Kortex	הסר את Kortex
+Remove Kortex from this PC?	להסיר את Kortex ממחשב זה?
 Removing. Windows may ask for your permission…	מסיר. ייתכן ש-Windows יבקש את הרשאתך…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	השאר את המצביע על האי בראש המסך כדי לפתוח אותו. הוא מופעל עם Windows; את זה ואת כל השאר אפשר לשנות בהגדרות שלו.
 Restart	הפעל מחדש
@@ -646,7 +645,7 @@ This file can't be made into that format	לא ניתן להמיר את הקוב�
 This file can't be read: {}	לא ניתן לקרוא את הקובץ: {}
 This file couldn't be converted	לא ניתן היה להמיר את הקובץ
 This file isn't whole ({} names)	הקובץ אינו שלם ({} שמות)
-This is PixelPerch {}	זוהי גרסה {} של PixelPerch
+This is Kortex {}	זוהי גרסה {} של Kortex
 This is the newest	זו הגרסה העדכנית ביותר
 This needs Microsoft Office or LibreOffice	לשם כך נדרש Microsoft Office או LibreOffice
 Thunderstorm	סופת רעמים
@@ -719,7 +718,7 @@ Wheel size	גודל הגלגל
 When a network connects or disconnects	כשרשת מתחברת או מתנתקת
 When nothing is playing	כששום דבר לא מתנגן
 When several apps have music, the island shows this one	כשכמה יישומים מנגנים מוזיקה, האי מציג את זה
-Where PixelPerch goes	לאן PixelPerch יותקן
+Where Kortex goes	לאן Kortex יותקן
 Where things are kept, and the version	איפה הדברים נשמרים, והגרסה
 Which monitor shows the island	באיזה צג האי מוצג
 Which tabs the open island has, and their keys	אילו כרטיסיות יש באי הפתוח, ומקשי הקיצור שלהן
@@ -734,7 +733,7 @@ Windows Security	אבטחת Windows
 Windows Update	Windows Update
 Windows accent colour	צבע ההדגשה של Windows
 Windows asks for your permission once	Windows מבקש את הרשאתך פעם אחת
-Windows asks once; PixelPerch then restarts	Windows שואל פעם אחת; לאחר מכן PixelPerch מופעל מחדש
+Windows asks once; Kortex then restarts	Windows שואל פעם אחת; לאחר מכן Kortex מופעל מחדש
 Windows behind don't show through; music colours still do	חלונות מאחור לא נראים דרכו; צבעי המוזיקה עדיין כן
 Windows blue	כחול של Windows
 Windows can't read that picture	Windows לא יכול לקרוא את התמונה

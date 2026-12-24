@@ -103,7 +103,6 @@ enum Hit {
     Unskip(String),
     OpenData,
     OpenConfig,
-    Project,
     CheckUpdate,
     InstallUpdate,
     Cal(CalHit),
@@ -557,7 +556,6 @@ impl Win {
             }
             Hit::OpenData => shell_open(&config::data_dir().to_string_lossy()),
             Hit::OpenConfig => shell_open(&config::config_path().to_string_lossy()),
-            Hit::Project => shell_open(crate::update::PAGE),
             Hit::CheckUpdate => crate::update::check_now(),
             Hit::InstallUpdate => crate::update::ask_install(),
             Hit::Slider(i, track) => {
@@ -1099,7 +1097,7 @@ fn draw_updates(p: &mut Painter, ptr: &Pointer, r: RectF, status: &Status, hits:
         None => version,
     };
     p.text(&line, RectF { x: r.x + INSET, y: r.y + 40.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
-    draw_buttons(p, ptr, r.x + INSET, r.y + 68.0, [(label, hit), (tr("Project page"), Hit::Project)], hits);
+    draw_buttons(p, ptr, r.x + INSET, r.y + 68.0, [(label, hit)], hits);
 }
 
 /// What a theme card says: the built-in ones in the current language,

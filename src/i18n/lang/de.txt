@@ -290,6 +290,13 @@ Keep what you copy	Kopiertes behalten
 Kept in the Tools tab	Im Tab „Tools“ gespeichert
 Keyboard language	Tastatursprache
 Kortex Settings	Kortex Settings
+Kortex Setup	Kortex-Setup
+Kortex is removed	Kortex wurde entfernt
+Kortex is running	Kortex wird ausgeführt
+Kortex is still in use: {}	Kortex wird noch verwendet: {}
+Kortex is still running and couldn't be closed: {}	Kortex läuft noch und konnte nicht geschlossen werden: {}
+Kortex isn't in that folder any more	Kortex ist nicht mehr in diesem Ordner
+Kortex needs Windows 11.	Kortex erfordert Windows 11.
 Kortex's controls on the island, or Windows' quick settings	Kortex-Steuerung in der Insel oder Windows-Schnelleinstellungen
 Kortex's own dock	Kortex' eigenes Dock
 Language	Sprache
@@ -429,7 +436,7 @@ One moment	Einen Moment
 One-shot	Einmalig
 One-shot command bar or short RAM chat history	Einzelbefehl oder kurzer RAM-Chatverlauf
 Only icons on the buttons	Nur Symbole auf den Schaltflächen
-Only read: PixelPerch never changes your calendar.	Nur lesend: PixelPerch ändert Ihren Kalender nie.
+Only read: Kortex never changes your calendar.	Nur lesend: Kortex ändert Ihren Kalender nie.
 Only that screen's	Nur die dieses Bildschirms
 Opacity	Deckkraft
 Open	Öffnen
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	Bereich oder Fenster wählen, aus jeder A
 Pin to taskbar	An Taskleiste anheften
 Pinned	Angeheftet
 Pinned items are always kept	Angeheftete Elemente bleiben immer erhalten
-PixelPerch Setup	PixelPerch-Setup
-PixelPerch is removed	PixelPerch wurde entfernt
-PixelPerch is running	PixelPerch wird ausgeführt
-PixelPerch is still in use: {}	PixelPerch wird noch verwendet: {}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch läuft noch und konnte nicht geschlossen werden: {}
-PixelPerch isn't in that folder any more	PixelPerch ist nicht mehr in diesem Ordner
-PixelPerch needs Windows 11.	PixelPerch erfordert Windows 11.
 Player doesn't report progress	Player meldet keinen Fortschritt
 Player to follow	Bevorzugter Player
 Pop up when Windows' banners are off	Pop-ups auch ohne Windows-Banner
@@ -483,7 +483,6 @@ Preview files with Space	Dateivorschau mit Leertaste
 Printers and scanners	Drucker und Scanner
 Privacy and security	Datenschutz und Sicherheit
 Project	Projizieren
-Project page	Projektseite
 Push the pointer against the edge to bring the dock back	Zeiger an den Rand drücken, um das Dock zurückzuholen
 Quick	Schnell
 Quick Controls	Schnellsteuerung
@@ -503,10 +502,10 @@ Redact	Schwärzen
 Reminder	Erinnerung
 Remote Desktop	Remotedesktop
 Remove	Entfernen
-Remove PixelPerch	PixelPerch entfernen
-Remove PixelPerch from this PC?	PixelPerch von diesem PC entfernen?
+Remove Kortex	Kortex entfernen
+Remove Kortex from this PC?	Kortex von diesem PC entfernen?
 Removing. Windows may ask for your permission…	Wird entfernt. Windows fragt evtl. nach Ihrer Erlaubnis…
-Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Halten Sie den Zeiger auf die Insel oben am Bildschirm, um sie zu öffnen. PixelPerch startet mit Windows; das und alles andere finden Sie in den Einstellungen.
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Halten Sie den Zeiger auf die Insel oben am Bildschirm, um sie zu öffnen. Kortex startet mit Windows; das und alles andere finden Sie in den Einstellungen.
 Restart	Neu starten
 Right	Rechts
 Rose	Rosé
@@ -646,7 +645,7 @@ This file can't be made into that format	Diese Datei kann nicht in dieses Format
 This file can't be read: {}	Diese Datei kann nicht gelesen werden: {}
 This file couldn't be converted	Diese Datei konnte nicht konvertiert werden
 This file isn't whole ({} names)	Diese Datei ist unvollständig ({} Namen)
-This is PixelPerch {}	Das ist PixelPerch {}
+This is Kortex {}	Das ist Kortex {}
 This is the newest	Das ist die neueste Version
 This needs Microsoft Office or LibreOffice	Dafür ist Microsoft Office oder LibreOffice nötig
 Thunderstorm	Gewitter
@@ -719,7 +718,7 @@ Wheel size	Radgröße
 When a network connects or disconnects	Wenn ein Netzwerk verbunden oder getrennt wird
 When nothing is playing	Wenn nichts läuft
 When several apps have music, the island shows this one	Wenn mehrere Apps Musik abspielen, zeigt die Insel diesen Player an
-Where PixelPerch goes	Installationsordner für PixelPerch
+Where Kortex goes	Installationsordner für Kortex
 Where things are kept, and the version	Speicherort und Version
 Which monitor shows the island	Welcher Bildschirm die Insel zeigt
 Which tabs the open island has, and their keys	Tabs der geöffneten Insel und ihre Tasten
@@ -734,7 +733,7 @@ Windows Security	Windows-Sicherheit
 Windows Update	Windows Update
 Windows accent colour	Windows-Akzentfarbe
 Windows asks for your permission once	Windows fragt einmal nach Ihrer Erlaubnis
-Windows asks once; PixelPerch then restarts	Windows fragt einmal; dann startet PixelPerch neu
+Windows asks once; Kortex then restarts	Windows fragt einmal; dann startet Kortex neu
 Windows behind don't show through; music colours still do	Fenster dahinter scheinen nicht durch, Musikfarben schon
 Windows blue	Windows-Blau
 Windows can't read that picture	Windows kann dieses Bild nicht lesen

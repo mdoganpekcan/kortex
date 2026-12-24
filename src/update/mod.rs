@@ -19,16 +19,13 @@ use crate::net::Net;
 use crate::window::tray::TrayCommand;
 use offer::{Found, Offer};
 
-pub const PAGE: &str = "https://github.com/Rover1218/PixelPerch";
-/// Where people can support the project with a coffee or a monthly amount.
-pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
 /// Where the newest release keeps its files. Set while building to try
-/// updates without GitHub.
-const FEED: &str = match option_env!("PIXELPERCH_FEED") {
+/// updates without a remote host.
+const FEED: &str = match option_env!("KORTEX_FEED") {
     Some(f) => f,
-    None => "https://github.com/Rover1218/PixelPerch/releases/latest/download/",
+    None => "",
 };
-const SETUP: &str = "PixelPerch-Setup.exe";
+const SETUP: &str = "Kortex-Setup.exe";
 const EVERY: Duration = Duration::from_secs(10 * 60);
 /// After signing in, the network takes a moment.
 const FIRST: Duration = Duration::from_secs(20);
@@ -55,7 +52,7 @@ fn folder() -> PathBuf {
     data_dir().join("update")
 }
 
-/// UI thread: upstream PixelPerch update polling is disabled in Kortex.
+/// UI thread: remote update polling is disabled in Kortex.
 pub fn sync(_by_itself: bool, _tx: &EventSender) {}
 
 /// Where things stand, for the Settings window.

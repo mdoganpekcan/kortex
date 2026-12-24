@@ -290,6 +290,13 @@ Keep what you copy	कॉपी की गई चीज़ें रखें
 Kept in the Tools tab	टूल्स टैब में रखा गया
 Keyboard language	कीबोर्ड भाषा
 Kortex Settings	Kortex Settings
+Kortex Setup	Kortex सेटअप
+Kortex is removed	Kortex हटा दिया गया
+Kortex is running	Kortex चल रहा है
+Kortex is still in use: {}	Kortex अभी भी उपयोग में है: {}
+Kortex is still running and couldn't be closed: {}	Kortex अभी भी चल रहा है और बंद नहीं हो सका: {}
+Kortex isn't in that folder any more	Kortex अब उस फ़ोल्डर में नहीं है
+Kortex needs Windows 11.	Kortex के लिए Windows 11 चाहिए।
 Kortex's controls on the island, or Windows' quick settings	आइलैंड पर Kortex नियंत्रण या Windows त्वरित सेटिंग्स
 Kortex's own dock	Kortex का अपना डॉक
 Language	भाषा
@@ -429,7 +436,7 @@ One moment	एक क्षण
 One-shot	एक बार
 One-shot command bar or short RAM chat history	एक बार का कमांड या छोटा RAM चैट इतिहास
 Only icons on the buttons	बटनों पर केवल आइकन
-Only read: PixelPerch never changes your calendar.	केवल पढ़ता है: PixelPerch आपका कैलेंडर कभी नहीं बदलता।
+Only read: Kortex never changes your calendar.	केवल पढ़ता है: Kortex आपका कैलेंडर कभी नहीं बदलता।
 Only that screen's	केवल उस स्क्रीन के
 Opacity	अपारदर्शिता
 Open	खोलें
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	किसी भी ऐप से क्�
 Pin to taskbar	टास्कबार पर पिन करें
 Pinned	पिन किए गए
 Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
-PixelPerch Setup	PixelPerch सेटअप
-PixelPerch is removed	PixelPerch हटा दिया गया
-PixelPerch is running	PixelPerch चल रहा है
-PixelPerch is still in use: {}	PixelPerch अभी भी उपयोग में है: {}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch अभी भी चल रहा है और बंद नहीं हो सका: {}
-PixelPerch isn't in that folder any more	PixelPerch अब उस फ़ोल्डर में नहीं है
-PixelPerch needs Windows 11.	PixelPerch के लिए Windows 11 चाहिए।
 Player doesn't report progress	प्लेयर प्रगति की जानकारी नहीं देता
 Player to follow	पसंदीदा प्लेयर
 Pop up when Windows' banners are off	Windows के बैनर बंद होने पर भी सूचनाएँ दिखाएँ
@@ -483,7 +483,6 @@ Preview files with Space	Space से फ़ाइलों का पूर्�
 Printers and scanners	प्रिंटर और स्कैनर
 Privacy and security	गोपनीयता और सुरक्षा
 Project	प्रोजेक्ट
-Project page	प्रोजेक्ट पेज
 Push the pointer against the edge to bring the dock back	डॉक वापस लाने के लिए पॉइंटर को किनारे पर ले जाएँ
 Quick	तेज़
 Quick Controls	त्वरित नियंत्रण
@@ -503,8 +502,8 @@ Redact	संपादित करें
 Reminder	रिमाइंडर
 Remote Desktop	रिमोट डेस्कटॉप
 Remove	हटाएँ
-Remove PixelPerch	PixelPerch हटाएँ
-Remove PixelPerch from this PC?	इस PC से PixelPerch हटाएँ?
+Remove Kortex	Kortex हटाएँ
+Remove Kortex from this PC?	इस PC से Kortex हटाएँ?
 Removing. Windows may ask for your permission…	हटाया जा रहा है। Windows आपकी अनुमति माँग सकता है…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	इसे खोलने के लिए स्क्रीन के ऊपर आइलैंड पर पॉइंटर रखें। यह Windows के साथ शुरू होता है; यह और बाकी सब इसकी सेटिंग्स में है।
 Restart	पुनः प्रारंभ करें
@@ -646,7 +645,7 @@ This file can't be made into that format	यह फ़ाइल उस फ़ॉ
 This file can't be read: {}	यह फ़ाइल पढ़ी नहीं जा सकती: {}
 This file couldn't be converted	यह फ़ाइल कन्वर्ट नहीं हो सकी
 This file isn't whole ({} names)	यह फ़ाइल पूरी नहीं है ({} नाम)
-This is PixelPerch {}	यह PixelPerch {} है
+This is Kortex {}	यह Kortex {} है
 This is the newest	यह नवीनतम है
 This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Office या LibreOffice चाहिए
 Thunderstorm	आँधी-तूफ़ान
@@ -719,7 +718,7 @@ Wheel size	व्हील का आकार
 When a network connects or disconnects	जब कोई नेटवर्क कनेक्ट या डिस्कनेक्ट हो
 When nothing is playing	जब कुछ नहीं चल रहा हो
 When several apps have music, the island shows this one	कई ऐप में संगीत चलने पर आइलैंड में चुना हुआ प्लेयर दिखता है
-Where PixelPerch goes	PixelPerch कहाँ इंस्टॉल हो
+Where Kortex goes	Kortex कहाँ इंस्टॉल हो
 Where things are kept, and the version	चीज़ें कहाँ रखी हैं, और संस्करण
 Which monitor shows the island	आइलैंड किस मॉनिटर पर दिखे
 Which tabs the open island has, and their keys	खुले आइलैंड में कौन-से टैब हों, और उनकी कुंजियाँ
@@ -734,7 +733,7 @@ Windows Security	Windows सुरक्षा
 Windows Update	Windows अपडेट
 Windows accent colour	Windows का एक्सेंट रंग
 Windows asks for your permission once	Windows एक बार आपकी अनुमति माँगता है
-Windows asks once; PixelPerch then restarts	Windows एक बार पूछता है; फिर PixelPerch पुनः प्रारंभ होता है
+Windows asks once; Kortex then restarts	Windows एक बार पूछता है; फिर Kortex पुनः प्रारंभ होता है
 Windows behind don't show through; music colours still do	पीछे की विंडो नहीं झलकतीं; संगीत के रंग फिर भी दिखते हैं
 Windows blue	Windows नीला
 Windows can't read that picture	Windows वह चित्र नहीं पढ़ सकता

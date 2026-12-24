@@ -290,6 +290,13 @@ Keep what you copy	Lưu những gì bạn sao chép
 Kept in the Tools tab	Được lưu trong tab Công cụ
 Keyboard language	Ngôn ngữ bàn phím
 Kortex Settings	Kortex Settings
+Kortex Setup	Trình cài đặt Kortex
+Kortex is removed	Kortex đã được gỡ
+Kortex is running	Kortex đang chạy
+Kortex is still in use: {}	Kortex vẫn đang được sử dụng: {}
+Kortex is still running and couldn't be closed: {}	Kortex vẫn đang chạy và không thể đóng: {}
+Kortex isn't in that folder any more	Kortex không còn ở trong thư mục đó nữa
+Kortex needs Windows 11.	Kortex cần Windows 11.
 Kortex's controls on the island, or Windows' quick settings	Điều khiển Kortex trên đảo hoặc cài đặt nhanh Windows
 Kortex's own dock	Thanh dock riêng của Kortex
 Language	Ngôn ngữ
@@ -429,7 +436,7 @@ One moment	Chờ một chút
 One-shot	Một lần
 One-shot command bar or short RAM chat history	Lệnh một lần hoặc lịch sử ngắn trong RAM
 Only icons on the buttons	Chỉ biểu tượng trên các nút
-Only read: PixelPerch never changes your calendar.	Chỉ đọc: PixelPerch không bao giờ thay đổi lịch của bạn.
+Only read: Kortex never changes your calendar.	Chỉ đọc: Kortex không bao giờ thay đổi lịch của bạn.
 Only that screen's	Chỉ của màn hình đó
 Opacity	Độ mờ đục
 Open	Mở
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, t�
 Pin to taskbar	Ghim vào thanh tác vụ
 Pinned	Đã ghim
 Pinned items are always kept	Các mục đã ghim luôn được giữ lại
-PixelPerch Setup	Trình cài đặt PixelPerch
-PixelPerch is removed	PixelPerch đã được gỡ
-PixelPerch is running	PixelPerch đang chạy
-PixelPerch is still in use: {}	PixelPerch vẫn đang được sử dụng: {}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch vẫn đang chạy và không thể đóng: {}
-PixelPerch isn't in that folder any more	PixelPerch không còn ở trong thư mục đó nữa
-PixelPerch needs Windows 11.	PixelPerch cần Windows 11.
 Player doesn't report progress	Trình phát không báo cáo tiến độ
 Player to follow	Trình phát ưu tiên
 Pop up when Windows' banners are off	Vẫn bật lên khi biểu ngữ của Windows đã tắt
@@ -483,7 +483,6 @@ Preview files with Space	Xem trước tệp bằng Space
 Printers and scanners	Máy in & máy quét
 Privacy and security	Quyền riêng tư & bảo mật
 Project	Chiếu
-Project page	Trang dự án
 Push the pointer against the edge to bring the dock back	Đẩy con trỏ vào cạnh màn hình để hiện lại dock
 Quick	Nhanh
 Quick Controls	Điều khiển nhanh
@@ -503,8 +502,8 @@ Redact	Che mờ
 Reminder	Lời nhắc
 Remote Desktop	Máy tính từ xa
 Remove	Gỡ
-Remove PixelPerch	Gỡ PixelPerch
-Remove PixelPerch from this PC?	Gỡ PixelPerch khỏi máy này?
+Remove Kortex	Gỡ Kortex
+Remove Kortex from this PC?	Gỡ Kortex khỏi máy này?
 Removing. Windows may ask for your permission…	Đang gỡ. Windows có thể xin phép bạn…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Đặt con trỏ lên island ở đầu màn hình để mở nó. Nó chạy cùng Windows; điều đó và mọi thứ khác đều nằm trong Cài đặt của nó.
 Restart	Khởi động lại
@@ -646,7 +645,7 @@ This file can't be made into that format	Không thể chuyển tệp này sang �
 This file can't be read: {}	Không đọc được tệp này: {}
 This file couldn't be converted	Không thể chuyển đổi tệp này
 This file isn't whole ({} names)	Tệp này không đầy đủ ({} tên)
-This is PixelPerch {}	Đây là PixelPerch {}
+This is Kortex {}	Đây là Kortex {}
 This is the newest	Bạn đang dùng phiên bản mới nhất
 This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc LibreOffice
 Thunderstorm	Dông
@@ -719,7 +718,7 @@ Wheel size	Kích thước vòng xoay
 When a network connects or disconnects	Khi mạng được kết nối hoặc ngắt kết nối
 When nothing is playing	Khi không phát gì
 When several apps have music, the island shows this one	Khi nhiều ứng dụng cùng phát nhạc, island sẽ hiển thị thông tin từ ứng dụng này
-Where PixelPerch goes	Nơi PixelPerch xuất hiện
+Where Kortex goes	Nơi Kortex xuất hiện
 Where things are kept, and the version	Nơi lưu dữ liệu và phiên bản
 Which monitor shows the island	Màn hình nào hiển thị island
 Which tabs the open island has, and their keys	Các tab của island khi mở và phím tắt của chúng
@@ -734,7 +733,7 @@ Windows Security	Bảo mật Windows
 Windows Update	Windows Update
 Windows accent colour	Màu nhấn của Windows
 Windows asks for your permission once	Windows chỉ xin phép bạn một lần
-Windows asks once; PixelPerch then restarts	Windows hỏi một lần; sau đó PixelPerch khởi động lại
+Windows asks once; Kortex then restarts	Windows hỏi một lần; sau đó Kortex khởi động lại
 Windows behind don't show through; music colours still do	Ẩn các cửa sổ phía sau nhưng vẫn giữ màu theo nhạc
 Windows blue	Xanh Windows
 Windows can't read that picture	Windows không đọc được ảnh đó

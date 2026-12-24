@@ -24,7 +24,7 @@ use crate::log;
 
 /// The player the island follows (`music.player`, #27); "" = the usual rule.
 static PLAYER: Mutex<String> = Mutex::new(String::new());
-/// Every player that had a session since PixelPerch started, for Settings.
+/// Every player that had a session since Kortex started, for Settings.
 static SEEN: Mutex<Vec<String>> = Mutex::new(Vec::new());
 /// The running service, so a new choice shows at once.
 static LIVE: Mutex<Option<Weak<Shared>>> = Mutex::new(None);
@@ -50,7 +50,7 @@ pub fn set_player(player: &str) {
     }
 }
 
-/// The players seen with music since PixelPerch started, oldest first.
+/// The players seen with music since Kortex started, oldest first.
 pub fn players_seen() -> Vec<String> {
     SEEN.lock().map(|s| s.clone()).unwrap_or_default()
 }

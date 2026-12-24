@@ -54,12 +54,12 @@ pub fn run(pid: u32) {
     let marker = explorer::read_marker();
     let shutting_down = unsafe { GetSystemMetrics(SM_SHUTTINGDOWN) } != 0;
     if let Some(m) = marker.filter(|_| should_restore(true, shutting_down)) {
-        log::debug("watchdog: PixelPerch stopped with Windows' taskbar hidden; restoring it");
+        log::debug("watchdog: Kortex stopped with Windows' taskbar hidden; restoring it");
         explorer::restore(&m, &[]);
     }
 }
 
-/// Whether to give Windows' taskbar back once PixelPerch has stopped. Not
+/// Whether to give Windows' taskbar back once Kortex has stopped. Not
 /// while Windows shuts down or signs out: the next start takes over a taskbar
 /// still hidden, instead of showing it and hiding it again (a blink, #21).
 fn should_restore(hidden: bool, shutting_down: bool) -> bool {

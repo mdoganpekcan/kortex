@@ -171,7 +171,7 @@ unsafe fn show(clsid: &GUID, path: &str, r: RECT, stop: &AtomicBool, up: &Atomic
         let host = CreateWindowExW(ex, CLASS, None, WS_POPUP | WS_CLIPCHILDREN, r.left, r.top, w, h, None, None, Some(GetModuleHandleW(None)?.into()), None)?;
         let made = (|| -> Result<IPreviewHandler> {
             // In its own process, as Explorer runs it: nothing of it is
-            // loaded into PixelPerch.
+            // loaded into Kortex.
             let handler: IPreviewHandler = CoCreateInstance(clsid, None, CLSCTX_LOCAL_SERVER)?;
             init(&handler, path)?;
             handler.SetWindow(host, &RECT { left: 0, top: 0, right: w, bottom: h })?;

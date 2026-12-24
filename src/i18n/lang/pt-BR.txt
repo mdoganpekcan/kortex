@@ -290,6 +290,13 @@ Keep what you copy	Guardar o que você copia
 Kept in the Tools tab	Guardado na guia Ferramentas
 Keyboard language	Idioma do teclado
 Kortex Settings	Kortex Settings
+Kortex Setup	Instalação do Kortex
+Kortex is removed	O Kortex foi removido
+Kortex is running	O Kortex está em execução
+Kortex is still in use: {}	O Kortex ainda está em uso: {}
+Kortex is still running and couldn't be closed: {}	O Kortex ainda está em execução e não pôde ser fechado: {}
+Kortex isn't in that folder any more	O Kortex não está mais nessa pasta
+Kortex needs Windows 11.	O Kortex requer o Windows 11.
 Kortex's controls on the island, or Windows' quick settings	Controles do Kortex na ilha ou configurações rápidas do Windows
 Kortex's own dock	Dock próprio do Kortex
 Language	Idioma
@@ -429,7 +436,7 @@ One moment	Um momento
 One-shot	Direto
 One-shot command bar or short RAM chat history	Comando único ou histórico curto na RAM
 Only icons on the buttons	Apenas ícones nos botões
-Only read: PixelPerch never changes your calendar.	Somente leitura: o PixelPerch nunca altera seu calendário.
+Only read: Kortex never changes your calendar.	Somente leitura: o Kortex nunca altera seu calendário.
 Only that screen's	Só os daquela tela
 Opacity	Opacidade
 Open	Abrir
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	Escolha uma área ou janela, em qualquer 
 Pin to taskbar	Fixar na barra de tarefas
 Pinned	Fixados
 Pinned items are always kept	Itens fixados são sempre mantidos
-PixelPerch Setup	Instalação do PixelPerch
-PixelPerch is removed	O PixelPerch foi removido
-PixelPerch is running	O PixelPerch está em execução
-PixelPerch is still in use: {}	O PixelPerch ainda está em uso: {}
-PixelPerch is still running and couldn't be closed: {}	O PixelPerch ainda está em execução e não pôde ser fechado: {}
-PixelPerch isn't in that folder any more	O PixelPerch não está mais nessa pasta
-PixelPerch needs Windows 11.	O PixelPerch requer o Windows 11.
 Player doesn't report progress	O player não informa o progresso
 Player to follow	Player preferido
 Pop up when Windows' banners are off	Mostrar avisos mesmo sem banners do Windows
@@ -483,7 +483,6 @@ Preview files with Space	Visualizar arquivos com Espaço
 Printers and scanners	Impressoras e scanners
 Privacy and security	Privacidade e segurança
 Project	Projetar
-Project page	Página do projeto
 Push the pointer against the edge to bring the dock back	Empurre o ponteiro contra a borda para trazer o dock de volta
 Quick	Rápida
 Quick Controls	Controles rápidos
@@ -503,8 +502,8 @@ Redact	Ocultar
 Reminder	Lembrete
 Remote Desktop	Área de Trabalho Remota
 Remove	Remover
-Remove PixelPerch	Remover o PixelPerch
-Remove PixelPerch from this PC?	Remover o PixelPerch deste PC?
+Remove Kortex	Remover o Kortex
+Remove Kortex from this PC?	Remover o Kortex deste PC?
 Removing. Windows may ask for your permission…	Removendo. O Windows pode pedir sua permissão…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Pare o ponteiro sobre a ilha no topo da tela para abri-la. Ela inicia com o Windows; isso e todo o resto está nas Configurações dela.
 Restart	Reiniciar
@@ -646,7 +645,7 @@ This file can't be made into that format	Este arquivo não pode ser convertido n
 This file can't be read: {}	Não é possível ler este arquivo: {}
 This file couldn't be converted	Não foi possível converter este arquivo
 This file isn't whole ({} names)	Este arquivo está incompleto ({} nomes)
-This is PixelPerch {}	Este é o PixelPerch {}
+This is Kortex {}	Este é o Kortex {}
 This is the newest	Esta é a versão mais recente
 This needs Microsoft Office or LibreOffice	Isso requer o Microsoft Office ou o LibreOffice
 Thunderstorm	Tempestade
@@ -719,7 +718,7 @@ Wheel size	Tamanho da roda
 When a network connects or disconnects	Quando uma rede se conecta ou se desconecta
 When nothing is playing	Quando nada está tocando
 When several apps have music, the island shows this one	Quando vários apps tocam música, a ilha mostra o player escolhido
-Where PixelPerch goes	Onde o PixelPerch fica
+Where Kortex goes	Onde o Kortex fica
 Where things are kept, and the version	Onde as coisas ficam guardadas e a versão
 Which monitor shows the island	Qual monitor mostra a ilha
 Which tabs the open island has, and their keys	Quais guias a ilha aberta tem e suas teclas
@@ -734,7 +733,7 @@ Windows Security	Segurança do Windows
 Windows Update	Windows Update
 Windows accent colour	Cor de destaque do Windows
 Windows asks for your permission once	O Windows pede sua permissão uma vez
-Windows asks once; PixelPerch then restarts	O Windows pergunta uma vez; depois o PixelPerch reinicia
+Windows asks once; Kortex then restarts	O Windows pergunta uma vez; depois o Kortex reinicia
 Windows behind don't show through; music colours still do	As janelas atrás não aparecem; as cores da música, sim
 Windows blue	Azul do Windows
 Windows can't read that picture	O Windows não consegue ler essa imagem

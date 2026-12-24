@@ -290,6 +290,13 @@ Keep what you copy
 Kept in the Tools tab
 Keyboard language
 Kortex Settings
+Kortex Setup
+Kortex is removed
+Kortex is running
+Kortex is still in use: {}
+Kortex is still running and couldn't be closed: {}
+Kortex isn't in that folder any more
+Kortex needs Windows 11.
 Kortex's controls on the island, or Windows' quick settings
 Kortex's own dock
 Language
@@ -429,7 +436,7 @@ One moment
 One-shot
 One-shot command bar or short RAM chat history
 Only icons on the buttons
-Only read: PixelPerch never changes your calendar.
+Only read: Kortex never changes your calendar.
 Only that screen's
 Opacity
 Open
@@ -465,13 +472,6 @@ Pick an area or a window, from any app
 Pin to taskbar
 Pinned
 Pinned items are always kept
-PixelPerch Setup
-PixelPerch is removed
-PixelPerch is running
-PixelPerch is still in use: {}
-PixelPerch is still running and couldn't be closed: {}
-PixelPerch isn't in that folder any more
-PixelPerch needs Windows 11.
 Player doesn't report progress
 Player to follow
 Pop up when Windows' banners are off
@@ -483,7 +483,6 @@ Preview files with Space
 Printers and scanners
 Privacy and security
 Project
-Project page
 Push the pointer against the edge to bring the dock back
 Quick
 Quick Controls
@@ -503,8 +502,8 @@ Redact
 Reminder
 Remote Desktop
 Remove
-Remove PixelPerch
-Remove PixelPerch from this PC?
+Remove Kortex
+Remove Kortex from this PC?
 Removing. Windows may ask for your permission…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
 Restart
@@ -646,7 +645,7 @@ This file can't be made into that format
 This file can't be read: {}
 This file couldn't be converted
 This file isn't whole ({} names)
-This is PixelPerch {}
+This is Kortex {}
 This is the newest
 This needs Microsoft Office or LibreOffice
 Thunderstorm
@@ -719,7 +718,7 @@ Wheel size
 When a network connects or disconnects
 When nothing is playing
 When several apps have music, the island shows this one
-Where PixelPerch goes
+Where Kortex goes
 Where things are kept, and the version
 Which monitor shows the island
 Which tabs the open island has, and their keys
@@ -734,7 +733,7 @@ Windows Security
 Windows Update
 Windows accent colour
 Windows asks for your permission once
-Windows asks once; PixelPerch then restarts
+Windows asks once; Kortex then restarts
 Windows behind don't show through; music colours still do
 Windows blue
 Windows can't read that picture

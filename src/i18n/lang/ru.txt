@@ -290,6 +290,13 @@ Keep what you copy	Сохранять скопированное
 Kept in the Tools tab	Сохранено на вкладке «Инструменты»
 Keyboard language	Язык клавиатуры
 Kortex Settings	Kortex Settings
+Kortex Setup	Установка Kortex
+Kortex is removed	Kortex удален
+Kortex is running	Kortex запущен
+Kortex is still in use: {}	Kortex все еще используется: {}
+Kortex is still running and couldn't be closed: {}	Kortex все еще работает, и его не удалось закрыть: {}
+Kortex isn't in that folder any more	Kortex больше нет в этой папке
+Kortex needs Windows 11.	Для Kortex нужна Windows 11.
 Kortex's controls on the island, or Windows' quick settings	Элементы Kortex на островке или быстрые настройки Windows
 Kortex's own dock	Собственный док Kortex
 Language	Язык
@@ -429,7 +436,7 @@ One moment	Минутку
 One-shot	Разовый
 One-shot command bar or short RAM chat history	Разовая команда или короткая история в ОЗУ
 Only icons on the buttons	Только значки на кнопках
-Only read: PixelPerch never changes your calendar.	Только чтение: PixelPerch никогда не изменяет ваш календарь.
+Only read: Kortex never changes your calendar.	Только чтение: Kortex никогда не изменяет ваш календарь.
 Only that screen's	Только этого экрана
 Opacity	Непрозрачность
 Open	Открыть
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	Выберите область или о
 Pin to taskbar	Закрепить на панели задач
 Pinned	Закреплённые
 Pinned items are always kept	Закрепленные элементы сохраняются всегда
-PixelPerch Setup	Установка PixelPerch
-PixelPerch is removed	PixelPerch удален
-PixelPerch is running	PixelPerch запущен
-PixelPerch is still in use: {}	PixelPerch все еще используется: {}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch все еще работает, и его не удалось закрыть: {}
-PixelPerch isn't in that folder any more	PixelPerch больше нет в этой папке
-PixelPerch needs Windows 11.	Для PixelPerch нужна Windows 11.
 Player doesn't report progress	Плеер не передаёт прогресс воспроизведения
 Player to follow	Предпочитаемый плеер
 Pop up when Windows' banners are off	Показывать уведомления и без баннеров Windows
@@ -483,7 +483,6 @@ Preview files with Space	Просмотр файлов клавишей Проб
 Printers and scanners	Принтеры и сканеры
 Privacy and security	Конфиденциальность и защита
 Project	Проецирование
-Project page	Страница проекта
 Push the pointer against the edge to bring the dock back	Подведите указатель к краю, чтобы вернуть док
 Quick	Быстрая
 Quick Controls	Быстрое управление
@@ -503,8 +502,8 @@ Redact	Скрыть
 Reminder	Напоминание
 Remote Desktop	Удаленный рабочий стол
 Remove	Удалить
-Remove PixelPerch	Удалить PixelPerch
-Remove PixelPerch from this PC?	Удалить PixelPerch с этого компьютера?
+Remove Kortex	Удалить Kortex
+Remove Kortex from this PC?	Удалить Kortex с этого компьютера?
 Removing. Windows may ask for your permission…	Удаление. Windows может запросить разрешение…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Наведите указатель на остров вверху экрана, чтобы открыть его. Он запускается вместе с Windows; это и все остальное настраивается в его параметрах.
 Restart	Перезапустить
@@ -646,7 +645,7 @@ This file can't be made into that format	Этот файл нельзя прео
 This file can't be read: {}	Не удается прочитать этот файл: {}
 This file couldn't be converted	Не удалось преобразовать этот файл
 This file isn't whole ({} names)	Файл поврежден (имен: {})
-This is PixelPerch {}	Это PixelPerch {}
+This is Kortex {}	Это Kortex {}
 This is the newest	Это последняя версия
 This needs Microsoft Office or LibreOffice	Для этого нужен Microsoft Office или LibreOffice
 Thunderstorm	Гроза
@@ -719,7 +718,7 @@ Wheel size	Размер колеса
 When a network connects or disconnects	Когда сеть подключается или отключается
 When nothing is playing	Когда ничего не играет
 When several apps have music, the island shows this one	Если музыку воспроизводят несколько приложений, на острове виден выбранный плеер
-Where PixelPerch goes	Куда установить PixelPerch
+Where Kortex goes	Куда установить Kortex
 Where things are kept, and the version	Где хранятся данные, и версия
 Which monitor shows the island	На каком мониторе показывать остров
 Which tabs the open island has, and their keys	Какие вкладки есть у открытого острова и их клавиши
@@ -734,7 +733,7 @@ Windows Security	Безопасность Windows
 Windows Update	Центр обновления Windows
 Windows accent colour	Акцентный цвет Windows
 Windows asks for your permission once	Windows запросит разрешение один раз
-Windows asks once; PixelPerch then restarts	Windows спросит один раз, затем PixelPerch перезапустится
+Windows asks once; Kortex then restarts	Windows спросит один раз, затем Kortex перезапустится
 Windows behind don't show through; music colours still do	Окна позади не просвечивают, а цвета музыки — да
 Windows blue	Синий Windows
 Windows can't read that picture	Windows не удается прочитать это изображение

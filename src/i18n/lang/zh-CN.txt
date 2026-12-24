@@ -290,6 +290,13 @@ Keep what you copy	保留复制的内容
 Kept in the Tools tab	已保存在“工具”标签页中
 Keyboard language	键盘语言
 Kortex Settings	Kortex Settings
+Kortex Setup	Kortex 安装程序
+Kortex is removed	Kortex 已卸载
+Kortex is running	Kortex 正在运行
+Kortex is still in use: {}	Kortex 仍在使用中：{}
+Kortex is still running and couldn't be closed: {}	Kortex 仍在运行，无法关闭：{}
+Kortex isn't in that folder any more	Kortex 已不在该文件夹中
+Kortex needs Windows 11.	Kortex 需要 Windows 11。
 Kortex's controls on the island, or Windows' quick settings	灵动岛上的 Kortex 控制中心或 Windows 快速设置
 Kortex's own dock	Kortex 专属程序坞
 Language	语言
@@ -429,7 +436,7 @@ One moment	请稍候
 One-shot	单次
 One-shot command bar or short RAM chat history	单次命令或内存中的简短对话历史
 Only icons on the buttons	按钮上仅显示图标
-Only read: PixelPerch never changes your calendar.	只读：PixelPerch 绝不会更改你的日历。
+Only read: Kortex never changes your calendar.	只读：Kortex 绝不会更改你的日历。
 Only that screen's	仅该屏幕上的
 Opacity	不透明度
 Open	打开
@@ -465,13 +472,6 @@ Pick an area or a window, from any app	在任何应用中选择区域或窗口
 Pin to taskbar	固定到任务栏
 Pinned	已固定
 Pinned items are always kept	已固定的项目始终保留
-PixelPerch Setup	PixelPerch 安装程序
-PixelPerch is removed	PixelPerch 已卸载
-PixelPerch is running	PixelPerch 正在运行
-PixelPerch is still in use: {}	PixelPerch 仍在使用中：{}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch 仍在运行，无法关闭：{}
-PixelPerch isn't in that folder any more	PixelPerch 已不在该文件夹中
-PixelPerch needs Windows 11.	PixelPerch 需要 Windows 11。
 Player doesn't report progress	该播放器未向系统上报进度
 Player to follow	优先显示的播放器
 Pop up when Windows' banners are off	关闭 Windows 通知横幅后仍弹出提醒
@@ -483,7 +483,6 @@ Preview files with Space	按空格键预览文件
 Printers and scanners	打印机和扫描仪
 Privacy and security	隐私和安全性
 Project	投影
-Project page	项目主页
 Push the pointer against the edge to bring the dock back	将指针推向边缘即可唤回程序坞
 Quick	快速
 Quick Controls	快捷控制
@@ -503,8 +502,8 @@ Redact	遮盖
 Reminder	提醒
 Remote Desktop	远程桌面
 Remove	卸载
-Remove PixelPerch	卸载 PixelPerch
-Remove PixelPerch from this PC?	要从此电脑卸载 PixelPerch 吗？
+Remove Kortex	卸载 Kortex
+Remove Kortex from this PC?	要从此电脑卸载 Kortex 吗？
 Removing. Windows may ask for your permission…	正在卸载。Windows 可能会请求你的许可…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	将指针停在屏幕顶部的灵动岛上即可打开。它会随 Windows 启动；此项及其他所有选项都在其设置中。
 Restart	重启
@@ -646,7 +645,7 @@ This file can't be made into that format	此文件无法转换为该格式
 This file can't be read: {}	无法读取此文件：{}
 This file couldn't be converted	无法转换此文件
 This file isn't whole ({} names)	此文件不完整（{} 个名称）
-This is PixelPerch {}	这是 PixelPerch {}
+This is Kortex {}	这是 Kortex {}
 This is the newest	已是最新版本
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 Thunderstorm	雷暴
@@ -719,7 +718,7 @@ Wheel size	轮盘大小
 When a network connects or disconnects	网络连接或断开时
 When nothing is playing	未播放时
 When several apps have music, the island shows this one	多个应用同时播放音乐时，灵动岛会显示所选播放器
-Where PixelPerch goes	PixelPerch 的安装位置
+Where Kortex goes	Kortex 的安装位置
 Where things are kept, and the version	数据存放位置和版本
 Which monitor shows the island	在哪个显示器上显示灵动岛
 Which tabs the open island has, and their keys	灵动岛展开后的标签页及其快捷键
@@ -734,7 +733,7 @@ Windows Security	Windows 安全中心
 Windows Update	Windows 更新
 Windows accent colour	Windows 强调色
 Windows asks for your permission once	Windows 会请求一次你的许可
-Windows asks once; PixelPerch then restarts	Windows 会询问一次，随后 PixelPerch 将重启
+Windows asks once; Kortex then restarts	Windows 会询问一次，随后 Kortex 将重启
 Windows behind don't show through; music colours still do	后方窗口不会透出；音乐颜色仍会显示
 Windows blue	Windows 蓝色
 Windows can't read that picture	Windows 无法读取该图片

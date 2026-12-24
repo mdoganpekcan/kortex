@@ -1,4 +1,4 @@
-# PixelPerch: notes for coding agents and contributors
+# Kortex: notes for coding agents and contributors
 
 A Dynamic-Island-style notch and a taskbar replacement ("the dock") for
 Windows 11. One Rust program of about 3 MB, no framework, no web view. The
@@ -176,13 +176,13 @@ Installing is per user: no administrator, an entry in `HKCU\...\Uninstall`, a
 Start menu shortcut, and the Run entry the app itself writes at its start.
 
 **Package identity** (`setup/identity.rs`). Reading notifications needs one. A
-small signed package (`package\pixelperch.msix`) with an "external location"
+small signed package (`package\kortex.msix`) with an "external location"
 gives it to the exe in its folder.
 
 - Windows ends every process of a package when the package is removed. So the
   setup must not belong to it: as built, the manifest names a package that
-  doesn't exist (`PixelPerch.SetupApp`), and installing writes the same bytes
-  with `PixelPerch.Personal`. Both names have the same length on purpose.
+  doesn't exist (`Kortex.SetupApp`), and installing writes the same bytes
+  with `Kortex.Personal`. Both names have the same length on purpose.
 - The certificate's key was destroyed after signing (`make-package.ps1`), so
   trusting it can't be abused. A new package therefore means a new certificate
   and one more administrator question for everybody. Avoid changing
@@ -198,14 +198,14 @@ is installed only on a click.
 
 - `signed_text` in `update/offer.rs` and the text in `scripts\sign-update.ps1`
   must stay the same.
-- To try updates without GitHub, build with `PIXELPERCH_FEED` set to an address
+- To try updates without GitHub, build with `KORTEX_FEED` set to an address
   such as `http://127.0.0.1:8765/` and serve the two files there. `release.ps1`
   clears that variable.
 
 ## Making a release
 
 1. Everything committed, tests green, on the branch that is pushed.
-2. The update key is in `..\PixelPerch-Keys\update-key.txt`, next to the
+2. The update key is in `..\Kortex-Keys\update-key.txt`, next to the
    repository, never inside it. **Never print, commit or upload it.** If it is
    lost, installed copies can't be updated any more. Don't run `make-keys.ps1`
    on a PC without it: that would make a different key.
@@ -215,7 +215,7 @@ is installed only on a click.
    both files. Without `-Publish` it only fills `dist\`.
 4. If it stops after the tag was pushed, create the release by hand with the
    files in `dist\`:
-   `gh release create vX.Y.Z dist\PixelPerch-Setup.exe dist\update.json --latest`.
+   `gh release create vX.Y.Z dist\Kortex-Setup.exe dist\update.json --latest`.
 5. A release must always have both files, under exactly these names.
 
 ## The Microsoft Store's copy
@@ -225,7 +225,7 @@ version is a GitHub release and one upload there (Partner Center, **Start
 update**, Packages), which only the owner can do.
 
 `cargo --features store`, built and packed by `scripts\store.ps1` into
-`dist\PixelPerch-Store-<version>.msix`. It is unsigned: the Store signs it. What
+`dist\Kortex-Store-<version>.msix`. It is unsigned: the Store signs it. What
 to fill in there is in `package\store\listing.md`; its pictures come from
 `python scripts\pictures.py store`. `src/store.rs` is the only new module;
 everywhere else, look for `STORE`. What is different, and why:
@@ -355,7 +355,7 @@ When trying things in the running app on somebody's PC:
   the first zero (`first_string` in `taskmgr/sys.rs`).
 - `WM_CLOSE` to the app's windows is not "quit". `WM_APP_QUIT` is.
 - A running exe can be renamed but not deleted. Updating relies on that;
-  `pixelperch.old` is removed at the next start.
+  `kortex.old` is removed at the next start.
 - The text painter centres vertically in its rectangle. Give text only the
   height of the lines it needs.
 - Text on a composition surface must sit at whole pixels, or it shakes from one
@@ -420,7 +420,7 @@ The setup and the portable copy on GitHub stay free. The Microsoft Store's copy
 is changing to a one-time 1.99 USD: the same app with the same features, so
 never build anything for only one of them.
 
-The wiki is a git repository of its own (`PixelPerch.wiki.git`, branch
+The wiki is a git repository of its own (`Kortex.wiki.git`, branch
 `master`); when the README or a decision changes, so does it.
 
 ## Not proven yet

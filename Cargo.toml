@@ -1,7 +1,7 @@
 [package]
 name = "kortex"
 version = "0.1.0"
-authors = ["Dogan", "Rover1218"]
+authors = ["Dogan"]
 description = "Kortex: A light Rust command center, dynamic island, dock, and media toolkit for Windows 11"
 license = "MIT"
 edition = "2024"
