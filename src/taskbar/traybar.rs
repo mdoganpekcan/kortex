@@ -370,6 +370,43 @@ impl Host {
         }
     }
 
+    /// Shows the glass tooltip for a hovered icon inside the "^" overflow flyout.
+    pub(super) fn show_overflow_tip(&mut self, index: usize, cell: crate::layout::RectF) {
+        let Some(f) = self.flyout.as_ref().filter(|f| f.flyout.kind == FlyoutKind::TrayOverflow) else { return };
+        let Some(ic) = f.tray.get(index) else {
+            self.tip.hide();
+            return;
+        };
+        let mut win = RECT::default();
+        if unsafe { GetWindowRect(f.flyout.hwnd, &mut win) }.is_err() {
+            return;
+        }
+        let s = f.flyout.scale();
+        let px = |v: f32| (v * s).round() as i32;
+        let anchor = RectI {
+            left: win.left + px(cell.x),
+            top: win.top + px(cell.y),
+            right: win.left + px(cell.x + cell.w),
+            bottom: win.top + px(cell.y + cell.h),
+        };
+        let mon = self.bars.get(f.bar).map(|b| b.monitor.clone());
+        let Some(mon) = mon else { return };
+        let text = if !ic.tip.trim().is_empty() {
+            ic.tip.clone()
+        } else {
+            std::path::Path::new(&ic.exe)
+                .file_stem()
+                .and_then(|n| n.to_str())
+                .unwrap_or("")
+                .to_string()
+        };
+        if text.is_empty() {
+            self.tip.hide();
+        } else {
+            self.tip.show(&self.dev, &self.text, &self.theme, &text, anchor, &mon, self.side);
+        }
+    }
+
     /// The volume changed: a tip up over the speaker says the new level at
     /// once, not only when the pointer comes back (#60).
     pub(super) fn update_sound_tip(&mut self, volume: Option<(f32, bool)>) {

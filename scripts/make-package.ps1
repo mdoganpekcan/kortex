@@ -18,7 +18,7 @@ $msix = Join-Path $root 'package\pixelperch.msix'
 & (Join-Path $bin.FullName 'x64\makeappx.exe') pack /d (Join-Path $root 'package\content') /p $msix /nv /o | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'makeappx failed' }
 
-$cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=PixelPerch Dev' -KeyUsage DigitalSignature -KeyExportPolicy NonExportable -FriendlyName 'PixelPerch' `
+$cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=Kortex Dev' -KeyUsage DigitalSignature -KeyExportPolicy NonExportable -FriendlyName 'Kortex' `
     -NotAfter (Get-Date).AddYears(20) -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
 try {
     & (Join-Path $bin.FullName 'x64\signtool.exe') sign /fd SHA256 /sha1 $cert.Thumbprint /s My $msix | Out-Null

@@ -984,6 +984,7 @@ impl Host {
     /// Closes the flyout, remembering it so a click on its button right
     /// after doesn't reopen it.
     pub(super) fn close_flyout(&mut self) {
+        self.tip.hide();
         if let Some(f) = self.flyout.take() {
             let was_tray = f.is_overflow();
             let bar = f.bar;
@@ -1030,6 +1031,7 @@ impl Host {
         };
         match msg {
             WM_LBUTTONDOWN if overflow => {
+                self.tip.hide();
                 let icon = self.flyout.as_ref().and_then(icon_at);
                 self.flyout_press(icon, point(lp));
             }
@@ -1060,9 +1062,18 @@ impl Host {
                 if hit != f.hover {
                     f.hover = hit;
                     f.flyout.show_hover(found.map(|(_, r)| r), &self.theme);
+                    if overflow {
+                        match found {
+                            Some((RowHit::Open(k), cell)) => self.show_overflow_tip(k, cell),
+                            _ => self.tip.hide(),
+                        }
+                    }
                 }
             }
             WM_MOUSELEAVE => {
+                if overflow {
+                    self.tip.hide();
+                }
                 let f = self.flyout.as_mut()?;
                 f.tracking = false;
                 if f.hover.take().is_some() {

@@ -30,14 +30,14 @@ use crate::log;
 const PACKAGE: &[u8] = include_bytes!("../../package/pixelperch.msix");
 const CERTIFICATE: &[u8] = include_bytes!("../../package/pixelperch.cer");
 /// As in package\content\AppxManifest.xml.
-const NAME: &str = "PixelPerch.Personal";
-const PUBLISHER: &str = "CN=PixelPerch Dev";
-const VERSION: (u16, u16, u16, u16) = (1, 0, 2, 0);
+const NAME: &str = "Kortex.Personal";
+const PUBLISHER: &str = "CN=Kortex Dev";
+const VERSION: (u16, u16, u16, u16) = (1, 0, 3, 0);
 /// Part of the certificate's subject.
-const SUBJECT: PCWSTR = w!("PixelPerch Dev");
+const SUBJECT: PCWSTR = w!("Kortex Dev");
 
 /// In front of the name in the manifest, and the two ends it can have.
-const NAMED: &[u8] = b"packageName=\"PixelPerch.";
+const NAMED: &[u8] = b"packageName=\"Kortex.";
 const APP: &[u8; 8] = b"Personal";
 const SETUP: &[u8; 8] = b"SetupApp";
 
@@ -238,11 +238,11 @@ mod tests {
 
     #[test]
     fn a_program_changes_sides_and_back() {
-        let setup = include_bytes!("../../res/app.manifest");
-        let app = belonging(setup, true).unwrap();
-        assert_ne!(app, setup);
-        assert_eq!(belonging(&app, true).unwrap(), app);
-        assert_eq!(belonging(&app, false).unwrap(), setup);
+        let app = include_bytes!("../../res/app.manifest");
+        let setup = belonging(app, false).unwrap();
+        assert_ne!(setup, app);
+        assert_eq!(belonging(&setup, false).unwrap(), setup);
+        assert_eq!(belonging(&setup, true).unwrap(), app);
         assert!(belonging(b"something else", true).is_err());
         assert!(belonging(&[&app[..], &app[..]].concat(), true).is_err());
     }
