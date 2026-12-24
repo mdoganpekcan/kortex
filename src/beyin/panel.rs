@@ -173,7 +173,7 @@ impl Panel for BeyinPanel {
     }
 
     fn holds_open(&self) -> bool {
-        self.field.active()
+        self.field.has_keyboard()
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {

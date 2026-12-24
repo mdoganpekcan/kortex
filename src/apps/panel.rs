@@ -157,7 +157,7 @@ impl Panel for AppsPanel {
     }
 
     fn holds_open(&self) -> bool {
-        self.input_mode.is_some()
+        self.input_mode.is_some() && self.url_field.has_keyboard()
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
