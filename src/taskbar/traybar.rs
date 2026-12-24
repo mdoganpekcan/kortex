@@ -418,6 +418,7 @@ impl Host {
                 (Some(_), _) => tr("Microphone in use").into(),
                 _ => tr("Microphone").into(),
             },
+            BarHit::Keyboard => tr("Touch keyboard").into(),
             BarHit::Lang => tr("Keyboard language").into(),
             BarHit::Battery => String::new(),
             // While its speed shows, that is the tip.

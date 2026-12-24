@@ -19,6 +19,7 @@ fn panel_words(id: PanelId) -> &'static str {
 
 const SEARCH_KEYS: &[(&str, &str)] = &[("alt+space", k!("Alt+Space")), ("ctrl+space", k!("Ctrl+Space")), ("off", k!("Off"))];
 const SHOT_KEYS: &[(&str, &str)] = &[("ctrl+printscreen", k!("Ctrl+Print Screen")), ("ctrl+shift+s", k!("Ctrl+Shift+S")), ("off", k!("Off"))];
+const AI_KEYS: &[(&str, &str)] = &[("ctrl+shift+a", k!("Ctrl+Shift+A")), ("alt+a", k!("Alt+A")), ("ctrl+alt+a", k!("Ctrl+Alt+A")), ("off", k!("Off"))];
 
 /// Which of `options` is in use; none when config.toml has other keys.
 fn chosen_key(options: &'static [(&'static str, &'static str)], key: Hotkey) -> &'static str {
@@ -281,6 +282,31 @@ pub fn pages() -> Vec<Page> {
                 row(k!("AI coding sessions"), k!("Watch Antigravity, Claude, Codex and Copilot"), toggle("ai_sessions", "enabled", |c| c.ai_sessions.enabled)),
                 row(k!("Notify when AI finishes"), k!("Show a popup when a busy session completes"), toggle("ai_sessions", "notify_on_done", |c| c.ai_sessions.notify_on_done)),
                 row(k!("Automation rules"), k!("Apply volume, mic or theme rules per app"), toggle("automation", "enabled", |c| c.automation.enabled)),
+                row(
+                    k!("AI engine"),
+                    k!("Choose Antigravity, local Ollama or hybrid routing"),
+                    Control::Choice {
+                        table: "ai_assistant",
+                        key: "backend",
+                        options: &[
+                            ("auto", k!("Agy first")),
+                            ("hybrid", k!("Hybrid")),
+                            ("agy", k!("Agy only")),
+                            ("ollama", k!("Ollama only")),
+                        ],
+                        get: |c| c.ai_assistant.backend.as_str(),
+                    },
+                ),
+                row(
+                    k!("AI chat mode"),
+                    k!("One-shot command bar or short RAM chat history"),
+                    Control::Choice {
+                        table: "ai_assistant",
+                        key: "mode",
+                        options: &[("single", k!("One-shot")), ("chat", k!("Short chat"))],
+                        get: |c| c.ai_assistant.mode.as_str(),
+                    },
+                ),
             ],
         },
         Page {
@@ -438,6 +464,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Start on the dock"), k!("Off: the Windows key still opens Start"), toggle("taskbar", "start", |c| c.taskbar.start)),
                 row(k!("Search on the dock"), k!("Opens Windows' search"), toggle("taskbar", "search", |c| c.taskbar.search)),
                 row(k!("Microphone on the dock"), k!("Shows when it's muted or in use; a click opens its settings"), toggle("taskbar", "mic", |c| c.taskbar.mic)),
+                row(k!("Touch keyboard"), k!("Open Windows' touch keyboard from the dock"), toggle("taskbar", "keyboard", |c| c.taskbar.keyboard)),
                 row(k!("Network on the dock"), k!("Wi-Fi or cable; a click shows how fast it is"), toggle("taskbar", "network", |c| c.taskbar.network)),
                 row(k!("Network speed always shown"), k!("Down and up beside the icon, every second"), toggle("taskbar", "net_speed", |c| c.taskbar.net_speed)),
                 row(k!("Sound on the dock"), k!("Its level; a click opens the volume, the wheel over it turns it"), toggle("taskbar", "sound", |c| c.taskbar.sound)),
@@ -596,6 +623,16 @@ pub fn pages() -> Vec<Page> {
                             key: "key",
                             options: SHOT_KEYS,
                             get: |c| chosen_key(SHOT_KEYS, c.screenshots.key),
+                        },
+                    ),
+                    row(
+                        k!("AI command key"),
+                        k!("Opens the AI command bar from any app"),
+                        Control::Choice {
+                            table: "ai_assistant",
+                            key: "key",
+                            options: AI_KEYS,
+                            get: |c| chosen_key(AI_KEYS, c.ai_assistant.key),
                         },
                     ),
                     row(k!("Copy screenshots"), k!("Ready to paste; each one is saved in your Screenshots folder too"), toggle("screenshots", "copy", |c| c.screenshots.copy)),
@@ -762,7 +799,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap", "theme", "accent", "opacity"]
+            ["enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "keyboard", "network", "net_speed", "sound", "language", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap", "theme", "accent", "opacity"]
         );
     }
 
@@ -797,7 +834,7 @@ mod tests {
         // The theme cards stand alone; sizes and corners each have their own card.
         assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..11, 11..14, 14..16]);
         let behaviour = cards_of("Behaviour");
-        assert_eq!(behaviour, [0..3, 3..7]);
+        assert_eq!(behaviour, [0..3, 3..9]);
         assert_eq!(cards_of("Data & about"), [0..1, 1..2]);
         let tabs = cards_of("Tabs");
         assert_eq!(tabs[0], 0..PANELS.len(), "tabs on and off share the first card");

@@ -780,6 +780,7 @@ impl Host {
             hover: self.hover.filter(|(h, _)| *h == hwnd.0 as isize).map(|(_, p)| p),
             search: self.cfg.search,
             mic: self.mic_button(),
+            keyboard: self.cfg.keyboard,
             lang: self.lang.clone(),
             start_logo: self.cfg.start_logo,
             start: self.cfg.start,
@@ -1393,6 +1394,16 @@ fn shown_lang(on: bool) -> Option<lang::LangLabel> {
     lang::worth_showing(on, lang::layouts()).then(lang::current).flatten()
 }
 
+fn open_touch_keyboard() {
+    const TABTIP: &str = r"C:\Program Files\Common Files\microsoft shared\ink\TabTip.exe";
+    if std::path::Path::new(TABTIP).is_file() {
+        crate::controls::system::open(TABTIP);
+    } else {
+        // Fallback: Windows On-Screen Keyboard toggle (Win+Ctrl+O).
+        send_keys(&[VK_LWIN.0, 0x11, u16::from(b'O')]);
+    }
+}
+
 fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: bool) {
     let win = VK_LWIN.0;
     match h {
@@ -1401,6 +1412,7 @@ fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: boo
         BarHit::Clock => send_keys(&[win, u16::from(b'N')]),
         BarHit::Desktop => send_keys(&[win, u16::from(b'D')]),
         BarHit::Mic => crate::controls::system::open(tray::MIC_SETTINGS),
+        BarHit::Keyboard => open_touch_keyboard(),
         BarHit::Battery | BarHit::Quick | BarHit::Sound => match battery {
             BatteryOpens::Island => tx.send(AppEvent::OpenControls),
             BatteryOpens::Windows => quick::toggle(quick_was_open),

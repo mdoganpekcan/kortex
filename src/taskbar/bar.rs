@@ -110,6 +110,7 @@ const ZOOM_MIN: f32 = 1.02;
 /// Segoe Fluent Icons: "more" and a plain app, for one without an icon.
 const GLYPH_MIC: char = '\u{E720}';
 const GLYPH_MIC_OFF: char = '\u{EC54}';
+const GLYPH_KEYBOARD: char = '\u{E765}';
 const MIC_ICON: f32 = 15.0;
 const GLYPH_WIFI: char = '\u{E701}';
 const GLYPH_WIFI_1: char = '\u{E871}';
@@ -136,6 +137,8 @@ pub enum BarHit {
     Tray(usize),
     Chevron,
     Mic,
+    /// The touch keyboard button.
+    Keyboard,
     /// The keyboard language.
     Lang,
     /// The network; a click shows its speed.
@@ -202,6 +205,8 @@ pub struct BarScene {
     pub search: bool,
     /// `None` on a PC without one, or when its button is off.
     pub mic: Option<Mic>,
+    /// The touch keyboard button.
+    pub keyboard: bool,
     /// The keyboard language, with more than one to switch between.
     pub lang: Option<super::lang::LangLabel>,
     /// The Start button's colours.
@@ -239,6 +244,7 @@ impl BarScene {
             self.tray.clear();
             self.chevron = None;
             self.mic = None;
+            self.keyboard = false;
             self.lang = None;
             self.battery = None;
             self.net = None;
@@ -725,6 +731,7 @@ impl Bar {
             chevron: scene.chevron.is_some(),
             search: scene.search,
             mic: scene.mic.is_some(),
+            keyboard: scene.keyboard,
             lang: scene.lang.is_some(),
             net: scene.net.is_some(),
             net_speed: scene.net_rates.is_some(),
@@ -806,7 +813,7 @@ impl Bar {
             let app = matches!(hit, BarHit::Start | BarHit::Search | BarHit::Task(_));
             let grows = app && full.is_some();
             let r = match hit {
-                BarHit::Tray(_) | BarHit::Chevron | BarHit::Mic | BarHit::Sound | BarHit::Quick
+                BarHit::Tray(_) | BarHit::Chevron | BarHit::Mic | BarHit::Keyboard | BarHit::Sound | BarHit::Quick
                 | BarHit::Battery | BarHit::Clock | BarHit::Lang | BarHit::Net => tray_highlight(cell, self.side),
                 BarHit::Desktop => wide_highlight(cell, self.side, self.thick - 2.0 * WIDE_INSET),
                 _ => {
@@ -913,6 +920,7 @@ fn hits_of(p: &DockParts) -> Vec<(RectF, BarHit)> {
     v.extend(p.chevron.map(|r| (r, BarHit::Chevron)));
     v.extend(p.tray.iter().enumerate().map(|(i, r)| (*r, BarHit::Tray(i))));
     v.extend(p.mic.map(|r| (r, BarHit::Mic)));
+    v.extend(p.keyboard.map(|r| (r, BarHit::Keyboard)));
     v.extend(p.net.map(|r| (r, BarHit::Net)));
     v.extend(p.sound.map(|r| (r, BarHit::Sound)));
     v.extend(p.quick.map(|r| (r, BarHit::Quick)));
@@ -1017,6 +1025,9 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     if let (Some(cell), Some(m)) = (parts.mic, scene.mic) {
         let (glyph, color) = mic_look(m, scene.accent, theme);
         p.icon(glyph, cell, MIC_ICON, color);
+    }
+    if let Some(cell) = parts.keyboard.filter(|_| scene.keyboard) {
+        p.icon(GLYPH_KEYBOARD, cell, MIC_ICON, theme.text);
     }
     if let (Some(cell), Some(l)) = (parts.lang, &scene.lang) {
         language(p, cell, theme, l, side.is_vertical());
@@ -1386,6 +1397,7 @@ mod tests {
             clock: Some(("16:00".into(), "17/12/2026".into())),
             accent: Theme::default().accent, hover: None, search: true, start: true, start_logo: StartLogo::Accent,
             mic: Some(Mic { muted: false, in_use: false }),
+            keyboard: true,
             lang: Some(super::super::lang::LangLabel { lang: "ZHO".into(), region: "CN".into() }),
             battery: Some((80, true)), net: Some(Net::Wired), net_rates: Some((1.0, 2.0)),
             sound: Some(Sound::of(0.5, false)), quick: true, tray: vec![None], chevron: Some(false),
@@ -1398,7 +1410,7 @@ mod tests {
         assert_eq!(second.clock, main.clock);
         assert!(second.start && second.search && second.tasks.len() == 1);
         assert!(second.tray.is_empty() && second.chevron.is_none());
-        assert!(second.mic.is_none() && second.lang.is_none() && second.battery.is_none());
+        assert!(second.mic.is_none() && !second.keyboard && second.lang.is_none() && second.battery.is_none());
         assert!(second.net.is_none() && second.net_rates.is_none() && second.sound.is_none());
         assert!(!second.quick && !second.desktop && !second.desktop_line);
     }
@@ -1563,7 +1575,7 @@ mod tests {
             active,
             flashing: false,
         };
-        let contents = Contents { no_start: false, search: true, tasks: 8, tray: 0, chevron: true, mic: true, lang: true, net: true, sound: false, net_speed: true, quick: false, battery: true, clock: true, desktop: true };
+        let contents = Contents { no_start: false, search: true, tasks: 8, tray: 0, chevron: true, mic: true, keyboard: false, lang: true, net: true, sound: false, net_speed: true, quick: false, battery: true, clock: true, desktop: true };
         let w = layout_dock(THICK, 1200.0, false, contents, BUTTON_W).len.ceil();
         let lens = lens(w);
         let thick = THICK + lens.swell();
@@ -1586,6 +1598,7 @@ mod tests {
                 hover: None,
                 search: true,
                 mic: Some(Mic { muted: false, in_use: false }),
+                keyboard: false,
                 lang: Some(super::super::lang::LangLabel { lang: "ENG".into(), region: "IN".into() }),
                 start_logo: StartLogo::Accent,
                 start: true,

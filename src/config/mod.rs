@@ -637,6 +637,8 @@ pub struct TaskbarCfg {
     pub search: bool,
     /// The microphone's button; a click opens its settings.
     pub mic: bool,
+    /// The touch keyboard button; a click opens Windows' touch keyboard.
+    pub keyboard: bool,
     /// The network's button; a click shows its speed.
     pub network: bool,
     /// The network's speed always shows beside its icon, not only on a click.
@@ -702,6 +704,7 @@ impl Default for TaskbarCfg {
             desktop_line: true,
             search: true,
             mic: true,
+            keyboard: true,
             network: true,
             net_speed: false,
             sound: true,
@@ -915,7 +918,73 @@ impl Default for AiSessionsCfg {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Default, Deserialize)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum AiBackend {
+    /// Try Antigravity (`agy`) first; fall back to local Ollama on error.
+    #[default]
+    Auto,
+    /// Simple commands go to local Ollama, complex ones to Antigravity (with fallback).
+    Hybrid,
+    /// Use only Antigravity (`agy`).
+    Agy,
+    /// Use only local Ollama.
+    Ollama,
+}
+
+impl AiBackend {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            AiBackend::Auto => "auto",
+            AiBackend::Hybrid => "hybrid",
+            AiBackend::Agy => "agy",
+            AiBackend::Ollama => "ollama",
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum AiMode {
+    /// Single-shot command bar (fastest, lowest quota).
+    #[default]
+    Single,
+    /// Keeps the last 5 turns in RAM until the island closes.
+    Chat,
+}
+
+impl AiMode {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            AiMode::Single => "single",
+            AiMode::Chat => "chat",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct AiAssistantCfg {
+    pub backend: AiBackend,
+    pub mode: AiMode,
+    pub ollama_url: String,
+    pub ollama_model: String,
+    pub key: Hotkey,
+}
+
+impl Default for AiAssistantCfg {
+    fn default() -> Self {
+        Self {
+            backend: AiBackend::Auto,
+            mode: AiMode::Single,
+            ollama_url: "http://127.0.0.1:11434".into(),
+            ollama_model: "qwen2.5:1.5b".into(),
+            key: Hotkey::parse("ctrl+shift+a").unwrap_or_default(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct AutomationRule {
     /// Process executable name (e.g. "cs2.exe" or "obs64").
@@ -971,6 +1040,7 @@ pub struct Config {
     pub beyin: BeyinCfg,
     pub webhook: WebhookCfg,
     pub ai_sessions: AiSessionsCfg,
+    pub ai_assistant: AiAssistantCfg,
     pub automation: AutomationCfg,
 }
 
@@ -999,6 +1069,7 @@ impl Default for Config {
             beyin: BeyinCfg::default(),
             webhook: WebhookCfg::default(),
             ai_sessions: AiSessionsCfg::default(),
+            ai_assistant: AiAssistantCfg::default(),
             automation: AutomationCfg::default(),
         };
         c.add_builtin_themes();

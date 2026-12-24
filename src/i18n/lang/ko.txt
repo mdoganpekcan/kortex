@@ -7,7 +7,10 @@
 A note before events	일정 전 알림
 A thin strip at the end of the dock	독 끝의 얇은 막대
 AI	AI
+AI chat mode	AI 채팅 모드
 AI coding sessions	AI 코딩 세션
+AI command key	AI 명령 키
+AI engine	AI 엔진
 About this PC	이 PC 정보
 Accent colour	강조 색
 Accept notifications on 127.0.0.1:18765/notify	127.0.0.1:18765/notify에서 알림 수신
@@ -19,11 +22,14 @@ Add BG	배경 추가
 Add a reminder, e.g. Meeting 15:30	알림 추가 (예: 회의 15:30)
 Add a time, like 6pm or tomorrow	시간을 추가하세요(예: 6pm, tomorrow)
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Agy 우선
+Agy only	Agy 전용
 Airplane mode	비행기 모드
 All	전체
 All apps	모든 앱
 All day	종일
 Allow it in Windows Settings › Privacy & security › Notifications	Windows 설정 › 개인 정보 및 보안 › 알림에서 허용하세요
+Alt+A	Alt+A
 Alt+Space	Alt+Space
 Always	항상
 Animation speed	애니메이션 속도
@@ -39,6 +45,7 @@ Apps show up here once they play something.	무언가를 재생하면 앱이 여
 Apps, Windows settings and your files, by name	앱, Windows 설정, 파일을 이름으로 검색
 Area	영역
 Arrow	화살표
+Ask Kortex AI (Enter)	Kortex AI에 요청 (Enter)
 Auto	자동
 Auto-hide	자동 숨기기
 Automatic	자동
@@ -76,6 +83,7 @@ Change	변경
 Channels	채널
 Check for updates	업데이트 확인
 Checking the link…	링크 확인 중…
+Choose Antigravity, local Ollama or hybrid routing	Antigravity, 로컬 Ollama 또는 하이브리드 선택
 Choose files	파일 선택
 Clear	지우기
 Clear all	모두 지우기
@@ -106,6 +114,7 @@ Color filters	색 필터
 Colors	색
 Colours of the island	아일랜드 색상
 Compress	압축
+Confirm	확인
 Connect	연결
 Connected	연결됨
 Connected, secured	연결됨, 보안
@@ -130,7 +139,9 @@ Create PDF	PDF 만들기
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	자르기
 Crop Video	동영상 자르기
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 Cyan	시안
@@ -142,6 +153,7 @@ Date and time	날짜 및 시간
 Default apps	기본 앱
 Delete	삭제
 Delete settings and history too	설정과 기록도 삭제
+Describe an action (Enter)	작업 설명 입력 (Enter)
 Desktop PCs only	데스크톱 PC만
 Disconnect	연결 끊기
 Disconnected	연결 끊김
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	볼륨, Caps Lock… 팝업이 표시�
 How quickly the island opens and closes	아일랜드가 열리고 닫히는 속도
 How thick the dock is	독 두께
 How thick the line is over maximised windows	최대화된 창 위에 표시되는 선의 두께
+Hybrid	하이브리드
 Icon size	아이콘 크기
 Icon zoom	아이콘 확대
 Icons grow under the pointer	포인터 아래의 아이콘이 커집니다
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	끄기: Windows 키로 계속 시작을 �
 Office couldn't be started	Office를 시작할 수 없습니다
 Office couldn't convert that file	Office에서 이 파일을 변환할 수 없습니다
 Office took too long	Office가 너무 오래 걸렸습니다
+Ollama only	Ollama 전용
 On	켬
 On GitHub, every 10 minutes; they are installed when you say so	GitHub에서 10분마다 확인하며, 원할 때 설치됩니다
 On the closed island, between the cover and the bars	닫힌 아일랜드에서 커버와 막대 사이에 표시
 On the island, 10 minutes before each one starts	각 일정 시작 10분 전에 아일랜드에 표시
 On the left, under “Settings for my calendars”, pick a calendar.	왼쪽의 “내 캘린더의 설정”에서 캘린더를 선택하세요.
 One moment	잠시만 기다려 주세요
+One-shot	단발
+One-shot command bar or short RAM chat history	단발 명령 또는 짧은 RAM 채팅 기록
 Only icons on the buttons	버튼에는 아이콘만
 Only read: PixelPerch never changes your calendar.	읽기 전용: PixelPerch는 캘린더를 변경하지 않습니다.
 Only that screen's	해당 화면의 앱만
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	아래 단추로 Google C
 Open Kortex when you sign in	로그인할 때 Kortex 열기
 Open Outlook's shared calendar settings with the button below.	아래 단추로 Outlook의 공유 캘린더 설정을 여세요.
 Open Todoist's integration settings with the button below.	아래 단추로 Todoist의 통합 설정을 여세요.
+Open Windows' touch keyboard from the dock	독에서 Windows 터치 키보드 열기
 Open after hovering	마우스를 올린 후 열기
 Open config file	구성 파일 열기
 Open corners	열림 상태 모서리
@@ -430,6 +447,7 @@ Open network	개방형 네트워크
 Open width	열림 상태 너비
 Open {}	{} 열기
 Opens Windows' search	Windows 검색을 엽니다
+Opens the AI command bar from any app	어느 앱에서나 AI 명령 표시줄 열기
 Opens the Search tab from any app	어느 앱에서나 검색 탭을 엽니다
 Organize	정리
 Over maximised windows	최대화된 창 위에서
@@ -525,6 +543,7 @@ Settings and clipboard history live here	설정과 클립보드 기록이 여기
 Settings error	설정 오류
 Shape	모양
 Share	공유
+Short chat	짧은 채팅
 Show Windows taskbar	Windows 작업 표시줄 표시
 Show Windows' taskbar	Windows 작업 표시줄 표시
 Show a popup when a busy session completes	작업 중인 세션이 완료되면 팝업 표시
@@ -622,6 +641,7 @@ These never pop up	이 앱의 알림은 아일랜드에 팝업으로 표시되�
 Thin line	얇은 선
 Thin line thickness	얇은 선 두께
 Thin line while music plays	음악 재생 중에도 얇은 선
+Thinking	생각 중
 This file can't be made into that format	이 파일은 해당 형식으로 변환할 수 없습니다
 This file can't be read: {}	이 파일을 읽을 수 없습니다: {}
 This file couldn't be converted	이 파일을 변환할 수 없습니다
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	도구
 Tools ready	Tools ready
 Top	위쪽
+Touch keyboard	터치 키보드
 Touchpad	터치패드
 Town or city	도시 또는 지역
 Tray icons	트레이 아이콘

@@ -7,7 +7,10 @@
 A note before events	Etkinliklerden önce hatırlatma
 A thin strip at the end of the dock	Dock'un sonunda ince bir şerit
 AI	YZ
+AI chat mode	YZ sohbet modu
 AI coding sessions	YZ kodlama oturumları
+AI command key	YZ komut tuşu
+AI engine	YZ motoru
 About this PC	Hakkında
 Accent colour	Vurgu rengi
 Accept notifications on 127.0.0.1:18765/notify	127.0.0.1:18765/notify adresinden bildirim al
@@ -19,11 +22,14 @@ Add BG	Arka Plan
 Add a reminder, e.g. Meeting 15:30	Anımsatıcı ekleyin, ör. Toplantı 15:30
 Add a time, like 6pm or tomorrow	Saat ekleyin, ör. 18:00 veya “tomorrow”
 Add apps (.exe/.lnk) or web links with + App / + Link	+ App / + Link ile uygulama (.exe/.lnk) veya web bağlantısı ekleyin
+Agy first	Önce Agy
+Agy only	Sadece Agy
 Airplane mode	Uçak modu
 All	Tümü
 All apps	Tüm uygulamalar
 All day	Tüm gün
 Allow it in Windows Settings › Privacy & security › Notifications	Windows Ayarları › Gizlilik ve güvenlik › Bildirimler bölümünden izin verin
+Alt+A	Alt+A
 Alt+Space	Alt+Space
 Always	Her zaman
 Animation speed	Animasyon hızı
@@ -39,6 +45,7 @@ Apps show up here once they play something.	Uygulamalar bir şey çaldığında 
 Apps, Windows settings and your files, by name	Uygulamalar, Windows ayarları ve dosyalarınız, ada göre
 Area	Alan
 Arrow	Ok
+Ask Kortex AI (Enter)	Kortex YZ'ye sor (Enter)
 Auto	Otomatik
 Auto-hide	Otomatik gizle
 Automatic	Otomatik
@@ -76,6 +83,7 @@ Change	Değiştir
 Channels	Kanallar
 Check for updates	Güncellemeleri denetle
 Checking the link…	Bağlantı denetleniyor…
+Choose Antigravity, local Ollama or hybrid routing	Antigravity, yerel Ollama veya hibrit yönlendirme seç
 Choose files	Dosya seçin
 Clear	Temizle
 Clear all	Tümünü temizle
@@ -106,6 +114,7 @@ Color filters	Renk filtreleri
 Colors	Renkler
 Colours of the island	Adanın renkleri
 Compress	Sıkıştır
+Confirm	Onayla
 Connect	Bağlan
 Connected	Bağlı
 Connected, secured	Bağlı, güvenli
@@ -130,7 +139,9 @@ Create PDF	PDF Oluştur
 Create new task in Beyin (Enter)	Beyin içinde yeni görev oluştur (Enter)
 Crop	Kırp
 Crop Video	Video Kırp
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 Cyan	Camgöbeği
@@ -142,6 +153,7 @@ Date and time	Tarih ve saat
 Default apps	Varsayılan uygulamalar
 Delete	Sil
 Delete settings and history too	Ayarları ve geçmişi de sil
+Describe an action (Enter)	Bir eylem tarif et (Enter)
 Desktop PCs only	Yalnızca masaüstü bilgisayarlar
 Disconnect	Bağlantıyı kes
 Disconnected	Bağlantı kesildi
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	Ses düzeyi, Caps Lock… açılır pe
 How quickly the island opens and closes	Adanın ne kadar hızlı açılıp kapandığı
 How thick the dock is	Dock'un kalınlığı
 How thick the line is over maximised windows	Ekranı kaplayan pencerelerin üstündeki çizginin kalınlığı
+Hybrid	Hibrit
 Icon size	Simge boyutu
 Icon zoom	Simge yakınlaştırma
 Icons grow under the pointer	Simgeler işaretçinin altında büyür
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	Kapalı: Windows tuşu Başlat'ı yine a�
 Office couldn't be started	Office başlatılamadı
 Office couldn't convert that file	Office bu dosyayı dönüştüremedi
 Office took too long	Office çok uzun sürdü
+Ollama only	Sadece Ollama
 On	Açık
 On GitHub, every 10 minutes; they are installed when you say so	GitHub her 10 dakikada bir kontrol edilir. Güncellemeler onayınızla yüklenir
 On the closed island, between the cover and the bars	Kapalı adada, kapak ile çubukların arasında
 On the island, 10 minutes before each one starts	Adada, her biri başlamadan 10 dakika önce
 On the left, under “Settings for my calendars”, pick a calendar.	Solda, “Takvimlerimin ayarları” altında bir takvim seçin.
 One moment	Bir saniye
+One-shot	Tek atış
+One-shot command bar or short RAM chat history	Tek atışlık komut veya RAM'de kısa sohbet geçmişi
 Only icons on the buttons	Düğmelerde yalnızca simgeler
 Only read: PixelPerch never changes your calendar.	Salt okunur: PixelPerch takviminizi asla değiştirmez.
 Only that screen's	Yalnızca o ekrandakiler
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	Aşağıdaki düğmeyle G
 Open Kortex when you sign in	Oturum açtığında Kortex'i başlat
 Open Outlook's shared calendar settings with the button below.	Aşağıdaki düğmeyle Outlook paylaşılan takvim ayarlarını açın.
 Open Todoist's integration settings with the button below.	Aşağıdaki düğmeyle Todoist tümleştirme ayarlarını açın.
+Open Windows' touch keyboard from the dock	Alt bardan Windows dokunmatik klavyesini aç
 Open after hovering	Üzerine gelince açılma süresi
 Open config file	Yapılandırma dosyasını aç
 Open corners	Köşeler (açık)
@@ -430,6 +447,7 @@ Open network	Açık ağ
 Open width	Genişlik (açık)
 Open {}	{} sayfasını aç
 Opens Windows' search	Windows aramasını açar
+Opens the AI command bar from any app	Herhangi bir uygulamadan YZ komut çubuğunu açar
 Opens the Search tab from any app	Arama sekmesini her uygulamadan açar
 Organize	Düzenle
 Over maximised windows	Ekranı kaplayan pencerelerin üstünde
@@ -525,6 +543,7 @@ Settings and clipboard history live here	Ayarlar ve pano geçmişi burada durur
 Settings error	Ayar hatası
 Shape	Şekil
 Share	Paylaş
+Short chat	Kısa sohbet
 Show Windows taskbar	Windows görev çubuğunu göster
 Show Windows' taskbar	Windows görev çubuğunu göster
 Show a popup when a busy session completes	Meşgul oturum tamamlandığında adada bildirim göster
@@ -622,6 +641,7 @@ These never pop up	Bu uygulamaların bildirimleri açılır pencerede gösterilm
 Thin line	İnce çizgi
 Thin line thickness	İnce çizgi kalınlığı
 Thin line while music plays	Müzik çalarken ince çizgi
+Thinking	Düşünüyor
 This file can't be made into that format	Bu dosya o biçime dönüştürülemez
 This file can't be read: {}	Bu dosya okunamıyor: {}
 This file couldn't be converted	Bu dosya dönüştürülemedi
@@ -643,6 +663,7 @@ Tool install failed	Araç kurulumu başarısız
 Tools	Araçlar
 Tools ready	Araçlar hazır
 Top	Üst
+Touch keyboard	Dokunmatik klavye
 Touchpad	Dokunmatik yüzey
 Town or city	İlçe veya şehir
 Tray icons	Tepsi simgeleri

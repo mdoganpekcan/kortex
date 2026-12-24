@@ -7,7 +7,10 @@
 A note before events	इवेंट से पहले रिमाइंडर
 A thin strip at the end of the dock	डॉक के अंत में एक पतली पट्टी
 AI	AI
+AI chat mode	AI चैट मोड
 AI coding sessions	AI कोडिंग सत्र
+AI command key	AI कमांड कुंजी
+AI engine	AI इंजन
 About this PC	इस PC के बारे में
 Accent colour	एक्सेंट रंग
 Accept notifications on 127.0.0.1:18765/notify	127.0.0.1:18765/notify पर सूचनाएँ स्वीकार करें
@@ -19,11 +22,14 @@ Add BG	पृष्ठभूमि
 Add a reminder, e.g. Meeting 15:30	रिमाइंडर जोड़ें, जैसे मीटिंग 15:30
 Add a time, like 6pm or tomorrow	समय जोड़ें, जैसे 6pm या tomorrow
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Agy पहले
+Agy only	केवल Agy
 Airplane mode	हवाई जहाज़ मोड
 All	सभी
 All apps	सभी ऐप्स
 All day	पूरे दिन
 Allow it in Windows Settings › Privacy & security › Notifications	इसे Windows सेटिंग्स › गोपनीयता और सुरक्षा › सूचनाएँ में अनुमति दें
+Alt+A	Alt+A
 Alt+Space	Alt+Space
 Always	हमेशा
 Animation speed	एनिमेशन गति
@@ -39,6 +45,7 @@ Apps show up here once they play something.	कुछ चलाते ही ऐ
 Apps, Windows settings and your files, by name	ऐप्स, Windows सेटिंग्स और आपकी फ़ाइलें, नाम से
 Area	क्षेत्र
 Arrow	तीर
+Ask Kortex AI (Enter)	Kortex AI से पूछें (Enter)
 Auto	स्वतः
 Auto-hide	स्वतः छिपाएँ
 Automatic	अपने-आप
@@ -76,6 +83,7 @@ Change	बदलें
 Channels	चैनल
 Check for updates	अपडेट की जाँच करें
 Checking the link…	लिंक जाँचा जा रहा है…
+Choose Antigravity, local Ollama or hybrid routing	Antigravity, लोकल Ollama या हाइब्रिड चुनें
 Choose files	फ़ाइलें चुनें
 Clear	साफ़ करें
 Clear all	सभी साफ़ करें
@@ -106,6 +114,7 @@ Color filters	रंग फ़िल्टर
 Colors	रंग
 Colours of the island	आइलैंड के रंग
 Compress	संकुचित करें
+Confirm	पुष्टि करें
 Connect	कनेक्ट करें
 Connected	कनेक्ट है
 Connected, secured	कनेक्ट है, सुरक्षित
@@ -130,7 +139,9 @@ Create PDF	PDF बनाएँ
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	काटें
 Crop Video	वीडियो काटें
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 Cyan	सियान
@@ -142,6 +153,7 @@ Date and time	दिनांक और समय
 Default apps	डिफ़ॉल्ट ऐप्स
 Delete	हटाएँ
 Delete settings and history too	सेटिंग्स और इतिहास भी हटाएँ
+Describe an action (Enter)	कोई क्रिया बताएं (Enter)
 Desktop PCs only	सिर्फ़ डेस्कटॉप PC
 Disconnect	डिस्कनेक्ट करें
 Disconnected	डिस्कनेक्ट हुआ
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	वॉल्यूम, Caps Lock… �
 How quickly the island opens and closes	आइलैंड कितनी जल्दी खुलता और बंद होता है
 How thick the dock is	डॉक कितना मोटा हो
 How thick the line is over maximised windows	अधिकतम विंडो पर लाइन कितनी मोटी हो
+Hybrid	हाइब्रिड
 Icon size	आइकन का आकार
 Icon zoom	आइकन ज़ूम
 Icons grow under the pointer	पॉइंटर के नीचे आइकन बड़े होते हैं
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	बंद: Windows कुंजी से
 Office couldn't be started	Office प्रारंभ नहीं हो सका
 Office couldn't convert that file	Office वह फ़ाइल कन्वर्ट नहीं कर सका
 Office took too long	Office ने बहुत समय लिया
+Ollama only	केवल Ollama
 On	चालू
 On GitHub, every 10 minutes; they are installed when you say so	GitHub पर, हर 10 मिनट में; आपके कहने पर इंस्टॉल होते हैं
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
 On the island, 10 minutes before each one starts	आइलैंड पर, हर इवेंट शुरू होने से 10 मिनट पहले
 On the left, under “Settings for my calendars”, pick a calendar.	बाईं ओर, “Settings for my calendars” के नीचे एक कैलेंडर चुनें।
 One moment	एक क्षण
+One-shot	एक बार
+One-shot command bar or short RAM chat history	एक बार का कमांड या छोटा RAM चैट इतिहास
 Only icons on the buttons	बटनों पर केवल आइकन
 Only read: PixelPerch never changes your calendar.	केवल पढ़ता है: PixelPerch आपका कैलेंडर कभी नहीं बदलता।
 Only that screen's	केवल उस स्क्रीन के
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	नीचे दिए �
 Open Kortex when you sign in	साइन इन करने पर Kortex खोलें
 Open Outlook's shared calendar settings with the button below.	नीचे दिए बटन से Outlook की साझा कैलेंडर सेटिंग्स खोलें।
 Open Todoist's integration settings with the button below.	नीचे दिए बटन से Todoist की इंटीग्रेशन सेटिंग्स खोलें।
+Open Windows' touch keyboard from the dock	डॉक से Windows टच कीबोर्ड खोलें
 Open after hovering	होवर करने के बाद खोलें
 Open config file	कॉन्फ़िग फ़ाइल खोलें
 Open corners	खुलने पर कोने
@@ -430,6 +447,7 @@ Open network	खुला नेटवर्क
 Open width	खुलने पर चौड़ाई
 Open {}	{} खोलें
 Opens Windows' search	Windows खोज खोलता है
+Opens the AI command bar from any app	किसी भी ऐप से AI कमांड बार खोलें
 Opens the Search tab from any app	किसी भी ऐप से खोज टैब खोलता है
 Organize	व्यवस्थित करें
 Over maximised windows	अधिकतम विंडो पर
@@ -525,6 +543,7 @@ Settings and clipboard history live here	सेटिंग्स और क्�
 Settings error	सेटिंग्स त्रुटि
 Shape	आकृति
 Share	साझा करें
+Short chat	छोटी चैट
 Show Windows taskbar	Windows टास्कबार दिखाएँ
 Show Windows' taskbar	Windows का टास्कबार दिखाएँ
 Show a popup when a busy session completes	व्यस्त सत्र पूरा होने पर पॉपअप दिखाएँ
@@ -622,6 +641,7 @@ These never pop up	इन ऐप्स की सूचनाएँ आइलै
 Thin line	पतली लाइन
 Thin line thickness	पतली लाइन की मोटाई
 Thin line while music plays	संगीत चलते समय पतली लाइन
+Thinking	सोच रहा है
 This file can't be made into that format	यह फ़ाइल उस फ़ॉर्मेट में नहीं बदली जा सकती
 This file can't be read: {}	यह फ़ाइल पढ़ी नहीं जा सकती: {}
 This file couldn't be converted	यह फ़ाइल कन्वर्ट नहीं हो सकी
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	टूल्स
 Tools ready	Tools ready
 Top	ऊपर
+Touch keyboard	टच कीबोर्ड
 Touchpad	टचपैड
 Town or city	कस्बा या शहर
 Tray icons	ट्रे आइकन

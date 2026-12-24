@@ -631,6 +631,7 @@ impl App {
                 Job::Search if has(PanelId::Search) => self.cfg.current.search.key,
                 Job::Screenshot if has(PanelId::Tools) => self.cfg.current.screenshots.key,
                 Job::WebDownload if !self.paused && self.presence != Presence::Hidden => self.cfg.current.webdl.key,
+                Job::AiCommand if has(PanelId::Beyin) && !self.paused => self.cfg.current.ai_assistant.key,
                 _ => Default::default(),
             };
             if !self.hotkeys.set(hwnd, job, key) {
@@ -661,6 +662,103 @@ impl App {
         }
         if self.show_tab(PanelId::Search) {
             self.panel_action(&Action::Search(SearchAction::Focus));
+        }
+    }
+
+    fn toggle_ai(&mut self) {
+        let Some(idx) = self.panels.iter().position(|p| p.id() == PanelId::Beyin) else { return };
+        if self.size == SizeClass::Expanded && self.active == idx && self.panels[idx].holds_open() {
+            self.collapse();
+            return;
+        }
+        if self.show_tab(PanelId::Beyin) {
+            self.panel_action(&Action::Beyin(crate::beyin::panel::BeyinAction::SetMode(
+                crate::beyin::panel::Mode::Ai,
+            )));
+        }
+    }
+
+    fn execute_ai_plan(&mut self, plan: crate::ai_assistant::AiPlan) {
+        use crate::ai_assistant::AiPlan;
+        match plan {
+            AiPlan::SetTheme(name) => {
+                if self.cfg.current.themes.contains_key(&name) {
+                    self.cfg.current.theme = name.clone();
+                    let t = self.cfg.current.active_theme().clone();
+                    let _ = self.visual.set_theme(&t);
+                    self.redraw();
+                    let _ = crate::settings::edit::save_key("", "theme", &crate::settings::edit::toml_string(&name));
+                    self.note('\u{E99A}', "Kortex AI", &format!("Theme -> {name}"));
+                }
+            }
+            AiPlan::SetVolume(v) => {
+                if let Ok(a) = crate::controls::audio::Audio::new() {
+                    let _ = a.set_volume(v.min(100) as f32 / 100.0);
+                    self.note('\u{E767}', "Kortex AI", &format!("{v}%"));
+                }
+            }
+            AiPlan::MuteMic(m) => {
+                if let Ok(a) = crate::controls::audio::Audio::new() {
+                    let _ = a.set_mic_mute(m);
+                    self.note('\u{E720}', "Kortex AI", if m { "Mic muted" } else { "Mic on" });
+                }
+            }
+            AiPlan::BeyinCapture(text) => {
+                let v = self.cfg.current.beyin.vault.clone();
+                let tx = self.tx.clone();
+                crate::net::spawn("ai-beyin-capture", move || {
+                    let res = crate::beyin::cli::capture(&v, &text);
+                    tx.send(AppEvent::Beyin(crate::beyin::News::Action(res)));
+                });
+            }
+            AiPlan::BeyinTask(text) => {
+                let v = self.cfg.current.beyin.vault.clone();
+                let tx = self.tx.clone();
+                crate::net::spawn("ai-beyin-task", move || {
+                    let res = crate::beyin::cli::create_task(&v, &text);
+                    tx.send(AppEvent::Beyin(crate::beyin::News::Action(res)));
+                });
+            }
+            AiPlan::AddDeckAction { name, target } => {
+                let mut entries = crate::apps::load_entries();
+                if crate::apps::add_entry(&mut entries, &target, Some(&name)) {
+                    crate::apps::save_entries(&entries);
+                    self.note('\u{E71D}', "Control Deck", &format!("{name} -> {target}"));
+                }
+            }
+            AiPlan::AddAutomationRule(rule) => {
+                let app_name = rule.app.clone();
+                match crate::ai_assistant::append_automation_rule(&rule) {
+                    Ok(()) => self.note('\u{E945}', "Automation", &app_name),
+                    Err(e) => self.push_popup(PopupKind::Error(e)),
+                }
+            }
+            AiPlan::RunNashiTool { tool, path } => {
+                use crate::tools::convert::To;
+                use crate::wheel::SliceAction;
+                let file = if path.is_empty() {
+                    crate::clipboard::watch::read_text(self.hwnd()).unwrap_or_default().trim().trim_matches('"').to_string()
+                } else {
+                    path
+                };
+                if file.is_empty() || !std::path::Path::new(&file).exists() {
+                    self.push_popup(PopupKind::Error("File not found".into()));
+                    return;
+                }
+                let action = match tool.as_str() {
+                    "webp" => SliceAction::Convert(To::Webp),
+                    "jpg" => SliceAction::Convert(To::Jpg),
+                    "compress" => SliceAction::Compress,
+                    "strip_meta" => SliceAction::StripMeta,
+                    "qr" => SliceAction::ReadQr,
+                    "zip" => SliceAction::CompressZip,
+                    _ => return,
+                };
+                crate::wheel::actions::execute(&action, &[file], &self.tx, self.hwnd());
+            }
+            AiPlan::Message(msg) => {
+                self.note('\u{E99A}', "Kortex AI", &msg);
+            }
         }
     }
 
@@ -1560,6 +1658,9 @@ impl App {
             AppEvent::Notify { glyph, title, detail } => {
                 self.note(glyph, &title, &detail);
             }
+            AppEvent::AiExecute(plan) => {
+                self.execute_ai_plan(plan);
+            }
             AppEvent::Media(_)
             | AppEvent::Lyrics { .. }
             | AppEvent::Weather { .. }
@@ -1572,6 +1673,7 @@ impl App {
             | AppEvent::Beyin(_)
             | AppEvent::AiSessions(_)
             | AppEvent::AiQuotas(_)
+            | AppEvent::AiReply { .. }
             | AppEvent::TaskSample(_)
             | AppEvent::ClipboardChanged
             | AppEvent::Notifications(_)
@@ -2259,6 +2361,7 @@ impl App {
             WM_HOTKEY => {
                 match Job::from_id(wparam.0) {
                     Some(Job::Search) if self.picker.is_none() => self.toggle_search(),
+                    Some(Job::AiCommand) if self.picker.is_none() => self.toggle_ai(),
                     Some(Job::Screenshot) => self.take_shot(false),
                     Some(Job::WebDownload) if !self.paused && self.presence != Presence::Hidden => {
                         let text = crate::clipboard::watch::read_text(self.hwnd()).unwrap_or_default();

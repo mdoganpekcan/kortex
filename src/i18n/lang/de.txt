@@ -7,7 +7,10 @@
 A note before events	Hinweis vor Terminen
 A thin strip at the end of the dock	Schmaler Streifen am Ende des Docks
 AI	KI
+AI chat mode	KI-Chatmodus
 AI coding sessions	KI-Coding-Sitzungen
+AI command key	KI-Befehlstaste
+AI engine	KI-Engine
 About this PC	Info
 Accent colour	Akzentfarbe
 Accept notifications on 127.0.0.1:18765/notify	Benachrichtigungen auf 127.0.0.1:18765/notify annehmen
@@ -19,11 +22,14 @@ Add BG	Hintergrund
 Add a reminder, e.g. Meeting 15:30	Erinnerung hinzufügen, z. B. Besprechung 15:30
 Add a time, like 6pm or tomorrow	Uhrzeit angeben, z. B. 18:00 oder „tomorrow“
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Zuerst Agy
+Agy only	Nur Agy
 Airplane mode	Flugzeugmodus
 All	Alle
 All apps	Alle Apps
 All day	Ganztägig
 Allow it in Windows Settings › Privacy & security › Notifications	In den Windows-Einstellungen › Datenschutz und Sicherheit › Benachrichtigungen zulassen
+Alt+A	Alt+A
 Alt+Space	Alt+Leertaste
 Always	Immer
 Animation speed	Animationstempo
@@ -39,6 +45,7 @@ Apps show up here once they play something.	Apps erscheinen hier, sobald sie etw
 Apps, Windows settings and your files, by name	Apps, Windows-Einstellungen und Ihre Dateien nach Namen
 Area	Bereich
 Arrow	Pfeil
+Ask Kortex AI (Enter)	Kortex KI fragen (Enter)
 Auto	Auto
 Auto-hide	Automatisch ausblenden
 Automatic	Automatisch
@@ -76,6 +83,7 @@ Change	Ändern
 Channels	Kanäle
 Check for updates	Nach Updates suchen
 Checking the link…	Link wird geprüft…
+Choose Antigravity, local Ollama or hybrid routing	Antigravity, lokales Ollama oder Hybrid wählen
 Choose files	Dateien auswählen
 Clear	Löschen
 Clear all	Alle löschen
@@ -106,6 +114,7 @@ Color filters	Farbfilter
 Colors	Farben
 Colours of the island	Farben der Insel
 Compress	Komprimieren
+Confirm	Bestätigen
 Connect	Verbinden
 Connected	Verbunden
 Connected, secured	Verbunden, gesichert
@@ -130,7 +139,9 @@ Create PDF	PDF erstellen
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	Zuschneiden
 Crop Video	Video zuschneiden
+Ctrl+Alt+A	Strg+Alt+A
 Ctrl+Print Screen	Strg+Druck
+Ctrl+Shift+A	Strg+Umschalt+A
 Ctrl+Shift+S	Strg+Umschalt+S
 Ctrl+Space	Strg+Leertaste
 Cyan	Cyan
@@ -142,6 +153,7 @@ Date and time	Datum und Uhrzeit
 Default apps	Standard-Apps
 Delete	Löschen
 Delete settings and history too	Auch Einstellungen und Verlauf löschen
+Describe an action (Enter)	Aktion beschreiben (Enter)
 Desktop PCs only	Nur Desktop-PCs
 Disconnect	Trennen
 Disconnected	Getrennt
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	Anzeigedauer der Popups (Lautstärke, 
 How quickly the island opens and closes	Wie schnell die Insel öffnet und schließt
 How thick the dock is	Dicke des Docks
 How thick the line is over maximised windows	Dicke der Linie über maximierten Fenstern
+Hybrid	Hybrid
 Icon size	Symbolgröße
 Icon zoom	Symbolzoom
 Icons grow under the pointer	Symbole vergrößern sich unter dem Zeiger
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	Aus: Die Windows-Taste öffnet Start weit
 Office couldn't be started	Office konnte nicht gestartet werden
 Office couldn't convert that file	Office konnte die Datei nicht konvertieren
 Office took too long	Office hat zu lange gebraucht
+Ollama only	Nur Ollama
 On	Ein
 On GitHub, every 10 minutes; they are installed when you say so	Auf GitHub, alle 10 Minuten; installiert wird erst auf Ihren Wunsch
 On the closed island, between the cover and the bars	Auf der geschlossenen Insel, zwischen Cover und Balken
 On the island, 10 minutes before each one starts	In der Insel, 10 Minuten vor Beginn
 On the left, under “Settings for my calendars”, pick a calendar.	Wählen Sie links unter „Einstellungen für meine Kalender“ einen Kalender aus.
 One moment	Einen Moment
+One-shot	Einmalig
+One-shot command bar or short RAM chat history	Einzelbefehl oder kurzer RAM-Chatverlauf
 Only icons on the buttons	Nur Symbole auf den Schaltflächen
 Only read: PixelPerch never changes your calendar.	Nur lesend: PixelPerch ändert Ihren Kalender nie.
 Only that screen's	Nur die dieses Bildschirms
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	Öffnen Sie mit der Schal
 Open Kortex when you sign in	Kortex beim Anmelden öffnen
 Open Outlook's shared calendar settings with the button below.	Öffnen Sie mit der Schaltfläche unten die Einstellungen für freigegebene Kalender in Outlook.
 Open Todoist's integration settings with the button below.	Öffnen Sie mit der Schaltfläche unten die Integrationseinstellungen von Todoist.
+Open Windows' touch keyboard from the dock	Windows-Bildschirmtastatur vom Dock öffnen
 Open after hovering	Öffnungsverzögerung
 Open config file	Konfigurationsdatei öffnen
 Open corners	Ecken (offen)
@@ -430,6 +447,7 @@ Open network	Offenes Netzwerk
 Open width	Breite (offen)
 Open {}	{} öffnen
 Opens Windows' search	Öffnet die Windows-Suche
+Opens the AI command bar from any app	Öffnet die KI-Befehlsleiste aus jeder App
 Opens the Search tab from any app	Öffnet den Tab „Suche“ aus jeder App
 Organize	Organisieren
 Over maximised windows	Über maximierten Fenstern
@@ -525,6 +543,7 @@ Settings and clipboard history live here	Hier liegen Einstellungen und Zwischena
 Settings error	Einstellungsfehler
 Shape	Form
 Share	Teilen
+Short chat	Kurzer Chat
 Show Windows taskbar	Windows-Taskleiste anzeigen
 Show Windows' taskbar	Windows-Taskleiste anzeigen
 Show a popup when a busy session completes	Popup anzeigen, wenn eine aktive Sitzung endet
@@ -622,6 +641,7 @@ These never pop up	Für diese Apps erscheinen keine Pop-ups in der Insel
 Thin line	Dünne Linie
 Thin line thickness	Dicke der Linie
 Thin line while music plays	Dünne Linie, während Musik läuft
+Thinking	Denkt nach
 This file can't be made into that format	Diese Datei kann nicht in dieses Format umgewandelt werden
 This file can't be read: {}	Diese Datei kann nicht gelesen werden: {}
 This file couldn't be converted	Diese Datei konnte nicht konvertiert werden
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	Tools
 Tools ready	Tools ready
 Top	Oben
+Touch keyboard	Bildschirmtastatur
 Touchpad	Touchpad
 Town or city	Ort oder Stadt
 Tray icons	Tray-Symbole

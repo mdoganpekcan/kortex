@@ -7,7 +7,10 @@
 A note before events	予定の前に通知
 A thin strip at the end of the dock	ドックの端にある細いバー
 AI	AI
+AI chat mode	AI チャットモード
 AI coding sessions	AI コーディングセッション
+AI command key	AI コマンドキー
+AI engine	AI エンジン
 About this PC	バージョン情報
 Accent colour	アクセントカラー
 Accept notifications on 127.0.0.1:18765/notify	127.0.0.1:18765/notify で通知を受信
@@ -19,11 +22,14 @@ Add BG	背景追加
 Add a reminder, e.g. Meeting 15:30	リマインダーを追加 (例: 会議 15:30)
 Add a time, like 6pm or tomorrow	6pm や tomorrow のように時刻を追加してください
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Agy 優先
+Agy only	Agy のみ
 Airplane mode	機内モード
 All	すべて
 All apps	すべてのアプリ
 All day	終日
 Allow it in Windows Settings › Privacy & security › Notifications	Windows の設定 › プライバシーとセキュリティ › 通知 で許可してください
+Alt+A	Alt+A
 Alt+Space	Alt+Space
 Always	常に
 Animation speed	アニメーションの速度
@@ -39,6 +45,7 @@ Apps show up here once they play something.	何かを再生するとアプリが
 Apps, Windows settings and your files, by name	アプリ、Windows の設定、ファイルを名前で検索
 Area	範囲
 Arrow	矢印
+Ask Kortex AI (Enter)	Kortex AI に依頼 (Enter)
 Auto	自動
 Auto-hide	自動的に隠す
 Automatic	自動
@@ -76,6 +83,7 @@ Change	変更
 Channels	チャンネル
 Check for updates	更新の確認
 Checking the link…	リンクを確認中…
+Choose Antigravity, local Ollama or hybrid routing	Antigravity、ローカル Ollama、またはハイブリッドを選択
 Choose files	ファイルを選択
 Clear	クリア
 Clear all	すべてクリア
@@ -106,6 +114,7 @@ Color filters	カラー フィルター
 Colors	色
 Colours of the island	アイランドの色
 Compress	圧縮
+Confirm	確認
 Connect	接続
 Connected	接続済み
 Connected, secured	接続済み、セキュリティ保護あり
@@ -130,7 +139,9 @@ Create PDF	PDF作成
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	切り抜き
 Crop Video	動画切り抜き
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 Cyan	シアン
@@ -142,6 +153,7 @@ Date and time	日付と時刻
 Default apps	既定のアプリ
 Delete	削除
 Delete settings and history too	設定と履歴も削除する
+Describe an action (Enter)	アクションを入力 (Enter)
 Desktop PCs only	デスクトップ PC のみ
 Disconnect	切断
 Disconnected	切断されました
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	音量や Caps Lock などのポップ
 How quickly the island opens and closes	アイランドが開閉する速さ
 How thick the dock is	ドックの太さ
 How thick the line is over maximised windows	最大化ウィンドウ上での線の太さ
+Hybrid	ハイブリッド
 Icon size	アイコンのサイズ
 Icon zoom	アイコンの拡大
 Icons grow under the pointer	ポインターの下のアイコンが大きくなります
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	オフ: Windows キーでスタートは�
 Office couldn't be started	Office を起動できませんでした
 Office couldn't convert that file	Office でそのファイルを変換できませんでした
 Office took too long	Office の処理に時間がかかりすぎました
+Ollama only	Ollama のみ
 On	オン
 On GitHub, every 10 minutes; they are installed when you say so	GitHub で 10 分ごとに確認。インストールは指示したときだけ
 On the closed island, between the cover and the bars	閉じたアイランドのジャケットとバーの間に表示
 On the island, 10 minutes before each one starts	各予定の 10 分前にアイランドに表示
 On the left, under “Settings for my calendars”, pick a calendar.	左側の「マイカレンダーの設定」でカレンダーを選びます。
 One moment	お待ちください
+One-shot	単発
+One-shot command bar or short RAM chat history	単発コマンドまたは短いメモリ内チャット履歴
 Only icons on the buttons	ボタンにはアイコンのみ
 Only read: PixelPerch never changes your calendar.	読み取りのみ：PixelPerch がカレンダーを変更することはありません。
 Only that screen's	その画面のアプリのみ
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	下のボタンで Google
 Open Kortex when you sign in	サインイン時にKortexを開く
 Open Outlook's shared calendar settings with the button below.	下のボタンで Outlook の共有カレンダーの設定を開きます。
 Open Todoist's integration settings with the button below.	下のボタンで Todoist の連携設定を開きます。
+Open Windows' touch keyboard from the dock	ドックから Windows タッチキーボードを開く
 Open after hovering	ホバーしてから開くまで
 Open config file	構成ファイルを開く
 Open corners	開いたときの角
@@ -430,6 +447,7 @@ Open network	オープン ネットワーク
 Open width	開いたときの幅
 Open {}	{} を開く
 Opens Windows' search	Windows の検索を開きます
+Opens the AI command bar from any app	どのアプリからでも AI コマンドバーを開く
 Opens the Search tab from any app	どのアプリからでも検索タブを開きます
 Organize	整理
 Over maximised windows	ウィンドウ最大化時
@@ -525,6 +543,7 @@ Settings and clipboard history live here	設定とクリップボードの履歴
 Settings error	設定エラー
 Shape	形状
 Share	共有
+Short chat	短いチャット
 Show Windows taskbar	Windows タスクバーを表示
 Show Windows' taskbar	Windows のタスクバーを表示
 Show a popup when a busy session completes	実行中のセッションが完了したら通知を表示
@@ -622,6 +641,7 @@ These never pop up	これらのアプリの通知はアイランドにポップ�
 Thin line	細い線
 Thin line thickness	細い線の太さ
 Thin line while music plays	音楽再生中も細い線
+Thinking	処理中
 This file can't be made into that format	このファイルはその形式に変換できません
 This file can't be read: {}	このファイルを読み取れません：{}
 This file couldn't be converted	このファイルを変換できませんでした
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	ツール
 Tools ready	Tools ready
 Top	上
+Touch keyboard	タッチキーボード
 Touchpad	タッチパッド
 Town or city	市区町村
 Tray icons	トレイアイコン

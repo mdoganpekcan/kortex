@@ -7,7 +7,10 @@
 A note before events	日程前提醒
 A thin strip at the end of the dock	程序坞末端的细条
 AI	AI
+AI chat mode	AI 对话模式
 AI coding sessions	AI 编程会话
+AI command key	AI 命令快捷键
+AI engine	AI 引擎
 About this PC	系统信息
 Accent colour	主题色
 Accept notifications on 127.0.0.1:18765/notify	在 127.0.0.1:18765/notify 接收通知
@@ -19,11 +22,14 @@ Add BG	添加背景
 Add a reminder, e.g. Meeting 15:30	添加提醒，例如：会议 15:30
 Add a time, like 6pm or tomorrow	请加上时间，例如 6pm 或 tomorrow
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	优先 Agy
+Agy only	仅 Agy
 Airplane mode	飞行模式
 All	全部
 All apps	所有应用
 All day	全天
 Allow it in Windows Settings › Privacy & security › Notifications	请在 Windows 设置 › 隐私和安全性 › 通知中允许
+Alt+A	Alt+A
 Alt+Space	Alt+Space
 Always	始终
 Animation speed	动画速度
@@ -39,6 +45,7 @@ Apps show up here once they play something.	应用播放内容后会显示在这
 Apps, Windows settings and your files, by name	按名称查找应用、Windows 设置和文件
 Area	区域
 Arrow	箭头
+Ask Kortex AI (Enter)	询问 Kortex AI (回车)
 Auto	自动
 Auto-hide	自动隐藏
 Automatic	自动
@@ -76,6 +83,7 @@ Change	更改
 Channels	声道
 Check for updates	检查更新
 Checking the link…	正在检查链接…
+Choose Antigravity, local Ollama or hybrid routing	选择 Antigravity、本地 Ollama 或混合路由
 Choose files	选择文件
 Clear	清除
 Clear all	全部清除
@@ -106,6 +114,7 @@ Color filters	颜色滤镜
 Colors	颜色
 Colours of the island	灵动岛的颜色
 Compress	压缩
+Confirm	确认
 Connect	连接
 Connected	已连接
 Connected, secured	已连接，安全
@@ -130,7 +139,9 @@ Create PDF	创建 PDF
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	裁剪
 Crop Video	裁剪视频
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 Cyan	青色
@@ -142,6 +153,7 @@ Date and time	日期和时间
 Default apps	默认应用
 Delete	删除
 Delete settings and history too	同时删除设置和历史记录
+Describe an action (Enter)	描述操作 (回车)
 Desktop PCs only	仅台式电脑
 Disconnect	断开连接
 Disconnected	已断开
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	音量、大写锁定等弹窗的显�
 How quickly the island opens and closes	灵动岛打开和关闭的速度
 How thick the dock is	程序坞的粗细
 How thick the line is over maximised windows	窗口最大化时细线的粗细
+Hybrid	混合
 Icon size	图标大小
 Icon zoom	图标放大
 Icons grow under the pointer	指针下方的图标会放大
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	关闭：仍可用 Windows 键打开“�
 Office couldn't be started	无法启动 Office
 Office couldn't convert that file	Office 无法转换该文件
 Office took too long	Office 耗时过长
+Ollama only	仅 Ollama
 On	开
 On GitHub, every 10 minutes; they are installed when you say so	每 10 分钟在 GitHub 上检查一次；经你同意后才安装
 On the closed island, between the cover and the bars	在收起的灵动岛上，位于封面和音柱之间
 On the island, 10 minutes before each one starts	在每个日程开始前 10 分钟显示在灵动岛上
 On the left, under “Settings for my calendars”, pick a calendar.	在左侧“我的日历的设置”下，选择一个日历。
 One moment	请稍候
+One-shot	单次
+One-shot command bar or short RAM chat history	单次命令或内存中的简短对话历史
 Only icons on the buttons	按钮上仅显示图标
 Only read: PixelPerch never changes your calendar.	只读：PixelPerch 绝不会更改你的日历。
 Only that screen's	仅该屏幕上的
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	使用下面的按钮打�
 Open Kortex when you sign in	登录时自动启动 Kortex
 Open Outlook's shared calendar settings with the button below.	使用下面的按钮打开 Outlook 的共享日历设置。
 Open Todoist's integration settings with the button below.	使用下面的按钮打开 Todoist 的集成设置。
+Open Windows' touch keyboard from the dock	从程序坞打开 Windows 触摸键盘
 Open after hovering	悬停后打开
 Open config file	打开配置文件
 Open corners	展开时圆角
@@ -430,6 +447,7 @@ Open network	开放网络
 Open width	展开时宽度
 Open {}	打开 {}
 Opens Windows' search	打开 Windows 搜索
+Opens the AI command bar from any app	从任意应用打开 AI 命令栏
 Opens the Search tab from any app	在任何应用中打开“搜索”标签页
 Organize	整理页面
 Over maximised windows	窗口最大化时
@@ -525,6 +543,7 @@ Settings and clipboard history live here	设置和剪贴板历史记录保存在
 Settings error	设置错误
 Shape	形状
 Share	分享
+Short chat	简短对话
 Show Windows taskbar	显示 Windows 任务栏
 Show Windows' taskbar	显示 Windows 任务栏
 Show a popup when a busy session completes	活跃会话完成时弹出通知
@@ -622,6 +641,7 @@ These never pop up	这些应用的通知不会在灵动岛弹出
 Thin line	细线
 Thin line thickness	细线粗细
 Thin line while music plays	播放音乐时保持细线
+Thinking	思考中
 This file can't be made into that format	此文件无法转换为该格式
 This file can't be read: {}	无法读取此文件：{}
 This file couldn't be converted	无法转换此文件
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	工具
 Tools ready	Tools ready
 Top	顶部
+Touch keyboard	触摸键盘
 Touchpad	触摸板
 Town or city	城镇或城市
 Tray icons	托盘图标

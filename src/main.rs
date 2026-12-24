@@ -6,6 +6,7 @@
 mod i18n;
 mod apps;
 mod app;
+mod ai_assistant;
 mod ai_sessions;
 mod automation;
 mod autostart;

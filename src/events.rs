@@ -108,6 +108,10 @@ pub enum AppEvent {
     AiSessions(Vec<crate::ai_sessions::AiSession>),
     /// Antigravity quota remaining percentages and reset timestamps.
     AiQuotas(Vec<crate::ai_sessions::QuotaBucket>),
+    /// Response from the hybrid AI command layer (`agy` / Ollama).
+    AiReply { source: crate::ai_assistant::Source, result: Result<crate::ai_assistant::AiResponse, String> },
+    /// Execute a parsed AI action plan on the UI thread.
+    AiExecute(crate::ai_assistant::AiPlan),
     /// Generic Dynamic Island notification popup (webhook, AI completion, automation).
     Notify { glyph: char, title: String, detail: String },
     Shelf(crate::shelf::News),

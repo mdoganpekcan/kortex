@@ -7,7 +7,10 @@
 A note before events	תזכורת לפני אירועים
 A thin strip at the end of the dock	פס דק בקצה תחנת העגינה
 AI	AI
+AI chat mode	מצב צ'אט AI
 AI coding sessions	סשנים של קידוד AI
+AI command key	מקש פקודת AI
+AI engine	מנוע AI
 About this PC	אודות
 Accent colour	צבע הדגשה
 Accept notifications on 127.0.0.1:18765/notify	קבלת התראות בכתובת 127.0.0.1:18765/notify
@@ -19,11 +22,14 @@ Add BG	הוסף רקע
 Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
 Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Agy תחילה
+Agy only	Agy בלבד
 Airplane mode	מצב טיסה
 All	הכול
 All apps	כל היישומים
 All day	כל היום
 Allow it in Windows Settings › Privacy & security › Notifications	אפשר זאת בהגדרות Windows › פרטיות ואבטחה › הודעות
+Alt+A	Alt+A
 Alt+Space	Alt+רווח
 Always	תמיד
 Animation speed	מהירות הנפשה
@@ -39,6 +45,7 @@ Apps show up here once they play something.	יישומים יופיעו כאן �
 Apps, Windows settings and your files, by name	יישומים, הגדרות Windows והקבצים שלך, לפי שם
 Area	אזור
 Arrow	חץ
+Ask Kortex AI (Enter)	שאל את Kortex AI (Enter)
 Auto	אוטומטי
 Auto-hide	הסתרה אוטומטית
 Automatic	אוטומטי
@@ -76,6 +83,7 @@ Change	שנה
 Channels	ערוצים
 Check for updates	בדוק אם יש עדכונים
 Checking the link…	בודק את הקישור…
+Choose Antigravity, local Ollama or hybrid routing	בחר Antigravity, Ollama מקומי או היברידי
 Choose files	בחר קבצים
 Clear	נקה
 Clear all	נקה הכול
@@ -106,6 +114,7 @@ Color filters	מסנני צבע
 Colors	צבעים
 Colours of the island	צבעי האי
 Compress	דחוס
+Confirm	אישור
 Connect	התחבר
 Connected	מחובר
 Connected, secured	מחובר, מאובטח
@@ -130,7 +139,9 @@ Create PDF	צור PDF
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	חתוך
 Crop Video	חתוך וידאו
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+רווח
 Cyan	ציאן
@@ -142,6 +153,7 @@ Date and time	תאריך ושעה
 Default apps	יישומי ברירת מחדל
 Delete	מחק
 Delete settings and history too	מחק גם הגדרות והיסטוריה
+Describe an action (Enter)	תאר פעולה (Enter)
 Desktop PCs only	למחשבים שולחניים בלבד
 Disconnect	התנתק
 Disconnected	מנותק
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	כמה זמן נשארים חלונו�
 How quickly the island opens and closes	באיזו מהירות האי נפתח ונסגר
 How thick the dock is	עובי תחנת העגינה
 How thick the line is over maximised windows	עובי הקו מעל חלונות מוגדלים
+Hybrid	היברידי
 Icon size	גודל סמלים
 Icon zoom	הגדלת סמלים
 Icons grow under the pointer	סמלים גדלים מתחת למצביע
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	כבוי: מקש Windows ממשיך לפ�
 Office couldn't be started	לא ניתן היה להפעיל את Office
 Office couldn't convert that file	Office לא הצליח להמיר את הקובץ
 Office took too long	Office לקח יותר מדי זמן
+Ollama only	Ollama בלבד
 On	מופעל
 On GitHub, every 10 minutes; they are installed when you say so	ב-GitHub, כל 10 דקות; הם מותקנים רק כשתבקש
 On the closed island, between the cover and the bars	באי הסגור, בין העטיפה לפסים
 On the island, 10 minutes before each one starts	באי, 10 דקות לפני תחילת כל אחד
 On the left, under “Settings for my calendars”, pick a calendar.	בצד שמאל, תחת "Settings for my calendars", בחר לוח שנה.
 One moment	רגע אחד
+One-shot	חד-פעמי
+One-shot command bar or short RAM chat history	שורת פקודה חד-פעמית או היסטוריית צ'אט קצרה בזיכרון
 Only icons on the buttons	סמלים בלבד על הלחצנים
 Only read: PixelPerch never changes your calendar.	קריאה בלבד: PixelPerch לעולם לא משנה את לוח השנה שלך.
 Only that screen's	רק של אותו מסך
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	פתח את ההגדרו�
 Open Kortex when you sign in	פתח את Kortex בעת הכניסה
 Open Outlook's shared calendar settings with the button below.	פתח את הגדרות לוחות השנה המשותפים של Outlook באמצעות הלחצן שלמטה.
 Open Todoist's integration settings with the button below.	פתח את הגדרות השילוב של Todoist באמצעות הלחצן שלמטה.
+Open Windows' touch keyboard from the dock	פתח את מקלדת המגע של Windows מה-Dock
 Open after hovering	פתיחה אחרי ריחוף
 Open config file	פתח את קובץ התצורה
 Open corners	פינות במצב פתוח
@@ -430,6 +447,7 @@ Open network	רשת פתוחה
 Open width	רוחב במצב פתוח
 Open {}	פתח את {}
 Opens Windows' search	פותח את החיפוש של Windows
+Opens the AI command bar from any app	פותח את שורת הפקודה של ה-AI מכל אפליקציה
 Opens the Search tab from any app	פותח את כרטיסיית החיפוש מכל יישום
 Organize	ארגן
 Over maximised windows	מעל חלונות מוגדלים
@@ -525,6 +543,7 @@ Settings and clipboard history live here	ההגדרות והיסטוריית ל�
 Settings error	שגיאה בהגדרות
 Shape	צורה
 Share	שתף
+Short chat	צ'אט קצר
 Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows
 Show a popup when a busy session completes	הצג חלון קופץ כשסשן פעיל מסתיים
@@ -622,6 +641,7 @@ These never pop up	אלה לעולם לא קופצים
 Thin line	קו דק
 Thin line thickness	עובי הקו הדק
 Thin line while music plays	קו דק בזמן נגינת מוזיקה
+Thinking	חושב
 This file can't be made into that format	לא ניתן להמיר את הקובץ לפורמט הזה
 This file can't be read: {}	לא ניתן לקרוא את הקובץ: {}
 This file couldn't be converted	לא ניתן היה להמיר את הקובץ
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	כלים
 Tools ready	Tools ready
 Top	למעלה
+Touch keyboard	מקלדת מגע
 Touchpad	משטח מגע
 Town or city	יישוב או עיר
 Tray icons	סמלים במגש המערכת

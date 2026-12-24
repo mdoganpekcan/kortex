@@ -6,6 +6,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RET
 use super::{
     AppEntry, EntryKind, add_entry, launch, load_entries, move_entry, parse_deck_input, pick_app_dialog, remove_entry, save_entries,
 };
+use crate::ai_assistant::{self, AiPlan, AiResponse, Source};
 use crate::config::Rgba;
 use crate::events::AppEvent;
 use crate::i18n::tr;
@@ -38,6 +39,7 @@ const GLYPH_OBS: char = '\u{E714}';
 enum InputMode {
     Link,
     Action,
+    Ai,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -46,6 +48,9 @@ pub enum AppsAction {
     PickApp,
     ToggleLinkInput,
     ToggleActionInput,
+    ToggleAiInput,
+    ConfirmAi,
+    CancelAi,
     Move(usize, isize),
     Remove(usize),
 }
@@ -54,6 +59,8 @@ pub struct AppsPanel {
     entries: Vec<AppEntry>,
     input_mode: Option<InputMode>,
     url_field: Field,
+    pending_ai: Option<AiResponse>,
+    ai_status: String,
     loaded: bool,
 }
 
@@ -69,6 +76,8 @@ impl AppsPanel {
             entries: Vec::new(),
             input_mode: None,
             url_field: Field::default(),
+            pending_ai: None,
+            ai_status: String::new(),
             loaded: false,
         }
     }
@@ -93,7 +102,7 @@ impl AppsPanel {
         }
     }
 
-    fn submit_input(&mut self) {
+    fn submit_input(&mut self, ctx: &Ctx) {
         let raw = self.url_field.text.trim().to_string();
         if !raw.is_empty() {
             match self.input_mode {
@@ -109,6 +118,11 @@ impl AppsPanel {
                             save_entries(&self.entries);
                         }
                     }
+                }
+                Some(InputMode::Ai) => {
+                    self.pending_ai = None;
+                    self.ai_status = format!("{}...", tr("Thinking"));
+                    ai_assistant::ask_async(ctx.cfg.ai_assistant.clone(), Source::Apps, raw, Vec::new(), ctx.tx.clone());
                 }
                 None => {}
             }
@@ -154,45 +168,75 @@ impl Panel for AppsPanel {
         let btn_style = TextStyle { size: 11.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
 
         // Top toolbar: + App | + Link | + Action | inline input when active
-        let app_btn = RectF { x: area.x, y: area.y, w: BTN_W, h: BAR_H };
+        let app_btn = RectF { x: area.x, y: area.y, w: 56.0, h: BAR_H };
         p.round_rect(app_btn, 8.0, pill_bg);
         p.text("+ App", app_btn, &btn_style);
         hits.push(HitRegion { rect: app_btn, action: Action::Apps(AppsAction::PickApp), drag: false });
 
-        let link_btn = RectF { x: app_btn.x + BTN_W + BTN_GAP, y: area.y, w: BTN_W, h: BAR_H };
+        let link_btn = RectF { x: app_btn.x + 56.0 + 5.0, y: area.y, w: 56.0, h: BAR_H };
         p.round_rect(link_btn, 8.0, if self.input_mode == Some(InputMode::Link) { theme.accent } else { pill_bg });
         p.text("+ Link", link_btn, &btn_style);
         hits.push(HitRegion { rect: link_btn, action: Action::Apps(AppsAction::ToggleLinkInput), drag: false });
 
         let act_label = tr("+ Action");
-        let act_w = (p.text_width(act_label, &btn_style).ceil() + 14.0).max(BTN_W);
-        let act_btn = RectF { x: link_btn.x + BTN_W + BTN_GAP, y: area.y, w: act_w, h: BAR_H };
+        let act_w = (p.text_width(act_label, &btn_style).ceil() + 12.0).max(62.0);
+        let act_btn = RectF { x: link_btn.x + 56.0 + 5.0, y: area.y, w: act_w, h: BAR_H };
         p.round_rect(act_btn, 8.0, if self.input_mode == Some(InputMode::Action) { theme.accent } else { pill_bg });
         p.text(act_label, act_btn, &btn_style);
         hits.push(HitRegion { rect: act_btn, action: Action::Apps(AppsAction::ToggleActionInput), drag: false });
 
+        let ai_btn = RectF { x: act_btn.x + act_w + 5.0, y: area.y, w: 46.0, h: BAR_H };
+        p.round_rect(ai_btn, 8.0, if self.input_mode == Some(InputMode::Ai) { theme.accent } else { pill_bg });
+        p.text("+ AI", ai_btn, &btn_style);
+        hits.push(HitRegion { rect: ai_btn, action: Action::Apps(AppsAction::ToggleAiInput), drag: false });
+
         if let Some(mode) = self.input_mode {
-            let fx = act_btn.x + act_w + BTN_GAP;
+            let fx = ai_btn.x + 46.0 + 5.0;
             let fw = (area.x + area.w - fx).max(80.0);
             let field_box = RectF { x: fx, y: area.y, w: fw, h: BAR_H };
             p.round_rect(field_box, 8.0, pill_bg);
             let hint = match mode {
                 InputMode::Link => "https://...",
                 InputMode::Action => "Name=keys:ctrl+shift+m | cmd:...",
+                InputMode::Ai => tr("Describe an action (Enter)"),
             };
             self.url_field.draw(
                 p,
                 RectF { x: fx + 8.0, y: area.y, w: (fw - 16.0).max(10.0), h: BAR_H },
                 hint,
-                11.5,
+                11.0,
             );
+        }
+
+        let mut grid_top = area.y + BAR_H + BAR_GAP;
+        if let Some(resp) = &self.pending_ai {
+            let bar = RectF { x: area.x, y: grid_top, w: area.w, h: 24.0 };
+            p.round_rect(bar, 6.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x28));
+            let cancel_w = 54.0;
+            let ok_w = 64.0;
+            let cancel_r = RectF { x: bar.x + bar.w - cancel_w - 3.0, y: bar.y + 3.0, w: cancel_w, h: 18.0 };
+            let ok_r = RectF { x: cancel_r.x - ok_w - 4.0, y: bar.y + 3.0, w: ok_w, h: 18.0 };
+            let small_btn = TextStyle { size: 10.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
+            p.round_rect(ok_r, 5.0, Rgba(0x5C, 0xE0, 0x8A, 0xFF));
+            p.text(tr("Confirm"), ok_r, &small_btn);
+            hits.push(HitRegion { rect: ok_r, action: Action::Apps(AppsAction::ConfirmAi), drag: false });
+            p.round_rect(cancel_r, 5.0, pill_bg);
+            p.text(tr("Cancel"), cancel_r, &small_btn);
+            hits.push(HitRegion { rect: cancel_r, action: Action::Apps(AppsAction::CancelAi), drag: false });
+            let preview_st = TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() };
+            p.text(&resp.plan.preview(), RectF { x: bar.x + 8.0, y: bar.y, w: (ok_r.x - bar.x - 12.0).max(40.0), h: bar.h }, &preview_st);
+            grid_top += 28.0;
+        } else if !self.ai_status.is_empty() {
+            let st = TextStyle { size: 10.5, color: theme.subtext, ..TextStyle::default() };
+            p.text(&self.ai_status, RectF { x: area.x + 2.0, y: grid_top, w: area.w - 4.0, h: 16.0 }, &st);
+            grid_top += 20.0;
         }
 
         let grid = RectF {
             x: area.x,
-            y: area.y + BAR_H + BAR_GAP,
+            y: grid_top,
             w: area.w,
-            h: (area.h - BAR_H - BAR_GAP).max(0.0),
+            h: (area.y + area.h - grid_top).max(0.0),
         };
 
         if self.entries.is_empty() {
@@ -293,6 +337,34 @@ impl Panel for AppsPanel {
                 }
                 true
             }
+            AppsAction::ToggleAiInput => {
+                if self.input_mode == Some(InputMode::Ai) {
+                    self.cancel_input();
+                } else {
+                    self.input_mode = Some(InputMode::Ai);
+                    self.url_field.text.clear();
+                    self.url_field.focus(ctx.hwnd);
+                }
+                true
+            }
+            AppsAction::ConfirmAi => {
+                if let Some(resp) = self.pending_ai.take() {
+                    if let AiPlan::AddDeckAction { name, target } = resp.plan {
+                        if add_entry(&mut self.entries, &target, Some(&name)) {
+                            save_entries(&self.entries);
+                        }
+                        self.ai_status = format!("{} ({})", resp.summary, resp.engine);
+                    } else {
+                        ctx.tx.send(AppEvent::AiExecute(resp.plan));
+                    }
+                }
+                true
+            }
+            AppsAction::CancelAi => {
+                self.pending_ai = None;
+                self.ai_status.clear();
+                true
+            }
             AppsAction::Move(i, delta) => {
                 if move_entry(&mut self.entries, *i, *delta) {
                     save_entries(&self.entries);
@@ -311,6 +383,25 @@ impl Panel for AppsPanel {
     }
 
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
+        if let AppEvent::AiReply { source: Source::Apps, result } = e {
+            match result {
+                Ok(resp) => {
+                    if resp.plan.needs_confirm() {
+                        self.pending_ai = Some(resp.clone());
+                        self.ai_status.clear();
+                    } else {
+                        self.pending_ai = None;
+                        self.ai_status = format!("{} ({})", resp.summary, resp.engine);
+                        ctx.tx.send(AppEvent::AiExecute(resp.plan.clone()));
+                    }
+                }
+                Err(err) => {
+                    self.pending_ai = None;
+                    self.ai_status = err.chars().take(80).collect();
+                }
+            }
+            return true;
+        }
         if let AppEvent::AppsPicked(paths) = e {
             self.ensure_loaded();
             let mut added = false;
@@ -336,12 +427,12 @@ impl Panel for AppsPanel {
         true
     }
 
-    fn on_key(&mut self, key: VIRTUAL_KEY, _ctx: &mut Ctx) -> bool {
+    fn on_key(&mut self, key: VIRTUAL_KEY, ctx: &mut Ctx) -> bool {
         if self.input_mode.is_none() {
             return false;
         }
         if key == VK_RETURN {
-            self.submit_input();
+            self.submit_input(ctx);
             return true;
         }
         if key == VK_ESCAPE {

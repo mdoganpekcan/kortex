@@ -7,7 +7,10 @@
 A note before events	Nhắc nhở trước sự kiện
 A thin strip at the end of the dock	Một dải mỏng ở cuối dock
 AI	AI
+AI chat mode	Chế độ trò chuyện AI
 AI coding sessions	Phiên lập trình AI
+AI command key	Phím lệnh AI
+AI engine	Bộ máy AI
 About this PC	Thông tin về PC này
 Accent colour	Màu nhấn
 Accept notifications on 127.0.0.1:18765/notify	Nhận thông báo tại 127.0.0.1:18765/notify
@@ -19,11 +22,14 @@ Add BG	Thêm nền
 Add a reminder, e.g. Meeting 15:30	Thêm lời nhắc, ví dụ: Họp 15:30
 Add a time, like 6pm or tomorrow	Thêm giờ, ví dụ 6pm hoặc “tomorrow”
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Ưu tiên Agy
+Agy only	Chỉ Agy
 Airplane mode	Chế độ máy bay
 All	Tất cả
 All apps	Tất cả ứng dụng
 All day	Cả ngày
 Allow it in Windows Settings › Privacy & security › Notifications	Cho phép trong Cài đặt Windows › Quyền riêng tư & bảo mật › Thông báo
+Alt+A	Alt+A
 Alt+Space	Alt+Space
 Always	Luôn luôn
 Animation speed	Tốc độ hoạt ảnh
@@ -39,6 +45,7 @@ Apps show up here once they play something.	Ứng dụng sẽ hiện ở đây k
 Apps, Windows settings and your files, by name	Ứng dụng, cài đặt Windows và tệp của bạn, theo tên
 Area	Vùng
 Arrow	Mũi tên
+Ask Kortex AI (Enter)	Hỏi Kortex AI (Enter)
 Auto	Tự động
 Auto-hide	Tự động ẩn
 Automatic	Tự động
@@ -76,6 +83,7 @@ Change	Đổi
 Channels	Kênh
 Check for updates	Kiểm tra cập nhật
 Checking the link…	Đang kiểm tra liên kết…
+Choose Antigravity, local Ollama or hybrid routing	Chọn Antigravity, Ollama cục bộ hoặc kết hợp
 Choose files	Chọn tệp
 Clear	Xóa
 Clear all	Xóa tất cả
@@ -106,6 +114,7 @@ Color filters	Bộ lọc màu
 Colors	Màu sắc
 Colours of the island	Màu sắc của island
 Compress	Nén
+Confirm	Xác nhận
 Connect	Kết nối
 Connected	Đã kết nối
 Connected, secured	Đã kết nối, có bảo mật
@@ -130,7 +139,9 @@ Create PDF	Tạo PDF
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	Cắt
 Crop Video	Cắt video
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Space
 Cyan	Lục lam
@@ -142,6 +153,7 @@ Date and time	Ngày & giờ
 Default apps	Ứng dụng mặc định
 Delete	Xóa
 Delete settings and history too	Xóa cả cài đặt và lịch sử
+Describe an action (Enter)	Mô tả thao tác (Enter)
 Desktop PCs only	Chỉ máy tính để bàn
 Disconnect	Ngắt kết nối
 Disconnected	Đã ngắt kết nối
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	Thời gian hiện các popup âm lư�
 How quickly the island opens and closes	Tốc độ island mở và đóng
 How thick the dock is	Độ dày của dock
 How thick the line is over maximised windows	Độ dày của đường kẻ trên các cửa sổ phóng to
+Hybrid	Kết hợp
 Icon size	Kích thước biểu tượng
 Icon zoom	Phóng to biểu tượng
 Icons grow under the pointer	Biểu tượng phóng to dưới con trỏ
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	Tắt: phím Windows vẫn mở Start
 Office couldn't be started	Không thể khởi động Office
 Office couldn't convert that file	Office không thể chuyển đổi tệp đó
 Office took too long	Office mất quá nhiều thời gian
+Ollama only	Chỉ Ollama
 On	Bật
 On GitHub, every 10 minutes; they are installed when you say so	Kiểm tra trên GitHub mỗi 10 phút. Chỉ cài đặt khi bạn đồng ý
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
 On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
 On the left, under “Settings for my calendars”, pick a calendar.	Ở bên trái, dưới “Cài đặt cho lịch của tôi” (“Settings for my calendars”), hãy chọn một lịch.
 One moment	Chờ một chút
+One-shot	Một lần
+One-shot command bar or short RAM chat history	Lệnh một lần hoặc lịch sử ngắn trong RAM
 Only icons on the buttons	Chỉ biểu tượng trên các nút
 Only read: PixelPerch never changes your calendar.	Chỉ đọc: PixelPerch không bao giờ thay đổi lịch của bạn.
 Only that screen's	Chỉ của màn hình đó
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	Mở cài đặt Google C
 Open Kortex when you sign in	Mở Kortex khi đăng nhập
 Open Outlook's shared calendar settings with the button below.	Mở cài đặt lịch chia sẻ của Outlook bằng nút bên dưới.
 Open Todoist's integration settings with the button below.	Mở cài đặt tích hợp của Todoist bằng nút bên dưới.
+Open Windows' touch keyboard from the dock	Mở bàn phím cảm ứng Windows từ dock
 Open after hovering	Mở sau khi di chuột
 Open config file	Mở tệp cấu hình
 Open corners	Góc khi mở
@@ -430,6 +447,7 @@ Open network	Mạng mở
 Open width	Chiều rộng khi mở
 Open {}	Mở {}
 Opens Windows' search	Mở tìm kiếm của Windows
+Opens the AI command bar from any app	Mở thanh lệnh AI từ mọi ứng dụng
 Opens the Search tab from any app	Mở tab Tìm kiếm từ mọi ứng dụng
 Organize	Sắp xếp
 Over maximised windows	Trên cửa sổ phóng to
@@ -525,6 +543,7 @@ Settings and clipboard history live here	Cài đặt và lịch sử bảng nh�
 Settings error	Lỗi cài đặt
 Shape	Hình dạng
 Share	Chia sẻ
+Short chat	Trò chuyện ngắn
 Show Windows taskbar	Hiện thanh tác vụ Windows
 Show Windows' taskbar	Hiện thanh tác vụ của Windows
 Show a popup when a busy session completes	Hiện thông báo khi phiên đang chạy hoàn tất
@@ -622,6 +641,7 @@ These never pop up	Những mục này không bao giờ hiện lên
 Thin line	Đường mỏng
 Thin line thickness	Độ dày đường mỏng
 Thin line while music plays	Đường mỏng khi đang phát nhạc
+Thinking	Đang xử lý
 This file can't be made into that format	Không thể chuyển tệp này sang định dạng đó
 This file can't be read: {}	Không đọc được tệp này: {}
 This file couldn't be converted	Không thể chuyển đổi tệp này
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	Công cụ
 Tools ready	Tools ready
 Top	Trên
+Touch keyboard	Bàn phím cảm ứng
 Touchpad	Bàn di chuột
 Town or city	Thị trấn hoặc thành phố
 Tray icons	Biểu tượng khay hệ thống

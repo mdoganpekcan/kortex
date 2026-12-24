@@ -606,7 +606,7 @@ pub fn parse_agy_version(text: &str) -> Option<(u32, u32, u32)> {
     Some((major, minor, patch))
 }
 
-fn find_agy_cli() -> Option<PathBuf> {
+pub(crate) fn find_agy_cli() -> Option<PathBuf> {
     if let Some(home) = home_dir() {
         let p = home.join(".gemini").join("bin").join("agy.exe");
         if p.is_file() {

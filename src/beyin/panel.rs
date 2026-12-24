@@ -5,8 +5,9 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RET
 use super::News;
 use super::cli::{self, DoctorSummary, ReceiptItem, SearchHit};
 use super::visualizer;
+use crate::ai_assistant::{self, AiResponse, Source, Turn};
 use crate::ai_sessions::{self, AiSession, QuotaBucket, SessionStatus};
-use crate::config::Rgba;
+use crate::config::{AiMode, Rgba};
 use crate::events::AppEvent;
 use crate::i18n::tr;
 use crate::layout::RectF;
@@ -26,7 +27,8 @@ const GLYPH_AI: char = '\u{E99A}';
 const C_BUSY: Rgba = Rgba(0x5C, 0xE0, 0x8A, 0xFF);
 const C_WARN: Rgba = Rgba(0xFF, 0xB8, 0x4D, 0xFF);
 const C_ERR: Rgba = Rgba(0xFF, 0x5C, 0x5C, 0xFF);
-const QUOTA_H: f32 = 38.0;
+const QUOTA_H: f32 = 34.0;
+const AI_BAR_H: f32 = 26.0;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
@@ -45,6 +47,8 @@ pub enum BeyinAction {
     OpenWeb,
     OpenHit(usize),
     RefreshQuotas,
+    ConfirmAi,
+    CancelAi,
 }
 
 pub struct BeyinPanel {
@@ -56,6 +60,10 @@ pub struct BeyinPanel {
     hits: Vec<SearchHit>,
     sessions: Vec<AiSession>,
     quotas: Vec<QuotaBucket>,
+    pending_ai: Option<AiResponse>,
+    ai_status: String,
+    chat_history: Vec<Turn>,
+    last_prompt: String,
     status_line: String,
     popups: Vec<PopupKind>,
 }
@@ -77,6 +85,10 @@ impl BeyinPanel {
             hits: Vec::new(),
             sessions: Vec::new(),
             quotas: Vec::new(),
+            pending_ai: None,
+            ai_status: String::new(),
+            chat_history: Vec::new(),
+            last_prompt: String::new(),
             status_line: String::new(),
             popups: Vec::new(),
         }
@@ -129,7 +141,18 @@ impl BeyinPanel {
                 });
                 self.field.text.clear();
             }
-            Mode::Ai => {}
+            Mode::Ai => {
+                let history = if ctx.cfg.ai_assistant.mode == AiMode::Chat {
+                    self.chat_history.clone()
+                } else {
+                    Vec::new()
+                };
+                self.pending_ai = None;
+                self.last_prompt = text.clone();
+                self.ai_status = format!("{}...", tr("Thinking"));
+                ai_assistant::ask_async(ctx.cfg.ai_assistant.clone(), Source::Beyin, text, history, ctx.tx.clone());
+                self.field.text.clear();
+            }
         }
     }
 }
@@ -146,6 +169,7 @@ impl Panel for BeyinPanel {
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
         self.field.release();
+        self.chat_history.clear();
     }
 
     fn holds_open(&self) -> bool {
@@ -197,11 +221,10 @@ impl Panel for BeyinPanel {
         let bold = TextStyle { size: 11.5, weight: 600, color: theme.text, ..TextStyle::default() };
 
         if self.mode == Mode::Ai {
-            let mut list_y = area.y + BAR_H + 10.0;
-            let max_rows = if self.quotas.is_empty() { 5 } else { 4 };
+            let mut next_y = area.y + BAR_H + 6.0;
 
             if !self.quotas.is_empty() {
-                let qy = area.y + BAR_H + 8.0;
+                let qy = next_y;
                 let shown = self.quotas.len().min(4);
                 let qgap = 6.0;
                 let qw = (area.w - qgap * (shown - 1) as f32) / shown as f32;
@@ -222,12 +245,12 @@ impl Panel for BeyinPanel {
                         C_ERR
                     };
                     let lbl_st = TextStyle { size: 9.0, weight: 600, color: theme.subtext, ..TextStyle::default() };
-                    let pct_st = TextStyle { size: 10.0, weight: 700, color: col, align: Align::Right, ..TextStyle::default() };
-                    let top_r = RectF { x: rx + 7.0, y: qy + 3.0, w: qw - 14.0, h: 13.0 };
+                    let pct_st = TextStyle { size: 9.5, weight: 700, color: col, align: Align::Right, ..TextStyle::default() };
+                    let top_r = RectF { x: rx + 7.0, y: qy + 2.0, w: qw - 14.0, h: 12.0 };
                     p.text(&q.label, top_r, &lbl_st);
                     p.text(&format!("{}%", q.remaining_pct), top_r, &pct_st);
 
-                    let bar = RectF { x: rx + 7.0, y: qy + 19.0, w: (qw - 14.0).max(8.0), h: 4.0 };
+                    let bar = RectF { x: rx + 7.0, y: qy + 17.0, w: (qw - 14.0).max(8.0), h: 3.5 };
                     p.round_rect(bar, 2.0, bar_bg);
                     let fill_w = (bar.w * q.remaining_pct as f32 / 100.0).max(if q.remaining_pct > 0 { 2.0 } else { 0.0 });
                     if fill_w > 0.0 {
@@ -240,23 +263,62 @@ impl Panel for BeyinPanel {
                         .unwrap_or_else(|| if q.remaining_pct >= 100 { "100%".into() } else { String::new() });
                     if !reset_txt.is_empty() {
                         let rst_st = TextStyle { size: 8.5, color: theme.subtext, align: Align::Right, ..TextStyle::default() };
-                        p.text(&reset_txt, RectF { x: rx + 7.0, y: qy + 24.0, w: qw - 14.0, h: 11.0 }, &rst_st);
+                        p.text(&reset_txt, RectF { x: rx + 7.0, y: qy + 22.0, w: qw - 14.0, h: 10.0 }, &rst_st);
                     }
                 }
-                list_y = qy + QUOTA_H + 8.0;
+                next_y = qy + QUOTA_H + 6.0;
             }
 
-            let list_h = (area.y + area.h - list_y).max(0.0);
+            // Central AI command input bar
+            let fbox = RectF { x: area.x, y: next_y, w: area.w, h: AI_BAR_H };
+            p.round_rect(fbox, 8.0, pill_bg);
+            self.field.draw(
+                p,
+                RectF { x: fbox.x + 9.0, y: fbox.y, w: fbox.w - 18.0, h: fbox.h },
+                tr("Ask Kortex AI (Enter)"),
+                11.5,
+            );
+            hits.push(HitRegion { rect: fbox, action: Action::Beyin(BeyinAction::FocusInput), drag: false });
+            next_y += AI_BAR_H + 5.0;
+
+            // Smart confirmation banner OR compact status line
+            if let Some(resp) = &self.pending_ai {
+                let bar = RectF { x: area.x, y: next_y, w: area.w, h: 24.0 };
+                p.round_rect(bar, 6.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x28));
+                let cancel_w = 54.0;
+                let ok_w = 64.0;
+                let cancel_r = RectF { x: bar.x + bar.w - cancel_w - 3.0, y: bar.y + 3.0, w: cancel_w, h: 18.0 };
+                let ok_r = RectF { x: cancel_r.x - ok_w - 4.0, y: bar.y + 3.0, w: ok_w, h: 18.0 };
+                let small_btn = TextStyle { size: 10.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
+                p.round_rect(ok_r, 5.0, C_BUSY);
+                p.text(tr("Confirm"), ok_r, &small_btn);
+                hits.push(HitRegion { rect: ok_r, action: Action::Beyin(BeyinAction::ConfirmAi), drag: false });
+                p.round_rect(cancel_r, 5.0, pill_bg);
+                p.text(tr("Cancel"), cancel_r, &small_btn);
+                hits.push(HitRegion { rect: cancel_r, action: Action::Beyin(BeyinAction::CancelAi), drag: false });
+                p.text(
+                    &resp.plan.preview(),
+                    RectF { x: bar.x + 8.0, y: bar.y, w: (ok_r.x - bar.x - 12.0).max(40.0), h: bar.h },
+                    &bold,
+                );
+                next_y += 28.0;
+            } else if !self.ai_status.is_empty() {
+                p.text(&self.ai_status, RectF { x: area.x + 4.0, y: next_y, w: area.w - 8.0, h: 18.0 }, &soft);
+                next_y += 20.0;
+            }
+
+            let list_h = (area.y + area.h - next_y).max(0.0);
             if self.sessions.is_empty() {
-                p.text(tr("No active AI coding sessions in the last 3 hours"), RectF { x: area.x, y: list_y, w: area.w, h: list_h }, &soft);
+                if list_h >= 16.0 {
+                    p.text(tr("No active AI coding sessions in the last 3 hours"), RectF { x: area.x, y: next_y, w: area.w, h: list_h }, &soft);
+                }
                 return;
             }
-            for (i, s) in self.sessions.iter().take(max_rows).enumerate() {
-                let ry = list_y + i as f32 * 28.0;
-                if ry + 26.0 > area.y + area.h {
+            for s in self.sessions.iter().take(4) {
+                if next_y + 22.0 > area.y + area.h + 1.0 {
                     break;
                 }
-                let r = RectF { x: area.x, y: ry, w: area.w, h: 24.0 };
+                let r = RectF { x: area.x, y: next_y, w: area.w, h: 22.0 };
                 p.round_rect(r, 6.0, pill_bg);
                 let (st_label, st_color) = match s.status {
                     SessionStatus::Busy => (tr("Working"), C_BUSY),
@@ -264,10 +326,10 @@ impl Panel for BeyinPanel {
                     SessionStatus::Failed => (tr("Failed"), C_ERR),
                     SessionStatus::Idle => (tr("Idle"), theme.subtext),
                 };
-                let pill_w = (p.text_width(st_label, &TextStyle { size: 10.0, weight: 600, ..TextStyle::default() }).ceil() + 14.0).max(52.0);
-                let badge_rect = RectF { x: r.x + r.w - pill_w - 4.0, y: r.y + 4.0, w: pill_w, h: r.h - 8.0 };
+                let pill_w = (p.text_width(st_label, &TextStyle { size: 9.5, weight: 600, ..TextStyle::default() }).ceil() + 12.0).max(48.0);
+                let badge_rect = RectF { x: r.x + r.w - pill_w - 4.0, y: r.y + 3.0, w: pill_w, h: r.h - 6.0 };
                 p.round_rect(badge_rect, 5.0, Rgba(st_color.0, st_color.1, st_color.2, 0x30));
-                p.text(st_label, badge_rect, &TextStyle { size: 10.0, weight: 600, color: st_color, align: Align::Center, ..TextStyle::default() });
+                p.text(st_label, badge_rect, &TextStyle { size: 9.5, weight: 600, color: st_color, align: Align::Center, ..TextStyle::default() });
 
                 let meta = match (&s.model, &s.last_tool) {
                     (Some(m), Some(t)) => format!(" · {m} · {t}"),
@@ -277,6 +339,7 @@ impl Panel for BeyinPanel {
                 };
                 let line = format!("[{}] {}{meta}", s.badge(), s.title);
                 p.text(&line, RectF { x: r.x + 8.0, y: r.y, w: (badge_rect.x - r.x - 14.0).max(40.0), h: r.h }, &bold);
+                next_y += 26.0;
             }
             return;
         }
@@ -328,11 +391,7 @@ impl Panel for BeyinPanel {
         match act {
             BeyinAction::SetMode(m) => {
                 self.mode = *m;
-                if *m == Mode::Ai {
-                    self.field.release();
-                } else {
-                    self.field.focus(ctx.hwnd);
-                }
+                self.field.focus(ctx.hwnd);
                 true
             }
             BeyinAction::FocusInput => {
@@ -375,16 +434,56 @@ impl Panel for BeyinPanel {
                 });
                 false
             }
+            BeyinAction::ConfirmAi => {
+                if let Some(resp) = self.pending_ai.take() {
+                    self.ai_status = format!("{} ({})", resp.summary, resp.engine);
+                    ctx.tx.send(AppEvent::AiExecute(resp.plan));
+                }
+                true
+            }
+            BeyinAction::CancelAi => {
+                self.pending_ai = None;
+                self.ai_status.clear();
+                true
+            }
         }
     }
 
-    fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
+    fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         if let AppEvent::AiSessions(list) = e {
             self.sessions = list.clone();
             return true;
         }
         if let AppEvent::AiQuotas(q) = e {
             self.quotas = q.clone();
+            return true;
+        }
+        if let AppEvent::AiReply { source: Source::Beyin, result } = e {
+            match result {
+                Ok(resp) => {
+                    if ctx.cfg.ai_assistant.mode == AiMode::Chat && !self.last_prompt.is_empty() {
+                        self.chat_history.push(Turn {
+                            user: std::mem::take(&mut self.last_prompt),
+                            assistant: resp.summary.clone(),
+                        });
+                        if self.chat_history.len() > 5 {
+                            self.chat_history.remove(0);
+                        }
+                    }
+                    if resp.plan.needs_confirm() {
+                        self.pending_ai = Some(resp.clone());
+                        self.ai_status.clear();
+                    } else {
+                        self.pending_ai = None;
+                        self.ai_status = format!("{} ({})", resp.summary, resp.engine);
+                        ctx.tx.send(AppEvent::AiExecute(resp.plan.clone()));
+                    }
+                }
+                Err(err) => {
+                    self.pending_ai = None;
+                    self.ai_status = err.chars().take(90).collect();
+                }
+            }
             return true;
         }
         let AppEvent::Beyin(news) = e else { return false };

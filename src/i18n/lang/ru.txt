@@ -7,7 +7,10 @@
 A note before events	Напоминание перед событиями
 A thin strip at the end of the dock	Тонкая полоса в конце дока
 AI	ИИ
+AI chat mode	Режим чата ИИ
 AI coding sessions	ИИ-сессии кода
+AI command key	Клавиша команды ИИ
+AI engine	Движок ИИ
 About this PC	О системе
 Accent colour	Цвет акцента
 Accept notifications on 127.0.0.1:18765/notify	Принимать уведомления на 127.0.0.1:18765/notify
@@ -19,11 +22,14 @@ Add BG	Фон
 Add a reminder, e.g. Meeting 15:30	Добавьте напоминание, например: Встреча 15:30
 Add a time, like 6pm or tomorrow	Добавьте время, например 18:00 или tomorrow
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Сначала Agy
+Agy only	Только Agy
 Airplane mode	Режим «в самолете»
 All	Все
 All apps	Все приложения
 All day	Весь день
 Allow it in Windows Settings › Privacy & security › Notifications	Разрешите в разделе Параметры Windows › Конфиденциальность и защита › Уведомления
+Alt+A	Alt+A
 Alt+Space	Alt+Пробел
 Always	Всегда
 Animation speed	Скорость анимации
@@ -39,6 +45,7 @@ Apps show up here once they play something.	Приложения появятс�
 Apps, Windows settings and your files, by name	Приложения, параметры Windows и ваши файлы по имени
 Area	Область
 Arrow	Стрелка
+Ask Kortex AI (Enter)	Спросить Kortex ИИ (Enter)
 Auto	Авто
 Auto-hide	Автоскрытие
 Automatic	Автоматически
@@ -76,6 +83,7 @@ Change	Изменить
 Channels	Каналы
 Check for updates	Проверить обновления
 Checking the link…	Проверка ссылки…
+Choose Antigravity, local Ollama or hybrid routing	Выберите Antigravity, локальную Ollama или гибрид
 Choose files	Выбрать файлы
 Clear	Очистить
 Clear all	Очистить все
@@ -106,6 +114,7 @@ Color filters	Цветовые фильтры
 Colors	Цвета
 Colours of the island	Цвета острова
 Compress	Сжать
+Confirm	Подтвердить
 Connect	Подключиться
 Connected	Подключено
 Connected, secured	Подключено, защищено
@@ -130,7 +139,9 @@ Create PDF	Создать PDF
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	Обрезать
 Crop Video	Обрезать видео
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+A	Ctrl+Shift+A
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Space	Ctrl+Пробел
 Cyan	Голубой
@@ -142,6 +153,7 @@ Date and time	Дата и время
 Default apps	Приложения по умолчанию
 Delete	Удалить
 Delete settings and history too	Также удалить параметры и журнал
+Describe an action (Enter)	Опишите действие (Enter)
 Desktop PCs only	Только настольные ПК
 Disconnect	Отключиться
 Disconnected	Отключено
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	Сколько видны окна г�
 How quickly the island opens and closes	Как быстро остров открывается и закрывается
 How thick the dock is	Толщина дока
 How thick the line is over maximised windows	Толщина линии над развернутыми окнами
+Hybrid	Гибрид
 Icon size	Размер значков
 Icon zoom	Увеличение значков
 Icons grow under the pointer	Значки увеличиваются под указателем
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	Выкл.: клавиша Windows по-п
 Office couldn't be started	Не удалось запустить Office
 Office couldn't convert that file	Office не удалось преобразовать этот файл
 Office took too long	Office слишком долго не отвечал
+Ollama only	Только Ollama
 On	Вкл.
 On GitHub, every 10 minutes; they are installed when you say so	На GitHub, каждые 10 минут; устанавливаются по вашей команде
 On the closed island, between the cover and the bars	На закрытом острове, между обложкой и полосками
 On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
 On the left, under “Settings for my calendars”, pick a calendar.	Слева в разделе «Настройки моих календарей» выберите календарь.
 One moment	Минутку
+One-shot	Разовый
+One-shot command bar or short RAM chat history	Разовая команда или короткая история в ОЗУ
 Only icons on the buttons	Только значки на кнопках
 Only read: PixelPerch never changes your calendar.	Только чтение: PixelPerch никогда не изменяет ваш календарь.
 Only that screen's	Только этого экрана
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	Откройте наст
 Open Kortex when you sign in	Запускать Kortex при входе в систему
 Open Outlook's shared calendar settings with the button below.	Откройте параметры общих календарей Outlook кнопкой ниже.
 Open Todoist's integration settings with the button below.	Откройте настройки интеграций Todoist кнопкой ниже.
+Open Windows' touch keyboard from the dock	Открыть сенсорную клавиатуру Windows из дока
 Open after hovering	Открывать после наведения
 Open config file	Открыть файл конфигурации
 Open corners	Углы в открытом виде
@@ -430,6 +447,7 @@ Open network	Открытая сеть
 Open width	Ширина в открытом виде
 Open {}	Открыть {}
 Opens Windows' search	Открывает поиск Windows
+Opens the AI command bar from any app	Открывает командную строку ИИ из любого приложения
 Opens the Search tab from any app	Открывает вкладку «Поиск» из любого приложения
 Organize	Упорядочить
 Over maximised windows	Над развернутыми окнами
@@ -525,6 +543,7 @@ Settings and clipboard history live here	Здесь хранятся парам�
 Settings error	Ошибка параметров
 Shape	Форма
 Share	Поделиться
+Short chat	Короткий чат
 Show Windows taskbar	Показать панель задач Windows
 Show Windows' taskbar	Показать панель задач Windows
 Show a popup when a busy session completes	Показывать уведомление по завершении активной сессии
@@ -622,6 +641,7 @@ These never pop up	Уведомления этих приложений не в�
 Thin line	Тонкая линия
 Thin line thickness	Толщина тонкой линии
 Thin line while music plays	Тонкая линия во время музыки
+Thinking	Думает
 This file can't be made into that format	Этот файл нельзя преобразовать в этот формат
 This file can't be read: {}	Не удается прочитать этот файл: {}
 This file couldn't be converted	Не удалось преобразовать этот файл
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	Инструменты
 Tools ready	Tools ready
 Top	Сверху
+Touch keyboard	Сенсорная клавиатура
 Touchpad	Сенсорная панель
 Town or city	Город или населенный пункт
 Tray icons	Значки в трее

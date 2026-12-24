@@ -7,7 +7,10 @@
 A note before events	Une alerte avant les événements
 A thin strip at the end of the dock	Une fine bande au bout du dock
 AI	IA
+AI chat mode	Mode discussion IA
 AI coding sessions	Sessions de code IA
+AI command key	Touche commande IA
+AI engine	Moteur IA
 About this PC	Informations système
 Accent colour	Couleur d'accentuation
 Accept notifications on 127.0.0.1:18765/notify	Accepter les notifications sur 127.0.0.1:18765/notify
@@ -19,11 +22,14 @@ Add BG	Arrière-plan
 Add a reminder, e.g. Meeting 15:30	Ajouter un rappel, ex. Réunion 15:30
 Add a time, like 6pm or tomorrow	Ajoutez une heure, comme 18:00 ou « tomorrow »
 Add apps (.exe/.lnk) or web links with + App / + Link	Add apps (.exe/.lnk) or web links with + App / + Link
+Agy first	Agy d’abord
+Agy only	Agy uniquement
 Airplane mode	Mode Avion
 All	Tout
 All apps	Toutes les applications
 All day	Toute la journée
 Allow it in Windows Settings › Privacy & security › Notifications	Autorisez-le dans Paramètres Windows › Confidentialité et sécurité › Notifications
+Alt+A	Alt+A
 Alt+Space	Alt+Espace
 Always	Toujours
 Animation speed	Vitesse d'animation
@@ -39,6 +45,7 @@ Apps show up here once they play something.	Les apps apparaissent ici dès qu'el
 Apps, Windows settings and your files, by name	Applications, paramètres Windows et vos fichiers, par nom
 Area	Zone
 Arrow	Flèche
+Ask Kortex AI (Enter)	Demander à Kortex IA (Entrée)
 Auto	Auto
 Auto-hide	Masquage auto
 Automatic	Automatique
@@ -76,6 +83,7 @@ Change	Modifier
 Channels	Canaux
 Check for updates	Rechercher des mises à jour
 Checking the link…	Vérification du lien…
+Choose Antigravity, local Ollama or hybrid routing	Choisir Antigravity, Ollama local ou hybride
 Choose files	Choisir des fichiers
 Clear	Effacer
 Clear all	Tout effacer
@@ -106,6 +114,7 @@ Color filters	Filtres de couleur
 Colors	Couleurs
 Colours of the island	Couleurs de l'îlot
 Compress	Compresser
+Confirm	Confirmer
 Connect	Se connecter
 Connected	Connecté
 Connected, secured	Connecté, sécurisé
@@ -130,7 +139,9 @@ Create PDF	Créer un PDF
 Create new task in Beyin (Enter)	Create new task in Beyin (Enter)
 Crop	Rogner
 Crop Video	Rogner vidéo
+Ctrl+Alt+A	Ctrl+Alt+A
 Ctrl+Print Screen	Ctrl+Impr. écran
+Ctrl+Shift+A	Ctrl+Maj+A
 Ctrl+Shift+S	Ctrl+Maj+S
 Ctrl+Space	Ctrl+Espace
 Cyan	Cyan
@@ -142,6 +153,7 @@ Date and time	Date et heure
 Default apps	Applications par défaut
 Delete	Supprimer
 Delete settings and history too	Supprimer aussi les paramètres et l'historique
+Describe an action (Enter)	Décrire une action (Entrée)
 Desktop PCs only	PC de bureau uniquement
 Disconnect	Se déconnecter
 Disconnected	Déconnecté
@@ -238,6 +250,7 @@ How long volume, caps lock… popups stay	Durée d'affichage des popups (volume,
 How quickly the island opens and closes	Vitesse d'ouverture et de fermeture de l'îlot
 How thick the dock is	Épaisseur du dock
 How thick the line is over maximised windows	Épaisseur de la ligne sur les fenêtres agrandies
+Hybrid	Hybride
 Icon size	Taille des icônes
 Icon zoom	Zoom des icônes
 Icons grow under the pointer	Les icônes grossissent sous le pointeur
@@ -406,12 +419,15 @@ Off: the Windows key still opens Start	Désactivé : la touche Windows ouvre tou
 Office couldn't be started	Impossible de démarrer Office
 Office couldn't convert that file	Office n'a pas pu convertir ce fichier
 Office took too long	Office a mis trop de temps
+Ollama only	Ollama uniquement
 On	Activé
 On GitHub, every 10 minutes; they are installed when you say so	Sur GitHub, toutes les 10 minutes ; installées quand vous le décidez
 On the closed island, between the cover and the bars	Sur l'île fermée, entre la pochette et les barres
 On the island, 10 minutes before each one starts	Sur l'îlot, 10 minutes avant chaque début
 On the left, under “Settings for my calendars”, pick a calendar.	À gauche, sous « Paramètres de mes agendas », choisissez un agenda.
 One moment	Un instant
+One-shot	Unique
+One-shot command bar or short RAM chat history	Commande unique ou court historique en RAM
 Only icons on the buttons	Uniquement les icônes sur les boutons
 Only read: PixelPerch never changes your calendar.	Lecture seule : PixelPerch ne modifie jamais votre calendrier.
 Only that screen's	Celles de cet écran
@@ -421,6 +437,7 @@ Open Google Calendar's settings with the button below.	Ouvrez les paramètres de
 Open Kortex when you sign in	Ouvrir Kortex à la connexion
 Open Outlook's shared calendar settings with the button below.	Ouvrez les paramètres des calendriers partagés d'Outlook avec le bouton ci-dessous.
 Open Todoist's integration settings with the button below.	Ouvrez les paramètres d'intégration de Todoist avec le bouton ci-dessous.
+Open Windows' touch keyboard from the dock	Ouvrir le clavier tactile Windows depuis le dock
 Open after hovering	Délai avant ouverture
 Open config file	Ouvrir le fichier de configuration
 Open corners	Coins (ouvert)
@@ -430,6 +447,7 @@ Open network	Réseau ouvert
 Open width	Largeur (ouvert)
 Open {}	Ouvrir {}
 Opens Windows' search	Ouvre la recherche Windows
+Opens the AI command bar from any app	Ouvre la barre de commandes IA depuis toute app
 Opens the Search tab from any app	Ouvre l'onglet Recherche depuis n'importe quelle application
 Organize	Organiser
 Over maximised windows	Sur les fenêtres agrandies
@@ -525,6 +543,7 @@ Settings and clipboard history live here	Les paramètres et l'historique du Pres
 Settings error	Erreur de paramètres
 Shape	Forme
 Share	Partager
+Short chat	Chat court
 Show Windows taskbar	Afficher la barre des tâches Windows
 Show Windows' taskbar	Afficher la barre des tâches Windows
 Show a popup when a busy session completes	Afficher une notification à la fin d’une session active
@@ -622,6 +641,7 @@ These never pop up	Les notifications de ces applications ne surgissent pas dans 
 Thin line	Ligne fine
 Thin line thickness	Épaisseur de la ligne fine
 Thin line while music plays	Ligne fine pendant la musique
+Thinking	Réflexion
 This file can't be made into that format	Ce fichier ne peut pas être converti dans ce format
 This file can't be read: {}	Ce fichier est illisible : {}
 This file couldn't be converted	Impossible de convertir ce fichier
@@ -643,6 +663,7 @@ Tool install failed	Tool install failed
 Tools	Outils
 Tools ready	Tools ready
 Top	Haut
+Touch keyboard	Clavier tactile
 Touchpad	Pavé tactile
 Town or city	Ville ou commune
 Tray icons	Icônes de notification
