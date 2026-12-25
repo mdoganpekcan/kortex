@@ -550,6 +550,9 @@ impl App {
         if app.cfg.current.ai_sessions.enabled {
             crate::ai_sessions::start_watcher(app.tx.clone(), app.cfg.current.ai_sessions.notify_on_done);
         }
+        if !app.cfg.current.beyin.vault.is_empty() {
+            crate::beyin::watch::spawn(app.cfg.current.beyin.vault.clone(), app.tx.clone());
+        }
         match update::finish() {
             Some(Finished::New) => app.note(GLYPH_UPDATE, tr("Updated"), &trf("This is Kortex {}", &[&env!("CARGO_PKG_VERSION")])),
             Some(Finished::Not) => app.push_popup(PopupKind::Error(tr("The update couldn't be put in place. Nothing has changed.").into())),

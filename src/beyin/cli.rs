@@ -40,6 +40,16 @@ pub struct NoteFile {
     pub content: String,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TaskItem {
+    pub id: String,
+    pub title: String,
+    pub status: String,
+    pub project: Option<String>,
+    pub revision: u64,
+    pub path: PathBuf,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct VaultSnapshot {
     pub core: String,
@@ -179,7 +189,7 @@ pub fn capture(vault: &str, text: &str) -> Result<String, String> {
     }
     let script = beyin_script(vault)?;
     let s = script.to_string_lossy();
-    let _raw = run_python(&[&s, "yakala", "ekle", t, "--json"], Some(vault))?;
+    let _raw = run_python(&[&s, "yakala", "ekle", t], Some(vault))?;
     Ok(format!("Captured: {}", t.chars().take(48).collect::<String>()))
 }
 
@@ -190,40 +200,148 @@ pub fn sync(vault: &str) -> Result<String, String> {
     Ok("Beyin vault synced".into())
 }
 
-pub fn create_task(vault: &str, title: &str) -> Result<String, String> {
-    let t = title.trim();
+/// Splits an optional leading `#project` tag from a task input (e.g. `"#kortex add icon"`).
+pub fn split_project_tag(raw: &str) -> (Option<String>, String) {
+    let t = raw.trim();
+    if let Some(rest) = t.strip_prefix('#') {
+        if let Some((tag, body)) = rest.split_once(char::is_whitespace) {
+            let proj = tag.trim().to_ascii_lowercase();
+            let title = body.trim().to_string();
+            if !proj.is_empty() && !title.is_empty() {
+                return (Some(proj), title);
+            }
+        }
+    }
+    (None, t.to_string())
+}
+
+/// Parses a `tasks/*.md` file with JSON frontmatter into a `TaskItem`.
+pub fn parse_task_md(path: &Path, content: &str) -> Option<TaskItem> {
+    let normalized = content.replace("\r\n", "\n");
+    let rest = normalized.strip_prefix("---\n")?;
+    let (json_block, _body) = rest.split_once("\n---\n").or_else(|| rest.split_once("\n---"))?;
+    let v: Value = serde_json::from_str(json_block.trim()).ok()?;
+    let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("task");
+    let id = v.get("id").and_then(Value::as_str).unwrap_or(stem).trim().to_string();
+    let title = v.get("title").and_then(Value::as_str).unwrap_or(&id).trim().to_string();
+    let status = v.get("status").and_then(Value::as_str).unwrap_or("inbox").trim().to_ascii_lowercase();
+    let project = v.get("project").and_then(Value::as_str).map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
+    let revision = v.get("revision").and_then(Value::as_u64).unwrap_or(1);
+    (!id.is_empty() && !title.is_empty()).then_some(TaskItem {
+        id,
+        title,
+        status,
+        project,
+        revision,
+        path: path.to_path_buf(),
+    })
+}
+
+/// Reads open tasks (`active` / `inbox` / non-done) directly from `<vault>\tasks\*.md`.
+pub fn list_open_tasks(vault: &str) -> Vec<TaskItem> {
+    if vault.trim().is_empty() {
+        return Vec::new();
+    }
+    let dir = Path::new(vault).join("tasks");
+    let Ok(entries) = std::fs::read_dir(&dir) else {
+        return Vec::new();
+    };
+    let mut items: Vec<(u8, u64, TaskItem)> = Vec::new();
+    for entry in entries.flatten() {
+        let p = entry.path();
+        if !p.is_file() || !p.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("md")) {
+            continue;
+        }
+        let Ok(content) = std::fs::read_to_string(&p) else {
+            continue;
+        };
+        let Some(task) = parse_task_md(&p, &content) else {
+            continue;
+        };
+        if matches!(task.status.as_str(), "done" | "completed" | "archived" | "cancelled") {
+            continue;
+        }
+        let rank = match task.status.as_str() {
+            "active" | "in_progress" => 0u8,
+            "inbox" => 1u8,
+            _ => 2u8,
+        };
+        let mtime = entry
+            .metadata()
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        items.push((rank, mtime, task));
+    }
+    items.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| b.1.cmp(&a.1)).then_with(|| a.2.title.cmp(&b.2.title)));
+    items.into_iter().map(|(_, _, t)| t).collect()
+}
+
+pub fn create_task(vault: &str, raw: &str) -> Result<String, String> {
+    let (project, t) = split_project_tag(raw);
     if t.is_empty() {
         return Err("Task title is empty".into());
     }
     let script = beyin_script(vault)?;
-    let slug = slugify(t);
+    let slug = slugify(&t);
     let ts = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs())
         .unwrap_or(0);
     let id = format!("{slug}-{ts}");
+    let mut meta = serde_json::json!({
+        "id": id,
+        "title": t,
+        "kind": "task",
+        "revision": 1,
+        "status": "active",
+        "owner": "dogan",
+        "visibility": "internal"
+    });
+    if let Some(proj) = project {
+        meta["project"] = Value::String(proj);
+    }
     let spec = serde_json::json!({
         "source": format!("tasks/{id}.md"),
-        "text": format!("# {t}\n"),
-        "metadata": {
-            "id": id,
-            "status": "open",
-            "owner": "dogan"
-        }
+        "text": format!("{t}\n"),
+        "metadata": meta
     });
     let tmp = std::env::temp_dir().join(format!("kortex-task-{ts}.json"));
     std::fs::write(&tmp, spec.to_string()).map_err(|e| e.to_string())?;
     let s = script.to_string_lossy();
     let tmp_s = tmp.to_string_lossy().to_string();
-    let res = run_python(&[&s, "--vault", vault, "task-create", "--file", &tmp_s, "--json"], None);
+    let res = run_python(&[&s, "--vault", vault, "--json", "task-create", "--file", &tmp_s], None);
     let _ = std::fs::remove_file(&tmp);
     res.map(|_| format!("Task created: {}", t.chars().take(40).collect::<String>()))
+}
+
+pub fn complete_task(vault: &str, id: &str, expected_revision: u64) -> Result<String, String> {
+    let script = beyin_script(vault)?;
+    let ts = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let spec = serde_json::json!({
+        "id": id,
+        "expected_revision": expected_revision,
+        "changes": { "status": "done" }
+    });
+    let tmp = std::env::temp_dir().join(format!("kortex-task-done-{ts}.json"));
+    std::fs::write(&tmp, spec.to_string()).map_err(|e| e.to_string())?;
+    let s = script.to_string_lossy();
+    let tmp_s = tmp.to_string_lossy().to_string();
+    let res = run_python(&[&s, "--vault", vault, "--json", "task-update", "--file", &tmp_s], None);
+    let _ = std::fs::remove_file(&tmp);
+    res.map(|_| "Task completed".into())
 }
 
 pub fn open_web_ui(vault: &str) {
     if let Ok(script) = beyin_script(vault) {
         let _ = Command::new("python")
-            .args([script.to_string_lossy().as_ref(), "--vault", vault, "web", "ac"])
+            .args([script.to_string_lossy().as_ref(), "web", "ac"])
+            .current_dir(vault)
             .env("PYTHONUTF8", "1")
             .env("PYTHONIOENCODING", "utf-8")
             .creation_flags(CREATE_NO_WINDOW)
@@ -314,5 +432,33 @@ mod tests {
     fn missing_vault_returns_clean_error() {
         assert!(doctor("").is_err());
         assert!(doctor(r"C:\nonexistent-vault-xyz").is_err());
+    }
+
+    #[test]
+    fn parses_task_frontmatter_and_project_tags_and_filters_done() {
+        assert_eq!(split_project_tag("#Kortex yeni tema"), (Some("kortex".into()), "yeni tema".into()));
+        assert_eq!(split_project_tag("sadece görev"), (None, "sadece görev".into()));
+
+        let dir = std::env::temp_dir().join(format!("kortex-beyin-tasks-{}", std::process::id()));
+        let tasks = dir.join("tasks");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&tasks).unwrap();
+        std::fs::write(
+            tasks.join("open.md"),
+            "---\n{\"id\":\"open-1\",\"title\":\"Open Task\",\"status\":\"active\",\"project\":\"kortex\",\"revision\":2}\n---\nBody\n",
+        )
+        .unwrap();
+        std::fs::write(
+            tasks.join("done.md"),
+            "---\n{\"id\":\"done-1\",\"title\":\"Done Task\",\"status\":\"done\",\"revision\":3}\n---\n",
+        )
+        .unwrap();
+
+        let list = list_open_tasks(&dir.to_string_lossy());
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(list.len(), 1);
+        assert_eq!(list[0].id, "open-1");
+        assert_eq!(list[0].project.as_deref(), Some("kortex"));
+        assert_eq!(list[0].revision, 2);
     }
 }

@@ -46,6 +46,8 @@ pub enum BeyinAction {
     OpenVisualizer,
     OpenWeb,
     OpenHit(usize),
+    OpenTask(usize),
+    CompleteTask(usize),
     RefreshQuotas,
     ConfirmAi,
     CancelAi,
@@ -58,6 +60,7 @@ pub struct BeyinPanel {
     doctor: Option<DoctorSummary>,
     receipts: Vec<ReceiptItem>,
     hits: Vec<SearchHit>,
+    tasks: Vec<cli::TaskItem>,
     sessions: Vec<AiSession>,
     quotas: Vec<QuotaBucket>,
     pending_ai: Option<AiResponse>,
@@ -83,6 +86,7 @@ impl BeyinPanel {
             doctor: None,
             receipts: Vec::new(),
             hits: Vec::new(),
+            tasks: Vec::new(),
             sessions: Vec::new(),
             quotas: Vec::new(),
             pending_ai: None,
@@ -106,6 +110,11 @@ impl BeyinPanel {
         net::spawn("beyin-recap", move || {
             let res = cli::recap(&v2);
             tx2.send(AppEvent::Beyin(News::Recap(res)));
+        });
+        let v3 = self.vault.clone();
+        let tx3 = tx.clone();
+        net::spawn("beyin-tasks", move || {
+            tx3.send(AppEvent::Beyin(News::Tasks(cli::list_open_tasks(&v3))));
         });
     }
 
@@ -375,6 +384,29 @@ impl Panel for BeyinPanel {
             return;
         }
 
+        if self.mode == Mode::Task && !self.tasks.is_empty() {
+            for (i, t) in self.tasks.iter().take(4).enumerate() {
+                let ry = list_y + i as f32 * 28.0;
+                if ry + 24.0 > area.y + area.h + 1.0 {
+                    break;
+                }
+                let r = RectF { x: area.x, y: ry, w: area.w, h: 24.0 };
+                p.round_rect(r, 6.0, pill_bg);
+                let done_r = RectF { x: r.x + r.w - 25.0, y: r.y + 3.0, w: 22.0, h: 18.0 };
+                p.round_rect(done_r, 5.0, Rgba(C_BUSY.0, C_BUSY.1, C_BUSY.2, 0x30));
+                p.icon(GLYPH_DONE, done_r, 10.0, C_BUSY);
+                let open_r = RectF { w: (done_r.x - r.x - 4.0).max(40.0), ..r };
+                let label = match &t.project {
+                    Some(proj) => format!("[{proj}] {}", t.title),
+                    None => t.title.clone(),
+                };
+                p.text(&label, RectF { x: r.x + 8.0, w: (open_r.w - 8.0).max(20.0), ..r }, &bold);
+                hits.push(HitRegion { rect: open_r, action: Action::Beyin(BeyinAction::OpenTask(i)), drag: false });
+                hits.push(HitRegion { rect: done_r, action: Action::Beyin(BeyinAction::CompleteTask(i)), drag: false });
+            }
+            return;
+        }
+
         let summary = if !self.status_line.is_empty() {
             self.status_line.clone()
         } else if let Some(d) = &self.doctor {
@@ -422,6 +454,27 @@ impl Panel for BeyinPanel {
                     let path = std::path::Path::new(&self.vault).join(&hit.source);
                     crate::controls::system::open(&path.to_string_lossy());
                     ctx.tx.send(AppEvent::CloseIsland);
+                }
+                false
+            }
+            BeyinAction::OpenTask(i) => {
+                if let Some(task) = self.tasks.get(*i) {
+                    crate::controls::system::open(&task.path.to_string_lossy());
+                    ctx.tx.send(AppEvent::CloseIsland);
+                }
+                false
+            }
+            BeyinAction::CompleteTask(i) => {
+                if *i < self.tasks.len() {
+                    let task = self.tasks.remove(*i);
+                    let v = self.vault.clone();
+                    let tx = ctx.tx.clone();
+                    net::spawn("beyin-task-done", move || {
+                        let res = cli::complete_task(&v, &task.id, task.revision);
+                        tx.send(AppEvent::Beyin(News::Action(res)));
+                        tx.send(AppEvent::Beyin(News::Tasks(cli::list_open_tasks(&v))));
+                    });
+                    return true;
                 }
                 false
             }
@@ -502,6 +555,10 @@ impl Panel for BeyinPanel {
                 true
             }
             News::Recap(Err(_)) => false,
+            News::Tasks(items) => {
+                self.tasks = items.clone();
+                true
+            }
             News::Search(Ok(hits)) => {
                 self.hits = hits.clone();
                 self.status_line = if self.hits.is_empty() { tr("No matches").into() } else { String::new() };
